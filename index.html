@@ -1616,23 +1616,40 @@ input[type="range"] {
     return base;
   }
 
-  function applyDriveItems(folderId, items) {
+  function applyDriveItems(folderId, items, directGoogle) {
     driveMedia = (items || []).map(it => ({
       id: "drv_" + it.id,
       type: "image",
       name: it.name || "",
       date: it.date || "",
-      url: `api/photo?id=${encodeURIComponent(it.id)}&folder=${encodeURIComponent(folderId)}`,
+      url: directGoogle
+        ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(it.id)}&sz=w1600`
+        : `api/photo?id=${encodeURIComponent(it.id)}&folder=${encodeURIComponent(folderId)}`,
       source: "drive"
     }));
     const status = $("drive-status");
     if (status) {
       status.textContent = driveMedia.length
-        ? `연결됨 · 사진 ${driveMedia.length}장 불러옴`
+        ? `포토앨범 연결됨 · 사진 ${driveMedia.length}장 (구글 로그인 필요)`
         : (folderId ? "이 폴더에 이미지 파일이 없어요." : "폴더를 연결하면 사진이 자동으로 슬라이드돼요.");
     }
     rebuildOrder();
     showCurrent();
+  }
+
+  async function tryLoadStaticPhotosJson() {
+    try {
+      const res = await fetch("photos.json?t=" + Math.floor(Date.now() / 60000));
+      if (!res.ok) return false;
+      const data = await res.json();
+      if (data && Array.isArray(data.items) && data.items.length) {
+        state.driveFolder = data.folder_id || "";
+        if ($("opt-drive-folder")) $("opt-drive-folder").value = state.driveFolder;
+        applyDriveItems(state.driveFolder, data.items, true);
+        return true;
+      }
+    } catch (e) {}
+    return false;
   }
 
   async function loadDriveFolder(raw, forceRefresh) {
@@ -2439,9 +2456,11 @@ input[type="range"] {
   if (window.initialData && window.initialData.folder_id) {
     state.driveFolder = window.initialData.folder_id;
     $("opt-drive-folder").value = state.driveFolder;
-    applyDriveItems(window.initialData.folder_id, window.initialData.items || []);
-  } else if (state.driveFolder) {
-    loadDriveFolder(state.driveFolder, false);
+    applyDriveItems(window.initialData.folder_id, window.initialData.items || [], false);
+  } else {
+    tryLoadStaticPhotosJson().then(loaded => {
+      if (!loaded && state.driveFolder) loadDriveFolder(state.driveFolder, false);
+    });
   }
   rebuildOrder();
   renderMediaList();
