@@ -2365,9 +2365,9 @@ input[type="range"] {
     $("rt-tab-evening").onclick = () => { rtPeriod = "evening"; renderRoutineBoard(); };
     $("rt-speak-now").onclick = () => {
       if (rtPeriod === "morning") {
-        speakKorean("정민, 정우, 정은아! 아침 준비할 시간이에요. 세수하고 아침 먹고 영양제 꼭 챙겨 먹은 뒤 화면에서 체크해 줘!");
+        playVoice("morning_guide", "정민, 정우, 정은아! 아침 준비할 시간이에요. 세수하고 아침 먹고 영양제 꼭 챙겨 먹은 뒤 화면에서 체크해 줘!", true);
       } else {
-        speakKorean("정민, 정우, 정은아! 잘 준비할 시간이에요. 샤워하고 이 깨끗이 닦은 뒤 화면에서 체크해 줘!");
+        playVoice("evening_guide", "정민, 정우, 정은아! 잘 준비할 시간이에요. 샤워하고 이 깨끗이 닦은 뒤 화면에서 체크해 줘!", true);
       }
       toast("목소리 안내를 재생했어요");
     };
@@ -2389,7 +2389,7 @@ input[type="range"] {
       $("settings-backdrop").classList.remove("open");
       rtPeriod = "evening";
       openRoutineBoard();
-      triggerRoutineAlert("잘 준비할 시간!", "정민, 정우, 정은아! 세수하고 양치하고 화면에서 체크해 줘.");
+      triggerRoutineAlert("잘 준비할 시간!", "정민, 정우, 정은아! 세수하고 양치하고 화면에서 체크해 줘.", "alert_test_prep");
     };
 
     $("btn-settings").onclick = e => { e.stopPropagation(); openSettings(); };
@@ -2474,6 +2474,21 @@ input[type="range"] {
     { id: "jw", name: "정우", baseGradeIdx: 7, color: "#2563eb" }, // 2026: 중2 (idx 7) -> 2027: 중3 (idx 8)
     { id: "je", name: "정은", baseGradeIdx: 5, color: "#16a34a" }  // 2026: 초6 (idx 5) -> 2027: 중1 (idx 6)
   ];
+  // Voice clip slugs & natural Korean vocatives (정민아 · 정우야 · 정은아)
+  const KID_VOICE_SLUG = { jm: "jungmin", jw: "jungwoo", je: "jungeun" };
+  const KID_VOCATIVE = { jm: "정민아", jw: "정우야", je: "정은아" };
+  function kidVoiceSlug(kid) {
+    if (!kid) return "";
+    if (KID_VOICE_SLUG[kid.id]) return KID_VOICE_SLUG[kid.id];
+    if (kid.name === "정민") return "jungmin";
+    if (kid.name === "정우") return "jungwoo";
+    if (kid.name === "정은") return "jungeun";
+    return "";
+  }
+  function kidVocative(kid) {
+    if (!kid) return "";
+    return KID_VOCATIVE[kid.id] || `${kid.name}야`;
+  }
   const GRADE_NAMES = ["초1","초2","초3","초4","초5","초6","중1","중2","중3","고1","고2","고3","졸업"];
 
   const ROUTINE_TASKS = {
@@ -2601,7 +2616,9 @@ input[type="range"] {
             addStars(kid.id, 1);
             playChime();
             if (tasks.every(x => cur.has(x.id)) && state.rtVoice) {
-              speakKorean(`${kid.name}야, ${rtPeriod === "morning" ? "아침" : "저녁"} 루틴 모두 완료! 정말 잘했어!`);
+              const slug = kidVoiceSlug(kid);
+              const praiseKey = slug ? `praise_${slug}_${rtPeriod}` : "";
+              playVoice(praiseKey, `${kidVocative(kid)}, ${rtPeriod === "morning" ? "아침" : "저녁"} 루틴 모두 완료! 정말 잘했어!`);
             }
           }
           saveDoneSet(kid.id, rtPeriod, cur);
@@ -2655,12 +2672,64 @@ input[type="range"] {
     } catch (e) {}
   }
 
-  function triggerRoutineAlert(title, sub) {
+  // Natural Korean AI voice playback (./voices/<key>.mp3) with speechSynthesis fallback
+  const VOICE_BASE = "./voices/";
+  let rtVoiceAudio = null;
+  let rtVoiceSeq = 0;
+
+  function stopVoiceAudio() {
+    rtVoiceSeq++;
+    if (rtVoiceAudio) {
+      const cur = rtVoiceAudio;
+      rtVoiceAudio = null;
+      try { cur.pause(); } catch (e) {}
+      try { cur.currentTime = 0; } catch (e) {}
+    }
+    try {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    } catch (e) {}
+  }
+
+  function playVoice(key, fallbackText, force) {
+    if (!state.rtVoice && !force) return;
+    stopVoiceAudio();
+    if (!key) {
+      if (fallbackText) speakKorean(fallbackText);
+      return;
+    }
+    const token = rtVoiceSeq;
+    let audio = null;
+    const fallback = () => {
+      if (token !== rtVoiceSeq) return;
+      rtVoiceSeq++;
+      if (rtVoiceAudio === audio) rtVoiceAudio = null;
+      if (fallbackText) speakKorean(fallbackText);
+    };
+    try {
+      audio = new Audio(VOICE_BASE + key + ".mp3");
+      rtVoiceAudio = audio;
+      audio.addEventListener("error", fallback);
+      audio.addEventListener("ended", () => {
+        if (rtVoiceAudio === audio) rtVoiceAudio = null;
+      });
+      const p = audio.play();
+      if (p && typeof p.catch === "function") p.catch(fallback);
+    } catch (e) {
+      fallback();
+    }
+  }
+
+  function triggerRoutineAlert(title, sub, voiceKey) {
     $("rt-alert-title").textContent = title;
     $("rt-alert-sub").textContent = sub;
     $("rt-alert").classList.add("open");
     playChime();
-    if (state.rtVoice) speakKorean(`${title} ${sub}`);
+    if (!state.rtVoice) return;
+    if (voiceKey) {
+      playVoice(voiceKey, `${title} ${sub}`);
+    } else {
+      speakKorean(`${title} ${sub}`);
+    }
   }
 
   function dateKeyOffset(daysAgo) {
@@ -2757,17 +2826,17 @@ input[type="range"] {
       lastAlertKey = key;
       rtPeriod = "morning";
       openRoutineBoard();
-      triggerRoutineAlert("아침 준비할 시간!", "정민, 정우, 정은아! 아침 먹고 영양제 꼭 챙겨 먹은 뒤 화면에서 체크해 줘.");
+      triggerRoutineAlert("아침 준비할 시간!", "정민, 정우, 정은아! 아침 먹고 영양제 꼭 챙겨 먹은 뒤 화면에서 체크해 줘.", "morning_guide");
     } else if (hm === state.rtPrepTime) {
       lastAlertKey = key;
       rtPeriod = "evening";
       openRoutineBoard();
-      triggerRoutineAlert("잘 준비할 시간!", "정민, 정우, 정은아! 샤워하고 이 깨끗이 닦은 뒤 화면에서 체크해 줘.");
+      triggerRoutineAlert("잘 준비할 시간!", "정민, 정우, 정은아! 샤워하고 이 깨끗이 닦은 뒤 화면에서 체크해 줘.", "evening_guide");
     } else if (hm === state.rtBedTime) {
       lastAlertKey = key;
       rtPeriod = "evening";
       openRoutineBoard();
-      triggerRoutineAlert("이제 진짜 잘 시간!", "마지막 칸까지 꾹 누르고 푹 자자!");
+      triggerRoutineAlert("이제 진짜 잘 시간!", "마지막 칸까지 꾹 누르고 푹 자자!", "alert_bed");
     }
   }
 
