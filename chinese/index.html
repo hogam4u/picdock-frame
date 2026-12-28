@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF4E8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="중국어 톡">
+<meta name="description" content="정민·정우·정은·호감이 함께하는 기초 중국어 7일 웹앱 — 단어 카드, 4지선다 퀴즈, 손가락 따라 쓰기, 성조 치트시트, 중국어 발음 듣기">
+<title>삼남매 중국어 톡 · 기초 중국어 7일</title>
+<style>
+@font-face{font-family:'WenKaiSub';src:url(data:font/woff;base64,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) format('woff');font-weight:400 700;font-style:normal;font-display:swap;}
+:root{
+  --cream:#FBF4E8; --cream2:#F4E7D3; --paper:#FFFCF6; --paper2:#FFF8EC;
+  --brown:#49382B; --brown2:#6B5646; --taupe:#947347; --line:#EADBC6; --line2:#F1E5D2;
+  --coral:#E87561; --coral-soft:#FCE6E0; --coral-deep:#C9553F;
+  --mint:#4FA98D; --mint-soft:#DFF3EC; --mint-deep:#2F8469;
+  --gold:#E3A33A; --gold-deep:#B97A1E; --gold-soft:#FCEFD3;
+  --blue:#7C9CC4; --blue-soft:#E7EEF8;
+  --shadow:0 8px 24px rgba(73,56,43,.08);
+  --shadow-soft:0 3px 10px rgba(73,56,43,.06);
+  --radius:20px;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  min-height:100vh; color:var(--brown);
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
+  background:
+    radial-gradient(700px 420px at 8% -6%, #FDE8D6 0%, rgba(253,232,214,0) 60%),
+    radial-gradient(620px 380px at 108% 4%, #E0F2EA 0%, rgba(224,242,234,0) 58%),
+    var(--cream);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+button{font-family:inherit;color:inherit;border:none;background:none;padding:0;cursor:pointer;}
+button:focus-visible{outline:3px solid rgba(148,115,71,.5);outline-offset:2px;}
+.zhfont{font-family:"WenKaiSub","LXGW WenKai","PingFang SC","Noto Sans SC","Noto Sans CJK SC","Noto Sans CJK KR","Microsoft YaHei",sans-serif;}
+.app{max-width:520px;margin:0 auto;padding:0 16px calc(34px + var(--safe-bottom));}
+
+/* ───────── header */
+.topbar{
+  position:sticky;top:0;z-index:40;margin:0 -16px;padding:calc(10px + var(--safe-top)) 16px 10px;
+  background:rgba(251,244,232,.9);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(234,219,198,.65);
+}
+.brand{display:flex;align-items:center;gap:10px;}
+.logo{
+  width:38px;height:38px;border-radius:13px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(150deg,#A98455,#49382B);color:#FFF6E6;font-size:22px;
+  box-shadow:0 4px 10px rgba(73,56,43,.25);
+}
+.brand-txt{flex:1;min-width:0;line-height:1.15;}
+.brand-txt h1{margin:0;font-size:17px;font-weight:800;letter-spacing:-.3px;}
+.brand-txt p{margin:2px 0 0;font-size:11.5px;color:var(--taupe);font-weight:600;}
+.tone-btn{
+  flex:0 0 auto;display:flex;align-items:center;gap:4px;padding:7px 10px;border-radius:999px;
+  background:var(--paper);border:1.5px solid var(--line);font-size:12px;font-weight:800;color:var(--brown2);
+  box-shadow:var(--shadow-soft);
+}
+.tone-btn:active{transform:scale(.96);}
+
+.learners{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;}
+.ltab{
+  position:relative;padding:6px 2px 5px;border-radius:14px;background:var(--paper);border:1.5px solid var(--line);
+  text-align:center;line-height:1.15;transition:transform .15s ease, background .2s, color .2s;
+}
+.ltab .nm{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.2px;}
+.ltab .gr{display:block;font-size:9.5px;color:var(--taupe);font-weight:600;min-height:12px;margin-top:1px;}
+.ltab .st{display:block;font-size:10.5px;font-weight:800;color:var(--gold-deep);margin-top:1px;}
+.ltab .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:3px;vertical-align:1px;}
+.ltab.on{background:linear-gradient(160deg,#5C4837,#49382B);border-color:transparent;color:#FFF7EA;box-shadow:0 6px 14px rgba(73,56,43,.26);transform:translateY(-1px);}
+.ltab.on .gr{color:rgba(255,247,234,.72);}
+.ltab.on .st{color:#F6CF87;}
+
+/* ───────── generic */
+.section-head{display:flex;align-items:baseline;justify-content:space-between;margin:20px 2px 9px;}
+.section-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.2px;}
+.section-head span{font-size:11.5px;color:var(--taupe);font-weight:600;}
+.card{background:var(--paper);border:1.5px solid var(--line2);border-radius:var(--radius);box-shadow:var(--shadow);}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 16px;
+  border-radius:14px;font-size:14.5px;font-weight:800;background:var(--paper);border:1.5px solid var(--line);
+  color:var(--brown);transition:transform .12s ease;
+}
+.btn:active{transform:scale(.97);}
+.btn.primary{background:linear-gradient(150deg,#5C4837,#49382B);color:#FFF7EA;border-color:transparent;box-shadow:0 6px 14px rgba(73,56,43,.22);}
+.btn.coral{background:linear-gradient(150deg,#F08A75,#E06A54);color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(224,106,84,.28);}
+.btn.gold{background:linear-gradient(150deg,#F3BE5E,#E3A33A);color:#4A3208;border-color:transparent;box-shadow:0 6px 14px rgba(227,163,58,.28);}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--taupe);}
+.btn.sm{min-height:36px;padding:0 11px;font-size:12.5px;border-radius:11px;}
+.btn.big{width:100%;min-height:52px;font-size:15.5px;}
+.btn[disabled]{opacity:.4;}
+
+/* ───────── home */
+.hero{margin-top:14px;padding:16px 16px 14px;position:relative;overflow:hidden;}
+.hero::after{content:"🍊";position:absolute;right:-10px;top:-14px;font-size:92px;opacity:.13;transform:rotate(14deg);pointer-events:none;}
+.hero-hello{font-size:17px;font-weight:800;letter-spacing:-.3px;}
+.hero-sub{font-size:12px;color:var(--taupe);font-weight:600;margin-top:2px;}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:13px;}
+.stat{background:var(--paper2);border:1px solid var(--line2);border-radius:13px;padding:8px 4px 7px;text-align:center;}
+.stat .v{font-size:15px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;}
+.stat .v.gold{color:var(--gold-deep);}
+.stat .l{font-size:10px;color:var(--taupe);font-weight:700;margin-top:1px;}
+.day-track{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px;}
+.day-track i{height:6px;border-radius:99px;background:var(--cream2);display:block;}
+.day-track i.on{background:linear-gradient(90deg,#F0B95A,#E3A33A);}
+
+.rec{
+  display:block;width:100%;text-align:left;margin-top:14px;padding:15px 15px 14px;border-radius:22px;color:#FFF7EA;
+  background:
+    radial-gradient(220px 140px at 100% 0%, rgba(243,190,94,.4) 0%, rgba(243,190,94,0) 70%),
+    linear-gradient(150deg,#5B4635 0%,#49382B 60%,#3B2D22 100%);
+  box-shadow:0 12px 26px rgba(73,56,43,.28);position:relative;overflow:hidden;
+}
+.rec:active{transform:scale(.985);}
+.rec-badge{display:inline-block;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(243,190,94,.22);color:#F8D792;letter-spacing:.2px;}
+.rec-row{display:flex;align-items:center;gap:11px;margin-top:9px;}
+.rec-emoji{width:48px;height:48px;flex:0 0 auto;border-radius:15px;background:rgba(255,247,234,.14);display:flex;align-items:center;justify-content:center;font-size:26px;}
+.rec-txt{flex:1;min-width:0;}
+.rec-day{font-size:10.5px;font-weight:800;color:#F3C577;letter-spacing:1px;}
+.rec-title{font-size:19px;font-weight:800;letter-spacing:-.3px;margin-top:1px;}
+.rec-sub{font-size:11.5px;color:rgba(255,247,234,.72);font-weight:600;margin-top:2px;}
+.rec-go{flex:0 0 auto;font-size:12.5px;font-weight:800;padding:8px 11px;border-radius:12px;background:#F3BE5E;color:#4A3208;}
+
+.day-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.dcard{
+  display:block;text-align:left;background:var(--paper);border:1.5px solid var(--line2);border-radius:18px;
+  padding:11px 11px 10px;box-shadow:var(--shadow-soft);position:relative;transition:transform .12s ease;
+}
+.dcard:active{transform:scale(.98);}
+.dcard.wide{grid-column:1/-1;background:linear-gradient(150deg,#FFF8EA,#FCEFD3);border-color:#F2D9A8;}
+.dcard.recday{border-color:#E3A33A;box-shadow:0 0 0 2px rgba(227,163,58,.18),var(--shadow-soft);}
+.dtop{display:flex;align-items:center;justify-content:space-between;gap:4px;}
+.dnum{font-size:10px;font-weight:800;color:var(--taupe);letter-spacing:1px;}
+.dbadge{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:999px;white-space:nowrap;}
+.dbadge.done{background:var(--mint-soft);color:var(--mint-deep);}
+.dbadge.today{background:var(--gold-soft);color:var(--gold-deep);}
+.dmain{display:flex;align-items:center;gap:6px;margin-top:6px;}
+.demoji{font-size:21px;line-height:1;}
+.dtitle{font-size:14.5px;font-weight:800;letter-spacing:-.3px;line-height:1.2;}
+.dkw{font-size:10.5px;color:var(--taupe);font-weight:600;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dfoot{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:7px;font-size:10px;color:var(--taupe);font-weight:700;}
+.dstar{color:var(--gold-deep);font-weight:800;white-space:nowrap;}
+.dstar.none{color:#BBAE9F;font-weight:600;}
+
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;}
+.quick{
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 4px 9px;border-radius:16px;
+  background:var(--paper);border:1.5px solid var(--line2);box-shadow:var(--shadow-soft);font-size:11.5px;font-weight:800;position:relative;
+}
+.quick .qi{font-size:20px;line-height:1.1;}
+.quick .qb{position:absolute;top:-5px;right:-3px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--coral);color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(224,106,84,.4);}
+.quick:active{transform:scale(.97);}
+.footnote{text-align:center;font-size:11px;color:var(--taupe);font-weight:600;margin-top:18px;line-height:1.5;}
+
+/* ───────── day view */
+.backrow{display:flex;align-items:center;justify-content:space-between;margin-top:12px;}
+.backbtn{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;color:var(--brown2);padding:7px 10px 7px 4px;}
+.lchip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;background:var(--paper);border:1.5px solid var(--line);}
+.day-head{margin-top:4px;}
+.day-kicker{font-size:11px;font-weight:800;color:var(--taupe);letter-spacing:1.4px;}
+.day-head h2{margin:3px 0 0;font-size:25px;font-weight:800;letter-spacing:-.6px;line-height:1.15;}
+.day-head p{margin:5px 0 0;font-size:13px;color:var(--brown2);font-weight:600;}
+
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:14px;padding:4px;border-radius:16px;background:var(--cream2);}
+.seg button{min-height:40px;border-radius:12px;font-size:13px;font-weight:800;color:var(--brown2);}
+.seg button.on{background:var(--paper);color:var(--brown);box-shadow:0 2px 8px rgba(73,56,43,.12);}
+.stage{margin-top:14px;}
+
+/* flashcards */
+.fc-meta{display:flex;align-items:center;justify-content:space-between;margin:0 2px 9px;font-size:12px;color:var(--taupe);font-weight:700;}
+.fc-meta b{color:var(--brown);font-weight:800;}
+.dots{display:flex;gap:4px;}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line);display:block;}
+.dots i.on{background:var(--taupe);}
+.dots i.cur{background:var(--brown);width:16px;border-radius:99px;}
+.fc{perspective:1400px;height:clamp(300px,50vh,372px);}
+.fc-inner{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;-webkit-transform-style:preserve-3d;}
+.fc.flipped .fc-inner{transform:rotateY(180deg);}
+.fc-face{
+  position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 18px 16px;text-align:center;
+  background:var(--paper);border:1.5px solid var(--line2);box-shadow:var(--shadow);overflow:hidden;
+}
+.fc-front::before{content:"";position:absolute;inset:10px;border-radius:19px;border:1.5px dashed #EADBC6;pointer-events:none;}
+.fc-zh{font-size:clamp(56px,17vw,84px);line-height:1.12;color:var(--brown);letter-spacing:2px;}
+.fc-hint{position:absolute;bottom:16px;font-size:11.5px;color:var(--taupe);font-weight:700;opacity:.9;}
+.fc-back{transform:rotateY(180deg);background:linear-gradient(170deg,#FFFDF8,#FFF5E4);justify-content:center;gap:6px;}
+.fc-py{font-size:27px;font-weight:800;color:var(--coral-deep);letter-spacing:.4px;line-height:1.2;}
+.fc-ko{font-size:20px;font-weight:800;color:var(--brown);letter-spacing:-.3px;line-height:1.3;}
+.fc-tip{
+  margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--brown2);font-weight:600;
+  background:var(--gold-soft);border-radius:13px;padding:8px 11px;max-width:300px;
+}
+.fc-audio{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap;}
+.fc-front .fc-audio{position:absolute;bottom:42px;}
+.fc-audio .ab{
+  display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:800;
+  background:var(--paper);border:1.5px solid var(--line);box-shadow:var(--shadow-soft);color:var(--brown);
+}
+.fc-audio .ab.pri{background:var(--coral);border-color:transparent;color:#fff;box-shadow:0 4px 10px rgba(232,117,97,.3);}
+.fc-audio .ab:active{transform:scale(.95);}
+.fc-nav{display:flex;gap:8px;margin-top:12px;}
+.fc-nav .btn{flex:1;}
+
+/* quiz */
+.q-top{display:flex;align-items:center;gap:10px;margin:0 2px 9px;font-size:12px;color:var(--taupe);font-weight:700;white-space:nowrap;}
+.q-top b{color:var(--brown);font-weight:800;}
+.qbar{flex:1;height:7px;border-radius:99px;background:var(--cream2);overflow:hidden;}
+.qbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F0B95A,#E87561);transition:width .35s ease;}
+.q-card{padding:16px 15px 15px;}
+.q-kind{display:inline-block;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--blue-soft);color:#3E5F8A;letter-spacing:.2px;}
+.q-text{font-size:18px;font-weight:800;letter-spacing:-.3px;line-height:1.42;margin:9px 0 13px;}
+.q-opts{display:flex;flex-direction:column;gap:8px;}
+.opt{
+  display:flex;align-items:center;gap:10px;text-align:left;min-height:54px;padding:9px 12px;border-radius:15px;
+  background:var(--paper2);border:1.5px solid var(--line);font-size:15.5px;font-weight:700;line-height:1.3;transition:transform .1s, background .2s, border-color .2s;
+}
+.opt:active{transform:scale(.985);}
+.opt .oi{width:26px;height:26px;flex:0 0 auto;border-radius:9px;background:var(--cream2);color:var(--taupe);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.opt.correct{background:var(--mint-soft);border-color:var(--mint);color:#1F5E4B;}
+.opt.correct .oi{background:var(--mint);color:#fff;}
+.opt.wrong{background:var(--coral-soft);border-color:var(--coral);color:#8E3424;}
+.opt.wrong .oi{background:var(--coral);color:#fff;}
+.opt.dim{opacity:.5;}
+.opt:disabled{cursor:default;}
+.q-fb{margin-top:13px;border-radius:17px;padding:12px 13px 12px;}
+.q-fb.good{background:var(--mint-soft);border:1.5px solid #BFE4D7;}
+.q-fb.bad{background:var(--coral-soft);border:1.5px solid #F5C8BE;}
+.q-fb .fb-t{font-size:16px;font-weight:800;letter-spacing:-.2px;}
+.q-fb.good .fb-t{color:var(--mint-deep);}
+.q-fb.bad .fb-t{color:var(--coral-deep);}
+.q-fb .fb-x{font-size:13px;line-height:1.55;color:var(--brown2);font-weight:600;margin-top:5px;}
+.q-fb .fc-audio{margin-top:10px;justify-content:flex-start;}
+.q-fb .fc-audio .ab{background:#FFFFFFB8;min-height:38px;font-size:12.5px;padding:0 12px;}
+.q-next{margin-top:12px;width:100%;}
+
+/* completion */
+.done{padding:22px 16px 18px;text-align:center;position:relative;overflow:hidden;}
+.done::before{content:"";position:absolute;inset:0;background:radial-gradient(280px 160px at 50% -10%, rgba(243,190,94,.26), rgba(243,190,94,0) 70%);pointer-events:none;}
+.done-emoji{font-size:52px;line-height:1;position:relative;}
+.done-title{font-size:24px;font-weight:800;letter-spacing:-.5px;margin-top:8px;}
+.done-sub{font-size:13px;color:var(--taupe);font-weight:700;margin-top:2px;}
+.done-score{font-size:46px;font-weight:800;letter-spacing:-1.5px;margin-top:8px;line-height:1;}
+.done-score small{font-size:20px;color:var(--taupe);font-weight:700;letter-spacing:0;}
+.done-stars{font-size:23px;letter-spacing:3px;color:var(--gold);margin-top:5px;min-height:29px;}
+.done-stars .off{color:#E6D6C0;}
+.newbest{display:inline-block;font-size:11.5px;font-weight:800;color:var(--gold-deep);background:var(--gold-soft);border-radius:999px;padding:4px 10px;margin-top:6px;}
+.done-stats{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.pill{font-size:11.5px;font-weight:800;background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--brown2);}
+.result-box{margin-top:13px;text-align:left;font-size:12.5px;line-height:1.55;font-weight:600;color:var(--brown2);background:var(--paper2);border:1.5px dashed var(--line);border-radius:14px;padding:10px 12px;white-space:pre-wrap;user-select:text;-webkit-user-select:text;}
+.done-btns{display:flex;gap:8px;margin-top:11px;}
+.done-btns .btn{flex:1;}
+.done-col{display:flex;flex-direction:column;gap:8px;margin-top:11px;}
+.mini-board{margin-top:16px;padding-top:13px;border-top:1.5px dashed var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.mb{background:var(--paper2);border:1px solid var(--line2);border-radius:13px;padding:7px 2px 6px;text-align:center;}
+.mb .m1{font-size:11.5px;font-weight:800;white-space:nowrap;}
+.mb .m2{font-size:12px;font-weight:800;color:var(--gold-deep);margin-top:1px;white-space:nowrap;}
+.mb .m3{font-size:9.5px;color:var(--taupe);font-weight:700;margin-top:1px;}
+.mb.me{border-color:var(--gold);background:var(--gold-soft);}
+
+/* trace pad */
+.tr-head{text-align:center;margin-top:2px;}
+.tr-head .t1{font-size:15px;font-weight:800;}
+.tr-head .t2{font-size:12px;color:var(--taupe);font-weight:600;margin-top:2px;}
+.tr-chips{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 4px;margin:0 -2px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.tr-chips::-webkit-scrollbar{display:none;}
+.chip{flex:0 0 auto;min-width:46px;height:46px;padding:0 10px;border-radius:14px;background:var(--paper);border:1.5px solid var(--line);font-size:24px;display:flex;align-items:center;justify-content:center;color:var(--brown);}
+.chip.on{background:var(--brown);color:#FFF7EA;border-color:transparent;box-shadow:0 4px 10px rgba(73,56,43,.25);}
+.tr-pad-wrap{display:flex;justify-content:center;margin-top:8px;}
+.tr-pad{
+  position:relative;width:min(82vw,330px);aspect-ratio:1/1;border-radius:20px;background-color:var(--paper);
+  border:2px solid #E3C9A8;box-shadow:var(--shadow);overflow:hidden;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23E6CFB2' stroke-width='0.5' stroke-dasharray='2.4 2.2'%3E%3Cpath d='M50 0V100M0 50H100M0 0L100 100M100 0L0 100'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:100% 100%;
+}
+.tr-guide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(58vw,232px);line-height:1;color:rgba(73,56,43,.14);pointer-events:none;user-select:none;-webkit-user-select:none;transition:opacity .2s;}
+.tr-guide.hide{opacity:0;}
+#traceCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;}
+.tr-btns{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap;}
+.tr-btns .btn{min-height:42px;font-size:13px;padding:0 13px;}
+
+/* ───────── wrong note */
+.wn-head{margin-top:12px;}
+.wn-head h2{margin:0;font-size:23px;font-weight:800;letter-spacing:-.5px;}
+.wn-head p{margin:4px 0 0;font-size:12.5px;color:var(--taupe);font-weight:600;}
+.wn-item{margin-top:10px;padding:13px 13px 12px;}
+.wn-top{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;color:var(--taupe);}
+.wn-top .wd{background:var(--cream2);border-radius:999px;padding:2px 7px;color:var(--brown2);}
+.wn-q{font-size:14.5px;font-weight:800;line-height:1.45;margin-top:6px;}
+.wn-a{font-size:13px;font-weight:800;color:var(--mint-deep);margin-top:6px;}
+.wn-x{font-size:12px;color:var(--brown2);font-weight:600;line-height:1.5;margin-top:3px;}
+.wn-item .fc-audio{justify-content:flex-start;margin-top:8px;}
+.wn-item .fc-audio .ab{min-height:34px;font-size:12px;padding:0 11px;}
+.empty{text-align:center;padding:34px 16px 30px;}
+.empty .e1{font-size:50px;}
+.empty .e2{font-size:17px;font-weight:800;margin-top:8px;}
+.empty .e3{font-size:12.5px;color:var(--taupe);font-weight:600;margin-top:4px;line-height:1.5;}
+
+/* ───────── family board */
+.board-grid{display:flex;flex-direction:column;gap:10px;margin-top:12px;}
+.bcard{display:block;width:100%;text-align:left;padding:13px 14px 12px;position:relative;}
+.bcard.cur{border-color:#E3A33A;box-shadow:0 0 0 2px rgba(227,163,58,.15),var(--shadow);}
+.btop{display:flex;align-items:center;gap:10px;}
+.bava{width:40px;height:40px;border-radius:13px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:800;}
+.bname{font-size:16px;font-weight:800;letter-spacing:-.2px;}
+.bgr{font-size:11px;color:var(--taupe);font-weight:700;margin-top:1px;}
+.bcrown{margin-left:auto;font-size:20px;}
+.bstats{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:11px;}
+.bst{background:var(--paper2);border:1px solid var(--line2);border-radius:11px;padding:6px 2px;text-align:center;}
+.bst .v{font-size:13px;font-weight:800;white-space:nowrap;}
+.bst .l{font-size:9.5px;color:var(--taupe);font-weight:700;margin-top:1px;}
+.bprog{height:8px;border-radius:99px;background:var(--cream2);margin-top:10px;overflow:hidden;}
+.bprog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F0B95A,#E3A33A);}
+.bdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px;}
+.bday{height:24px;border-radius:8px;background:var(--paper2);border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#C6B5A1;}
+.bday.on{background:var(--gold-soft);border:1px solid #EAC57F;color:var(--gold-deep);}
+.bday.on.perfect{background:var(--gold);border-color:var(--gold);color:#fff;}
+
+/* ───────── tone modal */
+.modal-back{position:fixed;inset:0;z-index:80;background:rgba(45,33,23,.48);display:flex;align-items:flex-end;justify-content:center;padding:0;}
+.modal{width:100%;max-width:520px;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--cream);border-radius:26px 26px 0 0;padding:16px 16px calc(22px + var(--safe-bottom));box-shadow:0 -12px 40px rgba(45,33,23,.3);animation:sheetup .28s cubic-bezier(.2,.7,.2,1);}
+@keyframes sheetup{from{transform:translateY(40px);opacity:.5;}to{transform:none;opacity:1;}}
+@media (min-width:560px){.modal-back{align-items:center;padding:20px;}.modal{border-radius:26px;}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.modal-head h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.3px;}
+.close-x{width:36px;height:36px;border-radius:50%;background:var(--paper);border:1.5px solid var(--line);font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.modal-sub{font-size:12px;color:var(--taupe);font-weight:600;margin:4px 0 0;}
+.tone-row{display:flex;align-items:center;gap:11px;padding:11px 12px;margin-top:9px;background:var(--paper);border:1.5px solid var(--line2);border-radius:17px;box-shadow:var(--shadow-soft);}
+.tone-svg{flex:0 0 auto;width:78px;height:46px;}
+.tone-mid{flex:1;min-width:0;}
+.tone-syl{font-size:19px;font-weight:800;letter-spacing:.2px;line-height:1.15;display:flex;align-items:baseline;gap:6px;}
+.tone-syl .tc{font-size:22px;}
+.tone-syl .tk{font-size:11.5px;color:var(--taupe);font-weight:700;}
+.tone-desc{font-size:12px;font-weight:700;color:var(--brown2);margin-top:2px;}
+.tone-ex{font-size:11px;color:var(--taupe);font-weight:600;margin-top:2px;line-height:1.4;}
+.tone-play{flex:0 0 auto;display:flex;flex-direction:column;gap:4px;}
+.tone-play .ab{min-height:32px;padding:0 10px;font-size:11.5px;border-radius:10px;background:var(--paper2);border:1.5px solid var(--line);font-weight:800;}
+.tip-list{margin-top:14px;background:var(--paper);border:1.5px solid var(--line2);border-radius:17px;padding:11px 13px;}
+.tip-list h4{margin:0 0 6px;font-size:13px;font-weight:800;}
+.tip-list li{font-size:12px;line-height:1.55;color:var(--brown2);font-weight:600;margin-bottom:3px;}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(24px + var(--safe-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#49382B;color:#FFF7EA;font-size:13px;font-weight:700;padding:11px 16px;border-radius:999px;box-shadow:0 8px 22px rgba(73,56,43,.35);transition:opacity .25s, transform .25s;z-index:100;max-width:88vw;text-align:center;}
+.toast.on{opacity:1;transform:translate(-50%,0);}
+
+@media (max-width:359px){
+  .ltab .nm{font-size:13px;}
+  .stat .v{font-size:13px;}
+  .dtitle{font-size:13.5px;}
+}
+
+</style>
+</head>
+<body>
+<div id="app" class="app"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modal-root"></div>
+<script>
+(function () {
+  'use strict';
+
+  var DATA = {"learners":[{"id":"jeongmin","name":"정민","tag":"중3→고1","color":"#7C9CC4"},{"id":"jeongwoo","name":"정우","tag":"중2→중3","color":"#5FAE94"},{"id":"jeongeun","name":"정은","tag":"초6→중1","color":"#E87561"},{"id":"hogam","name":"호감","tag":"","color":"#B98B4F"}],"cards":{"d1c1":{"zh":"你好","pinyin":"nǐ hǎo","ko":"안녕 / 안녕하세요","tip":"3성+3성! 앞의 你를 2성처럼 '니'로 올려 읽어요.","trace":"你","say":"你好","audio":"audio/d1c1.mp3"},"d1c2":{"zh":"您好","pinyin":"nín hǎo","ko":"안녕하세요 (높임말)","tip":"您은 你에 心(마음)을 더한 글자. 어른께 써요.","trace":"您","say":"您好","audio":"audio/d1c2.mp3"},"d1c3":{"zh":"早上好","pinyin":"zǎoshang hǎo","ko":"좋은 아침이에요","tip":"上은 여기서 가볍게(경성) 읽어요. '자오샹하오'.","trace":"早","say":"早上好","audio":"audio/d1c3.mp3"},"d1c4":{"zh":"再见","pinyin":"zàijiàn","ko":"안녕히 가세요 / 또 만나요","tip":"再 '다시' + 见 '보다' → 다시 만나요!","trace":"再","say":"再见","audio":"audio/d1c4.mp3"},"d1c5":{"zh":"谢谢","pinyin":"xièxie","ko":"고마워요","tip":"두 번째 谢는 힘 빼고 가볍게(경성) '시에시에'.","trace":"谢","say":"谢谢","audio":"audio/d1c5.mp3"},"d1c6":{"zh":"不客气","pinyin":"bú kèqi","ko":"천만에요","tip":"不는 원래 bù인데 4성 客 앞에서 bú로 변해요!","trace":"客","say":"不客气","audio":"audio/d1c6.mp3"},"d2c1":{"zh":"我叫…","pinyin":"wǒ jiào…","ko":"제 이름은 …예요","tip":"叫는 '부르다' → 이름이 ~라고 불러요.","trace":"叫","say":"我叫","audio":"audio/d2c1.mp3"},"d2c2":{"zh":"你叫什么名字？","pinyin":"nǐ jiào shénme míngzi?","ko":"이름이 뭐예요?","tip":"什么 '무엇', 名字 '이름'(zi는 가볍게).","trace":"名","say":"你叫什么名字？","audio":"audio/d2c2.mp3"},"d2c3":{"zh":"认识你很高兴","pinyin":"rènshi nǐ hěn gāoxìng","ko":"만나서 반가워요","tip":"认识의 识는 가볍게(경성) '런스'. 高兴 '기쁘다'.","trace":"认","say":"认识你很高兴","audio":"audio/d2c3.mp3"},"d2c4":{"zh":"我是韩国人","pinyin":"wǒ shì Hánguó rén","ko":"저는 한국 사람이에요","tip":"是 '~이다', 韩国 '한국', 人 '사람'.","trace":"韩","say":"我是韩国人","audio":"audio/d2c4.mp3"},"d2c5":{"zh":"你呢？","pinyin":"nǐ ne?","ko":"너는(당신은)요?","tip":"呢는 물음을 부드럽게 만들어 줘요.","trace":"呢","say":"你呢？","audio":"audio/d2c5.mp3"},"d3c1":{"zh":"一","pinyin":"yī","ko":"1 · 하나","tip":"1성. 높고 평평하게 '이~'.","trace":"一","say":"一","audio":"audio/d3c1.mp3"},"d3c2":{"zh":"二","pinyin":"èr","ko":"2 · 둘","tip":"4성. '얼!' 하고 톡 떨어뜨려요.","trace":"二","say":"二","audio":"audio/d3c2.mp3"},"d3c3":{"zh":"三","pinyin":"sān","ko":"3 · 셋","tip":"1성. '싼~' 하고 길게.","trace":"三","say":"三","audio":"audio/d3c3.mp3"},"d3c4":{"zh":"四","pinyin":"sì","ko":"4 · 넷","tip":"4성. 是(shì)와 비슷한 소리!","trace":"四","say":"四","audio":"audio/d3c4.mp3"},"d3c5":{"zh":"五","pinyin":"wǔ","ko":"5 · 다섯","tip":"3성. '우'를 낮게 깔다가 올려요.","trace":"五","say":"五","audio":"audio/d3c5.mp3"},"d3c6":{"zh":"六","pinyin":"liù","ko":"6 · 여섯","tip":"4성. '리우'에서 '우'를 톡 떨어뜨려요.","trace":"六","say":"六","audio":"audio/d3c6.mp3"},"d3c7":{"zh":"七","pinyin":"qī","ko":"7 · 일곱","tip":"1성. '치~' 하고 높게 평평하게.","trace":"七","say":"七","audio":"audio/d3c7.mp3"},"d3c8":{"zh":"八","pinyin":"bā","ko":"8 · 여덟","tip":"1성. '빠~' 하고 길게.","trace":"八","say":"八","audio":"audio/d3c8.mp3"},"d3c9":{"zh":"九","pinyin":"jiǔ","ko":"9 · 아홉","tip":"3성. '지우'를 낮게 깔다가 올려요.","trace":"九","say":"九","audio":"audio/d3c9.mp3"},"d3c10":{"zh":"十","pinyin":"shí","ko":"10 · 열","tip":"2성. '스'를 올려서 '쓰~'처럼.","trace":"十","say":"十","audio":"audio/d3c10.mp3"},"d3c11":{"zh":"几岁？","pinyin":"jǐ suì?","ko":"몇 살이에요?","tip":"几 '몇', 岁 '살'. 나이를 물을 때 꼭 써요!","trace":"岁","say":"几岁？","audio":"audio/d3c11.mp3"},"d3c12":{"zh":"我十二岁","pinyin":"wǒ shí èr suì","ko":"저는 12살이에요","tip":"十一(11), 十二(12)! 十을 먼저 말해요.","trace":"十","say":"我十二岁","audio":"audio/d3c12.mp3"},"d4c1":{"zh":"爸爸","pinyin":"bàba","ko":"아빠","tip":"爸를 두 번! 두 번째는 가볍게(경성).","trace":"爸","say":"爸爸","audio":"audio/d4c1.mp3"},"d4c2":{"zh":"妈妈","pinyin":"māma","ko":"엄마","tip":"1성 mā + 가벼운 ma. '마마'.","trace":"妈","say":"妈妈","audio":"audio/d4c2.mp3"},"d4c3":{"zh":"哥哥","pinyin":"gēge","ko":"형 · 오빠","tip":"gē + 가벼운 ge. 남자 형제 중 위.","trace":"哥","say":"哥哥","audio":"audio/d4c3.mp3"},"d4c4":{"zh":"姐姐","pinyin":"jiějie","ko":"언니 · 누나","tip":"jiě(3성) + 가벼운 jie. 여자 형제 중 위.","trace":"姐","say":"姐姐","audio":"audio/d4c4.mp3"},"d4c5":{"zh":"弟弟","pinyin":"dìdi","ko":"남동생","tip":"dì(4성) + 가벼운 di. 남자 동생.","trace":"弟","say":"弟弟","audio":"audio/d4c5.mp3"},"d4c6":{"zh":"妹妹","pinyin":"mèimei","ko":"여동생","tip":"mèi(4성) + 가벼운 mei. 여자 동생.","trace":"妹","say":"妹妹","audio":"audio/d4c6.mp3"},"d4c7":{"zh":"家","pinyin":"jiā","ko":"집 · 가족","tip":"1성 '지아'. 我家는 '우리 집'.","trace":"家","say":"家","audio":"audio/d4c7.mp3"},"d5c1":{"zh":"饭","pinyin":"fàn","ko":"밥","tip":"4성. '판' 하고 톡 떨어뜨려요.","trace":"饭","say":"饭","audio":"audio/d5c1.mp3"},"d5c2":{"zh":"水","pinyin":"shuǐ","ko":"물","tip":"3성! '슈에이'를 낮게 깔다가 올려요.","trace":"水","say":"水","audio":"audio/d5c2.mp3"},"d5c3":{"zh":"茶","pinyin":"chá","ko":"차 (녹차·홍차)","tip":"2성. 혀를 말아 '차'를 올려요.","trace":"茶","say":"茶","audio":"audio/d5c3.mp3"},"d5c4":{"zh":"好吃","pinyin":"hǎochī","ko":"맛있어요","tip":"好(좋다) + 吃(먹다) = 먹기 좋다 → 맛있어요!","trace":"吃","say":"好吃","audio":"audio/d5c4.mp3"},"d5c5":{"zh":"柿饼","pinyin":"shìbǐng","ko":"곶감","tip":"柿 '감' + 饼 '떡/전병' → 곶감! 우리 농장 특산품 🍊","trace":"柿","say":"柿饼","audio":"audio/d5c5.mp3"},"d5c6":{"zh":"苹果","pinyin":"píngguǒ","ko":"사과","tip":"苹(píng) 2성 + 果(guǒ) 3성.","trace":"果","say":"苹果","audio":"audio/d5c6.mp3"},"d5c7":{"zh":"我想吃…","pinyin":"wǒ xiǎng chī…","ko":"…먹고 싶어요","tip":"想은 '하고 싶다'. 我想吃柿饼! 곶감 먹고 싶어요!","trace":"想","say":"我想吃","audio":"audio/d5c7.mp3"},"d6c1":{"zh":"对不起","pinyin":"duìbuqǐ","ko":"미안해요","tip":"对(4성) + 不(가볍게) + 起(3성). '뒤이부치'.","trace":"对","say":"对不起","audio":"audio/d6c1.mp3"},"d6c2":{"zh":"没关系","pinyin":"méi guānxi","ko":"괜찮아요","tip":"没(2성) + 关系. '메이 꽌시'.","trace":"关","say":"没关系","audio":"audio/d6c2.mp3"},"d6c3":{"zh":"请","pinyin":"qǐng","ko":"(부디) …해 주세요","tip":"3성. 请坐 '앉으세요', 请问 '실례합니다'.","trace":"请","say":"请","audio":"audio/d6c3.mp3"},"d6c4":{"zh":"好","pinyin":"hǎo","ko":"좋아요 · 알았어요","tip":"3성. '하오'를 낮게 깔다가 올려요.","trace":"好","say":"好","audio":"audio/d6c4.mp3"},"d6c5":{"zh":"不行","pinyin":"bùxíng","ko":"안 돼요","tip":"不(bù) + 行(되다) = 안 돼요!","trace":"行","say":"不行","audio":"audio/d6c5.mp3"},"d6c6":{"zh":"听不懂","pinyin":"tīngbudǒng","ko":"잘 못 알아듣겠어요","tip":"听(듣다) + 不(못) + 懂(이해하다). 懂은 3성!","trace":"懂","say":"听不懂","audio":"audio/d6c6.mp3"},"d6c7":{"zh":"再说一遍","pinyin":"zài shuō yí biàn","ko":"한 번 더 말해 주세요","tip":"一은 4성 遍 앞에서 yí로 변해요! '짜이 슈어 이 삐엔'.","trace":"说","say":"再说一遍","audio":"audio/d6c7.mp3"}},"days":[{"day":1,"title":"기초 인사","emoji":"👋","sub":"처음 만났을 때 꼭 쓰는 인사 6개","kw":"你好 · 您好 · 谢谢 · 再见","cards":["d1c1","d1c2","d1c3","d1c4","d1c5","d1c6"],"trace":["你","您","早","再","谢","客"],"quizCount":6},{"day":2,"title":"자기소개","emoji":"🙋","sub":"이름과 국적을 말해 봐요","kw":"我叫… · 认识你很高兴 · 我是韩国人","cards":["d2c1","d2c2","d2c3","d2c4","d2c5"],"trace":["叫","名","认","韩","呢"],"quizCount":5},{"day":3,"title":"숫자 1~10 & 나이","emoji":"🔢","sub":"하나부터 열까지, 몇 살이에요?","kw":"一 · 二 · 三 … 十 · 几岁？","cards":["d3c1","d3c2","d3c3","d3c4","d3c5","d3c6","d3c7","d3c8","d3c9","d3c10","d3c11","d3c12"],"trace":["一","二","三","四","五","六","七","八","九","十","岁"],"quizCount":6},{"day":4,"title":"우리 가족","emoji":"👨‍👩‍👧‍👦","sub":"형·오빠, 언니·누나, 남동생·여동생","kw":"爸爸 · 妈妈 · 哥哥 · 姐姐 · 弟弟 · 妹妹","cards":["d4c1","d4c2","d4c3","d4c4","d4c5","d4c6","d4c7"],"trace":["爸","妈","哥","姐","弟","妹","家"],"quizCount":6},{"day":5,"title":"음식 & 과일","emoji":"🍊","sub":"우리 농장 곶감 柿饼도 있어요!","kw":"饭 · 水 · 茶 · 好吃 · 柿饼 · 苹果","cards":["d5c1","d5c2","d5c3","d5c4","d5c5","d5c6","d5c7"],"trace":["饭","水","茶","吃","柿","果","想"],"quizCount":6},{"day":6,"title":"매일 쓰는 한마디","emoji":"💬","sub":"미안해요, 괜찮아요, 다시 말해 주세요","kw":"对不起 · 没关系 · 听不懂 · 再说一遍","cards":["d6c1","d6c2","d6c3","d6c4","d6c5","d6c6","d6c7"],"trace":["对","关","请","好","行","懂","说"],"quizCount":6},{"day":7,"title":"총정리 챌린지","emoji":"🏆","sub":"Day 1~6에서 뽑은 10문제!","kw":"인사 · 자기소개 · 숫자 · 가족 · 음식 · 한마디","cards":["d1c5","d2c3","d3c11","d4c2","d5c5","d6c2"],"trace":["谢","认","岁","妈","柿","关","听"],"quizCount":10}],"quiz":[{"id":"d1q1","day":1,"text":"처음 만났을 때 “안녕하세요!” 중국어로 맞는 것은?","options":["你好 (nǐ hǎo)","再见 (zàijiàn)","谢谢 (xièxie)","早上好 (zǎoshang hǎo)"],"ans":0,"explain":"你好는 가장 기본 인사! 3성+3성은 앞을 2성처럼 '니하오'라고 들려요.","audio":"audio/d1c1.mp3","sayText":"你好"},{"id":"d1q2","day":1,"text":"谢谢 (xièxie)의 뜻은?","options":["고마워요","미안해요","천만에요","안녕히 가세요"],"ans":0,"explain":"谢谢는 '고마워요'. 대답은 不客气(bú kèqi)! 둘을 짝으로 외워요.","audio":"audio/d1c5.mp3","sayText":"谢谢"},{"id":"d1q3","day":1,"text":"再见 (zàijiàn)은 언제 쓸까요?","options":["헤어질 때","처음 만났을 때","고마울 때","아침에 일어났을 때"],"ans":0,"explain":"再见는 '또 만나요', 헤어지는 인사예요.","audio":"audio/d1c4.mp3","sayText":"再见"},{"id":"d1q4","day":1,"text":"早上好의 올바른 병음은?","options":["zǎoshang hǎo","zhǎoshàng hǎo","zǎoshàng hào","zàoshang hǎo"],"ans":0,"explain":"早 zǎo(3성) + 上 shang(경성) + 好 hǎo(3성). 上은 가볍게!","audio":"audio/d1c3.mp3","sayText":"早上好"},{"id":"d1q5","day":1,"text":"어른께 높여 하는 “안녕하세요”는?","options":["您好 (nín hǎo)","你好 (nǐ hǎo)","再见 (zàijiàn)","不客气 (bú kèqi)"],"ans":0,"explain":"你에 心(마음)을 더한 您은 높임말이에요.","audio":"audio/d1c2.mp3","sayText":"您好"},{"id":"d1q6","day":1,"text":"不客气의 올바른 병음은?","options":["bú kèqi","bù kèqi","bú kěqi","bù kěqì"],"ans":0,"explain":"不는 4성 앞에서 2성 bú로 변해요. 气는 가볍게(경성)!","audio":"audio/d1c6.mp3","sayText":"不客气"},{"id":"d2q1","day":2,"text":"我叫… 의 뜻은?","options":["제 이름은 …예요","이름이 뭐예요?","만나서 반가워요","저는 한국 사람이에요"],"ans":0,"explain":"叫는 '부르다'. 我叫 + 이름 → '제 이름은 ~라고 불러요'.","audio":"audio/d2c1.mp3","sayText":"我叫"},{"id":"d2q2","day":2,"text":"“이름이 뭐예요?” 중국어로 맞는 것은?","options":["你叫什么名字？","我叫…","认识你很高兴","我是韩国人"],"ans":0,"explain":"你(너) + 叫(부르다) + 什么(무엇) + 名字(이름) → 이름이 뭐예요?","audio":"audio/d2c2.mp3","sayText":"你叫什么名字？"},{"id":"d2q3","day":2,"text":"认识你很高兴의 올바른 병음은?","options":["rènshi nǐ hěn gāoxìng","rènshí nǐ hěn gāoxīng","rénshi nǐ hèn gāoxìng","rènshi nǐ hěn gàoxìng"],"ans":0,"explain":"认识의 识는 가볍게(경성) '런스', 高兴은 gāoxìng!","audio":"audio/d2c3.mp3","sayText":"认识你很高兴"},{"id":"d2q4","day":2,"text":"“저는 한국 사람이에요” 중국어로 맞는 것은?","options":["我是韩国人","我是中国","我叫韩国人","你呢？"],"ans":0,"explain":"我(나) + 是(~이다) + 韩国(한국) + 人(사람).","audio":"audio/d2c4.mp3","sayText":"我是韩国人"},{"id":"d2q5","day":2,"text":"韩国人의 뜻은?","options":["한국 사람","중국 사람","한국어","일본 사람"],"ans":0,"explain":"韩国은 '한국', 人은 '사람'이에요.","audio":"audio/d2c4.mp3","sayText":"我是韩国人"},{"id":"d3q1","day":3,"text":"七 (qī)은 숫자 몇일까요?","options":["7","4","9","10"],"ans":0,"explain":"七 qī는 7! 1성으로 높고 평평하게 '치~'.","audio":"audio/d3c7.mp3","sayText":"七"},{"id":"d3q2","day":3,"text":"五의 올바른 병음은?","options":["wǔ","wū","wú","wù"],"ans":0,"explain":"五는 3성 wǔ. 낮게 깔다가 올려요.","audio":"audio/d3c5.mp3","sayText":"五"},{"id":"d3q3","day":3,"text":"“열(10)”은 중국어로?","options":["十 (shí)","一 (yī)","八 (bā)","六 (liù)"],"ans":0,"explain":"十 shí는 10! 2성으로 올려서 '쓰~'.","audio":"audio/d3c10.mp3","sayText":"十"},{"id":"d3q4","day":3,"text":"“몇 살이에요?” 중국어로 맞는 것은?","options":["几岁？(jǐ suì?)","叫什么？","你好吗？","再见！"],"ans":0,"explain":"几 '몇' + 岁 '살' → 几岁? 나이를 물을 때 꼭!","audio":"audio/d3c11.mp3","sayText":"几岁？"},{"id":"d3q5","day":3,"text":"我十二岁의 뜻은?","options":["저는 12살이에요","저는 11살이에요","저는 2살이에요","저는 20살이에요"],"ans":0,"explain":"十(10) + 二(2) = 十二(12). 我十二岁 → 저는 12살이에요.","audio":"audio/d3c12.mp3","sayText":"我十二岁"},{"id":"d3q6","day":3,"text":"八의 올바른 병음은?","options":["bā","bǎ","bà","pā"],"ans":0,"explain":"八은 1성 bā. '빠~' 하고 길게.","audio":"audio/d3c8.mp3","sayText":"八"},{"id":"d4q1","day":4,"text":"妈妈 (māma)의 뜻은?","options":["엄마","아빠","언니","동생"],"ans":0,"explain":"妈妈는 '엄마'. 妈를 두 번, 두 번째는 가볍게!","audio":"audio/d4c2.mp3","sayText":"妈妈"},{"id":"d4q2","day":4,"text":"“언니 · 누나”는 중국어로?","options":["姐姐 (jiějie)","妹妹 (mèimei)","哥哥 (gēge)","弟弟 (dìdi)"],"ans":0,"explain":"姐姐는 여자 형제 중 위 → 언니·누나.","audio":"audio/d4c4.mp3","sayText":"姐姐"},{"id":"d4q3","day":4,"text":"弟弟의 올바른 병음은?","options":["dìdi","dīdi","dìdì","tìdi"],"ans":0,"explain":"弟는 4성 dì, 두 번째는 가볍게 di → dìdi.","audio":"audio/d4c5.mp3","sayText":"弟弟"},{"id":"d4q4","day":4,"text":"“남동생”은 중국어로?","options":["弟弟 (dìdi)","哥哥 (gēge)","妹妹 (mèimei)","姐姐 (jiějie)"],"ans":0,"explain":"弟弟는 남동생! 여동생은 妹妹예요.","audio":"audio/d4c5.mp3","sayText":"弟弟"},{"id":"d4q5","day":4,"text":"家 (jiā)의 뜻은?","options":["집 · 가족","밥","엄마","학교"],"ans":0,"explain":"家는 '집', 또한 '가족'. 我家는 '우리 집'.","audio":"audio/d4c7.mp3","sayText":"家"},{"id":"d4q6","day":4,"text":"哥哥 (gēge)는 누구를 가리킬까요?","options":["형 · 오빠","남동생","언니 · 누나","여동생"],"ans":0,"explain":"哥哥는 남자 형제 중 위 → 형·오빠.","audio":"audio/d4c3.mp3","sayText":"哥哥"},{"id":"d5q1","day":5,"text":"柿饼의 올바른 병음은?","options":["shìbǐng","shìbīng","shībǐng","shíbǐng"],"ans":0,"explain":"柿 shì(4성) + 饼 bǐng(3성) → 곶감! 우리 농장 특산품 🍊","audio":"audio/d5c5.mp3","sayText":"柿饼"},{"id":"d5q2","day":5,"text":"“곶감”은 중국어로?","options":["柿饼 (shìbǐng)","苹果 (píngguǒ)","好吃 (hǎochī)","茶 (chá)"],"ans":0,"explain":"柿 '감' + 饼 '떡/전병' = 柿饼, 곶감!","audio":"audio/d5c5.mp3","sayText":"柿饼"},{"id":"d5q3","day":5,"text":"好吃 (hǎochī)의 뜻은?","options":["맛있어요","배고파요","매워요","달아요"],"ans":0,"explain":"好(좋다) + 吃(먹다) → 맛있어요!","audio":"audio/d5c4.mp3","sayText":"好吃"},{"id":"d5q4","day":5,"text":"苹果 (píngguǒ)의 뜻은?","options":["사과","배","감","포도"],"ans":0,"explain":"苹果는 '사과'. 苹(píng) 2성 + 果(guǒ) 3성.","audio":"audio/d5c6.mp3","sayText":"苹果"},{"id":"d5q5","day":5,"text":"“먹고 싶어요”를 만들려면?","options":["我想吃… (wǒ xiǎng chī…)","我是吃…","你好吃…","我不吃…"],"ans":0,"explain":"我(나) + 想(~하고 싶다) + 吃(먹다) → 我想吃…","audio":"audio/d5c7.mp3","sayText":"我想吃"},{"id":"d5q6","day":5,"text":"水의 올바른 병음은?","options":["shuǐ","shuī","shuí","shuì"],"ans":0,"explain":"水는 3성 shuǐ. 낮게 깔다가 올려요.","audio":"audio/d5c2.mp3","sayText":"水"},{"id":"d6q1","day":6,"text":"对不起 (duìbuqǐ)의 뜻은?","options":["미안해요","괜찮아요","고마워요","안 돼요"],"ans":0,"explain":"对不起는 '미안해요'. 대답은 没关系(méi guānxi)!","audio":"audio/d6c1.mp3","sayText":"对不起"},{"id":"d6q2","day":6,"text":"没关系의 올바른 병음은?","options":["méi guānxi","měi guānxi","méi guǎnxi","mèi guānxi"],"ans":0,"explain":"没는 2성 méi, 关系는 guānxi(시는 가볍게).","audio":"audio/d6c2.mp3","sayText":"没关系"},{"id":"d6q3","day":6,"text":"“실례합니다 / …해 주세요”에 쓰는 말은?","options":["请 (qǐng)","好 (hǎo)","不行 (bùxíng)","谢谢 (xièxie)"],"ans":0,"explain":"请은 3성 qǐng. 请问 '실례합니다', 请坐 '앉으세요'.","audio":"audio/d6c3.mp3","sayText":"请"},{"id":"d6q4","day":6,"text":"“안 돼요”는 중국어로?","options":["不行 (bùxíng)","好 (hǎo)","没关系 (méi guānxi)","听不懂 (tīngbudǒng)"],"ans":0,"explain":"不(안) + 行(되다) → 不行, 안 돼요!","audio":"audio/d6c5.mp3","sayText":"不行"},{"id":"d6q5","day":6,"text":"听不懂 (tīngbudǒng)의 뜻은?","options":["잘 못 알아듣겠어요","한 번 더 말해 주세요","괜찮아요","안 돼요"],"ans":0,"explain":"听(듣다) + 不(못) + 懂(이해하다) → 잘 못 알아듣겠어요.","audio":"audio/d6c6.mp3","sayText":"听不懂"},{"id":"d6q6","day":6,"text":"再说一遍에서 一은 어떻게 읽을까요?","options":["yí (2성)","yī (1성)","yǐ (3성)","yì (4성)"],"ans":0,"explain":"一은 4성 遍(biàn) 앞에서 2성 yí로 변해요! zài shuō yí biàn.","audio":"audio/d6c7.mp3","sayText":"再说一遍"},{"id":"d7q1","day":7,"text":"早上好 (zǎoshang hǎo)의 뜻은?","options":["좋은 아침이에요","안녕히 주무세요","만나서 반가워요","고마워요"],"ans":0,"explain":"早 '이르다/아침' + 上 + 好 → 좋은 아침이에요!","audio":"audio/d1c3.mp3","sayText":"早上好"},{"id":"d7q2","day":7,"text":"“만나서 반가워요” 중국어로 맞는 것은?","options":["认识你很高兴","我叫…","你叫什么名字？","我是韩国人"],"ans":0,"explain":"认识你很高兴(rènshi nǐ hěn gāoxìng) → 만나서 반가워요.","audio":"audio/d2c3.mp3","sayText":"认识你很高兴"},{"id":"d7q3","day":7,"text":"姐姐의 올바른 병음은?","options":["jiějie","jiějǐe","jiējie","jièjie"],"ans":0,"explain":"姐는 3성 jiě, 두 번째는 가볍게 jie.","audio":"audio/d4c4.mp3","sayText":"姐姐"},{"id":"d7q4","day":7,"text":"十 (shí)은 숫자 몇일까요?","options":["10","4","7","1"],"ans":0,"explain":"十 shí는 10. 1성 一, 2성 二 … 하고 세어 봐요!","audio":"audio/d3c10.mp3","sayText":"十"},{"id":"d7q5","day":7,"text":"“곶감”은 중국어로?","options":["柿饼 (shìbǐng)","苹果 (píngguǒ)","饭 (fàn)","茶 (chá)"],"ans":0,"explain":"柿饼! 우리 농장 대표 간식 🍊","audio":"audio/d5c5.mp3","sayText":"柿饼"},{"id":"d7q6","day":7,"text":"不客气의 올바른 병음은?","options":["bú kèqi","bù kèqi","bú kěqì","bù kěqi"],"ans":0,"explain":"不는 4성 앞에서 bú! 气는 가볍게.","audio":"audio/d1c6.mp3","sayText":"不客气"},{"id":"d7q7","day":7,"text":"听不懂 (tīngbudǒng)의 뜻은?","options":["잘 못 알아듣겠어요","한 번 더 말해 주세요","미안해요","괜찮아요"],"ans":0,"explain":"听(듣다) + 不(못) + 懂(이해하다).","audio":"audio/d6c6.mp3","sayText":"听不懂"},{"id":"d7q8","day":7,"text":"我十二岁의 뜻은?","options":["저는 12살이에요","저는 20살이에요","저는 11살이에요","저는 2살이에요"],"ans":0,"explain":"十(10) + 二(2) = 12. 我十二岁!","audio":"audio/d3c12.mp3","sayText":"我十二岁"},{"id":"d7q9","day":7,"text":"我想吃苹果의 뜻은?","options":["사과 먹고 싶어요","사과 먹기 싫어요","곶감 먹고 싶어요","물 마시고 싶어요"],"ans":0,"explain":"我想吃…(~먹고 싶어요) + 苹果(사과)!","audio":"audio/d5c7.mp3","sayText":"我想吃"},{"id":"d7q10","day":7,"text":"누가 “对不起!”라고 하면 뭐라고 대답할까요?","options":["没关系 (méi guānxi)","你好 (nǐ hǎo)","谢谢 (xièxie)","再见 (zàijiàn)"],"ans":0,"explain":"对不起에는 没关系(괜찮아요)로 대답해요.","audio":"audio/d6c2.mp3","sayText":"没关系"}],"tones":[{"n":1,"syl":"mā","char":"妈","ko":"엄마","desc":"높고 평평하게","ex":"높은 음을 그대로 길게, 노래하듯 “마~”","say":"妈","path":"M10,16 L110,16","color":"#E8A93C","audio":"audio/tone1.mp3"},{"n":2,"syl":"chá","char":"茶","ko":"차","desc":"낮게 시작해 쭉 올리기","ex":"“뭐?” 하고 되물을 때처럼 끝을 올려요.","say":"茶","path":"M10,50 Q66,48 110,12","color":"#5FAE94","audio":"audio/tone2.mp3"},{"n":3,"syl":"shuǐ","char":"水","ko":"물","desc":"낮게 깔았다가 살짝 올리기","ex":"“음…” 고민하듯 낮게 깔았다가 끝만 올려요.","say":"水","path":"M10,30 Q60,60 110,26","color":"#7C9CC4","audio":"audio/tone3.mp3"},{"n":4,"syl":"xiè","char":"谢","ko":"고맙다","desc":"높게 치고 뚝 떨어뜨리기","ex":"“야!” 하고 단호하게 내리꽂아요.","say":"谢","path":"M10,12 Q70,14 110,54","color":"#E87561","audio":"audio/tone4.mp3"},{"n":0,"syl":"ma","char":"吗","ko":"의문 조사","desc":"짧고 가볍게 (경성)","ex":"힘 빼고 톡, 짧게. “~니?”","say":"吗","path":"M54,30 L70,30","color":"#947347","audio":"audio/tone0.mp3"}],"toneTips":["3성 + 3성은 앞을 2성으로! 你好(nǐ hǎo) → '니 하오'","不(bù)는 4성 앞에서 bú로! 不客气 → bú kèqi","一(yī)은 4성 앞에서 yí로! 一遍 → yí biàn","zh / ch / sh는 혀를 말아서, j / q / x는 혀를 내리고 입술을 옆으로!","ü는 입술을 '위' 모양으로 하고 '이' 소리!"]};
+
+  var STORE_KEY = 'chinese_talk_v1';
+  var Q_BY_ID = {};
+  DATA.quiz.forEach(function (q) { Q_BY_ID[q.id] = q; });
+
+  function $(sel, el) { return (el || document).querySelector(sel); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function dateStr(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function todayStr() { return dateStr(new Date()); }
+  function yestStr() { var d = new Date(); d.setDate(d.getDate() - 1); return dateStr(d); }
+  function baseUrl() { return location.origin + location.pathname; }
+
+  // ───────────── storage
+  function freshLearner() { return { answered: 0, correct: 0, streak: 0, lastStudy: '', days: {}, wrong: {} }; }
+
+  function loadStore() {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { s = null; }
+    if (!s || typeof s !== 'object') s = {};
+    s.v = 1;
+    if (!s.learners || typeof s.learners !== 'object') s.learners = {};
+    DATA.learners.forEach(function (L) {
+      if (!s.learners[L.id] || typeof s.learners[L.id] !== 'object') s.learners[L.id] = freshLearner();
+      var l = s.learners[L.id];
+      if (!l.days || typeof l.days !== 'object') l.days = {};
+      if (!l.wrong || typeof l.wrong !== 'object') l.wrong = {};
+      if (typeof l.answered !== 'number') l.answered = 0;
+      if (typeof l.correct !== 'number') l.correct = 0;
+      if (typeof l.streak !== 'number') l.streak = 0;
+      if (typeof l.lastStudy !== 'string') l.lastStudy = '';
+    });
+    if (!s.active || !DATA.learners.some(function (L) { return L.id === s.active; })) s.active = DATA.learners[0].id;
+    return s;
+  }
+  var store = loadStore();
+  function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {} }
+
+  function me() { return DATA.learners.filter(function (x) { return x.id === store.active; })[0]; }
+  function ln() { return store.learners[store.active]; }
+  function totalStars(l) {
+    var s = 0;
+    Object.keys(l.days).forEach(function (d) { s += (l.days[d] && l.days[d].best) || 0; });
+    return s;
+  }
+  function completedCount(l) {
+    return Object.keys(l.days).filter(function (d) { return l.days[d] && l.days[d].best != null; }).length;
+  }
+  function effStreak(l) {
+    if (l.lastStudy === todayStr() || l.lastStudy === yestStr()) return l.streak || 0;
+    return 0;
+  }
+  function accuracy(l) { return l.answered > 0 ? Math.round(l.correct / l.answered * 100) : null; }
+  function dayByNum(n) { return DATA.days.filter(function (d) { return d.day === n; })[0]; }
+  function quizOfDay(n) { return DATA.quiz.filter(function (q) { return q.day === n; }); }
+  function wrongCount() { return Object.keys(ln().wrong).filter(function (id) { return !!Q_BY_ID[id]; }).length; }
+
+  function recDay() {
+    var l = ln();
+    for (var i = 0; i < DATA.days.length; i++) {
+      var d = DATA.days[i];
+      if (!l.days[d.day] || l.days[d.day].best == null) return d.day;
+    }
+    var worst = 2, pick = DATA.days[0].day;
+    DATA.days.forEach(function (d) {
+      var x = l.days[d.day];
+      var r = x && x.total ? x.best / x.total : 0;
+      if (r < worst) { worst = r; pick = d.day; }
+    });
+    if (worst === 1) return 7;
+    return pick;
+  }
+
+  // ───────────── ui state + url
+  var params = new URLSearchParams(location.search);
+  var uParam = params.get('user');
+  if (uParam && DATA.learners.some(function (L) { return L.id === uParam; })) store.active = uParam;
+  var dParam = parseInt(params.get('day'), 10);
+
+  var ui = {
+    view: 'home', day: null, stage: 'cards', cardIdx: 0, flipped: false,
+    quiz: null, traceIdx: 0, traceGuide: true, modal: null
+  };
+  if (dParam >= 1 && dParam <= 7) { ui.view = 'day'; ui.day = dParam; }
+
+  function syncUrl() {
+    var p = new URLSearchParams();
+    if (ui.view === 'day' && ui.day) p.set('day', ui.day);
+    p.set('user', store.active);
+    var q = p.toString();
+    try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (e) {}
+  }
+
+  // ───────────── audio
+  var curAudio = null;
+  function pickZhVoice() {
+    try {
+      var vs = window.speechSynthesis.getVoices() || [];
+      var zh = vs.filter(function (v) { return /^zh/i.test(v.lang || ''); });
+      var cn = zh.filter(function (v) { return /CN|Hans|cmn/i.test(v.lang || ''); });
+      return cn[0] || zh[0] || null;
+    } catch (e) { return null; }
+  }
+  function speak(text, slow) {
+    if (!text || !('speechSynthesis' in window)) { toast('이 기기에서는 소리를 재생할 수 없어요'); return; }
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN';
+      u.rate = slow ? 0.55 : 0.8;
+      var v = pickZhVoice();
+      if (v) u.voice = v;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function playSound(src, slow, text) {
+    var fell = false;
+    function fallback() { if (fell) return; fell = true; speak(text, slow); }
+    try {
+      if (curAudio) { try { curAudio.pause(); } catch (e) {} }
+      var a = new Audio(src);
+      curAudio = a;
+      try { a.preservesPitch = true; a.webkitPreservesPitch = true; } catch (e) {}
+      try { a.playbackRate = slow ? 0.75 : 1; } catch (e) {}
+      a.onerror = fallback;
+      var p = a.play();
+      if (p && p.catch) p.catch(fallback);
+    } catch (e) { fallback(); }
+  }
+  try { if ('speechSynthesis' in window) speechSynthesis.getVoices(); } catch (e) {}
+
+  // ───────────── toast
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('on'); }, 2300);
+  }
+
+  function copyText(text) {
+    function done() { toast('복사했어요! 카톡에 붙여넣기 하세요 💬'); }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select(); ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) done(); else toast('아래 결과를 길게 눌러 복사해 주세요');
+      } catch (e) { toast('아래 결과를 길게 눌러 복사해 주세요'); }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else fallback();
+    } catch (e) { fallback(); }
+  }
+
+  // ───────────── quiz session
+  function shuffleQ(q) {
+    var idx = [0, 1, 2, 3];
+    for (var i = idx.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = idx[i]; idx[i] = idx[j]; idx[j] = t;
+    }
+    return Object.assign({}, q, {
+      options: idx.map(function (k) { return q.options[k]; }),
+      ans: idx.indexOf(q.ans)
+    });
+  }
+  function startQuiz(day) {
+    ui.quiz = { mode: 'normal', day: day, qs: quizOfDay(day).map(shuffleQ), idx: 0, selected: -1, locked: false, correct: 0, done: false, newBest: false, firstTry: false };
+  }
+  function startReview() {
+    var ids = Object.keys(ln().wrong).filter(function (id) { return !!Q_BY_ID[id]; });
+    if (!ids.length) return;
+    ids.sort(function (a, b) { return (Q_BY_ID[a].day - Q_BY_ID[b].day) || (a < b ? -1 : 1); });
+    ui.quiz = { mode: 'review', day: null, qs: ids.map(function (id) { return shuffleQ(Q_BY_ID[id]); }), idx: 0, selected: -1, locked: false, correct: 0, done: false, newBest: false, firstTry: false };
+    ui.view = 'review';
+    ui.modal = null;
+    try { window.scrollTo(0, 0); } catch (e) {}
+    render();
+  }
+  function answer(i) {
+    var qz = ui.quiz;
+    if (!qz || qz.locked || qz.done) return;
+    var q = qz.qs[qz.idx];
+    qz.locked = true;
+    qz.selected = i;
+    var ok = i === q.ans;
+    if (ok) qz.correct += 1;
+    var l = ln();
+    l.answered += 1;
+    if (ok) l.correct += 1;
+    if (ok) { delete l.wrong[q.id]; }
+    else { l.wrong[q.id] = { day: q.day, at: Date.now() }; }
+    save();
+    render();
+  }
+  function nextQuestion() {
+    var qz = ui.quiz;
+    if (!qz || !qz.locked) return;
+    if (qz.idx < qz.qs.length - 1) {
+      qz.idx += 1; qz.locked = false; qz.selected = -1;
+      render();
+    } else {
+      finishQuiz();
+    }
+  }
+  function finishQuiz() {
+    var qz = ui.quiz;
+    if (!qz || qz.done) return;
+    qz.done = true;
+    var l = ln();
+    var today = todayStr();
+    if (l.lastStudy !== today) {
+      l.streak = (l.lastStudy === yestStr()) ? (l.streak || 0) + 1 : 1;
+      l.lastStudy = today;
+    }
+    if (qz.mode === 'normal') {
+      var d = l.days[qz.day] || {};
+      var prevBest = (d.best != null) ? d.best : -1;
+      var nowIso = new Date().toISOString();
+      d.last = qz.correct;
+      d.total = qz.qs.length;
+      d.attempts = (d.attempts || 0) + 1;
+      d.lastAt = nowIso;
+      if (prevBest < 0) { d.best = qz.correct; qz.firstTry = true; }
+      else if (qz.correct > prevBest) { d.best = qz.correct; d.bestAt = nowIso; qz.newBest = true; }
+      if (d.completedAt == null) d.completedAt = nowIso;
+      l.days[qz.day] = d;
+    }
+    save();
+    render();
+    var st = $('.stage');
+    if (st && st.getBoundingClientRect) {
+      try {
+        var y = st.getBoundingClientRect().top + window.pageYOffset - 110;
+        window.scrollTo(0, Math.max(0, y));
+      } catch (e) {}
+    }
+  }
+  function resultText(qz) {
+    var L = me();
+    var n = qz.qs.length;
+    var filled = qz.correct > 0 ? new Array(qz.correct + 1).join('★') : '☆';
+    var lines = [];
+    if (qz.mode === 'review') {
+      lines.push(L.name + ' · 오답 복습 완료! ' + qz.correct + '/' + n + '점 ' + filled);
+      lines.push('👉 ' + baseUrl() + '?user=' + L.id);
+    } else {
+      var d = dayByNum(qz.day);
+      lines.push(L.name + ' · Day ' + qz.day + ' 완료! ' + qz.correct + '/' + n + '점 ' + filled);
+      lines.push(d.emoji + ' ' + d.title + ' · 정답률 ' + Math.round(qz.correct / n * 100) + '%');
+      var nextDay = qz.day < 7 ? qz.day + 1 : 7;
+      lines.push('👉 ' + baseUrl() + '?day=' + nextDay + '&user=' + L.id);
+    }
+    return lines.join('\n');
+  }
+
+  // ───────────── trace pad
+  var traceCtx = null, traceDrawing = false, traceLast = null, traceCardMap = null;
+  function findCardForTrace(ch) {
+    if (!traceCardMap) {
+      traceCardMap = {};
+      Object.keys(DATA.cards).forEach(function (id) {
+        var c = DATA.cards[id];
+        if ((c.trace + ' ' + c.zh).indexOf(ch) >= 0 && !traceCardMap[ch]) traceCardMap[ch] = id;
+      });
+    }
+    return traceCardMap[ch] || null;
+  }
+  function setupTrace() {
+    var cv = $('#traceCanvas'), padEl = $('#tracePad');
+    if (!cv || !padEl) return;
+    var rect = padEl.getBoundingClientRect();
+    if (!rect.width) return;
+    var dpr = window.devicePixelRatio || 1;
+    cv.width = Math.round(rect.width * dpr);
+    cv.height = Math.round(rect.height * dpr);
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 11; ctx.strokeStyle = '#49382B'; ctx.fillStyle = '#49382B';
+    traceCtx = ctx;
+    function getPos(e) {
+      var r = cv.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+    function dot(p) { ctx.beginPath(); ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2); ctx.fill(); }
+    function down(e) {
+      e.preventDefault();
+      traceDrawing = true; traceLast = getPos(e);
+      try { if (cv.setPointerCapture && e.pointerId != null) cv.setPointerCapture(e.pointerId); } catch (err) {}
+      dot(traceLast);
+    }
+    function move(e) {
+      if (!traceDrawing || !traceLast) return;
+      e.preventDefault();
+      var p = getPos(e);
+      ctx.beginPath(); ctx.moveTo(traceLast.x, traceLast.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+      traceLast = p;
+    }
+    function up() { traceDrawing = false; traceLast = null; }
+    if (window.PointerEvent) {
+      cv.addEventListener('pointerdown', down);
+      cv.addEventListener('pointermove', move);
+      cv.addEventListener('pointerup', up);
+      cv.addEventListener('pointercancel', up);
+      cv.addEventListener('pointerleave', up);
+    } else {
+      cv.addEventListener('mousedown', down);
+      cv.addEventListener('mousemove', move);
+      document.addEventListener('mouseup', up);
+      cv.addEventListener('touchstart', function (e) { var t = e.touches[0]; if (t) down({ preventDefault: function () { e.preventDefault(); }, clientX: t.clientX, clientY: t.clientY }); }, { passive: false });
+      cv.addEventListener('touchmove', function (e) { var t = e.touches[0]; if (t) move({ preventDefault: function () { e.preventDefault(); }, clientX: t.clientX, clientY: t.clientY }); }, { passive: false });
+      cv.addEventListener('touchend', up);
+    }
+  }
+  function clearTrace() {
+    if (!traceCtx) return;
+    try {
+      var c = traceCtx.canvas;
+      traceCtx.save(); traceCtx.setTransform(1, 0, 0, 1, 0, 0); traceCtx.clearRect(0, 0, c.width, c.height); traceCtx.restore();
+    } catch (e) {}
+  }
+
+  // ───────────── views
+  function topbarHTML() {
+    var tabs = DATA.learners.map(function (L) {
+      var l = store.learners[L.id];
+      var on = L.id === store.active;
+      var tag = L.tag ? '<span class="gr">' + esc(L.tag) + '</span>' : '<span class="gr">&nbsp;</span>';
+      return '<button class="ltab' + (on ? ' on' : '') + '" data-act="learner" data-id="' + L.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="nm">' + esc(L.name) + '</span>' + tag +
+        '<span class="st"><span class="dot" style="background:' + L.color + '"></span>★ ' + totalStars(l) + '</span></button>';
+    }).join('');
+    return '<header class="topbar">' +
+      '<div class="brand">' +
+        '<div class="logo zhfont">汉</div>' +
+        '<div class="brand-txt"><h1>삼남매 중국어 톡</h1><p>매일 10분 · 기초 중국어 7일</p></div>' +
+        '<button class="tone-btn" data-act="open-tones">📈 성조</button>' +
+      '</div>' +
+      '<div class="learners" role="tablist" aria-label="학습자 선택">' + tabs + '</div>' +
+      '</header>';
+  }
+
+  function dayCardHTML(d, rec) {
+    var l = ln();
+    var x = l.days[d.day];
+    var isDone = x && x.best != null;
+    var isRec = d.day === rec;
+    var qn = quizOfDay(d.day).length;
+    var badge = '';
+    if (isRec) badge = '<span class="dbadge today">✨ 오늘 추천</span>';
+    else if (isDone) badge = '<span class="dbadge done">✓ 완료</span>';
+    var star = isDone
+      ? '<span class="dstar">★ ' + x.best + '/' + (x.total || qn) + '</span>'
+      : '<span class="dstar none">퀴즈 ' + qn + '문제</span>';
+    return '<button class="dcard' + (d.day === 7 ? ' wide' : '') + (isRec ? ' recday' : '') + '" data-act="open-day" data-day="' + d.day + '">' +
+      '<div class="dtop"><span class="dnum">DAY ' + d.day + '</span>' + badge + '</div>' +
+      '<div class="dmain"><span class="demoji">' + d.emoji + '</span><span class="dtitle">' + esc(d.title) + '</span></div>' +
+      '<div class="dkw">' + esc(d.kw) + '</div>' +
+      '<div class="dfoot"><span>카드 ' + d.cards.length + ' · 퀴즈 ' + qn + ' · 쓰기 ' + d.trace.length + '</span>' + star + '</div>' +
+      '</button>';
+  }
+
+  function homeHTML() {
+    var L = me(), l = ln();
+    var comp = completedCount(l), acc = accuracy(l), st = effStreak(l), stars = totalStars(l);
+    var rec = recDay();
+    var rd = dayByNum(rec);
+    var recDone = l.days[rec] && l.days[rec].best != null;
+    var recQn = quizOfDay(rec).length;
+    var track = DATA.days.map(function (d) {
+      var x = l.days[d.day];
+      return '<i class="' + (x && x.best != null ? 'on' : '') + '"></i>';
+    }).join('');
+    var cards = DATA.days.map(function (d) { return dayCardHTML(d, rec); }).join('');
+    var wc = wrongCount();
+    return '<section class="hero card">' +
+        '<div class="hero-hello">' + esc(L.name) + ', 오늘도 한 입 🍊</div>' +
+        '<div class="hero-sub">매일 10분이면 충분해요 · 하루에 한 Day!</div>' +
+        '<div class="stat-grid">' +
+          '<div class="stat"><div class="v gold">★ ' + stars + '</div><div class="l">누적 별</div></div>' +
+          '<div class="stat"><div class="v">🔥 ' + st + '일</div><div class="l">연속 학습</div></div>' +
+          '<div class="stat"><div class="v">' + comp + '/7</div><div class="l">완료 Day</div></div>' +
+          '<div class="stat"><div class="v">' + (acc == null ? '–' : acc + '%') + '</div><div class="l">정답률</div></div>' +
+        '</div>' +
+        '<div class="day-track" aria-hidden="true">' + track + '</div>' +
+      '</section>' +
+      '<button class="rec" data-act="open-day" data-day="' + rec + '">' +
+        '<span class="rec-badge">✨ 오늘의 추천</span>' +
+        '<span class="rec-row">' +
+          '<span class="rec-emoji">' + rd.emoji + '</span>' +
+          '<span class="rec-txt"><span class="rec-day" style="display:block">DAY ' + rd.day + '</span>' +
+            '<span class="rec-title" style="display:block">' + esc(rd.title) + '</span>' +
+            '<span class="rec-sub" style="display:block">' + esc(rd.sub) + '</span></span>' +
+          '<span class="rec-go">' + (recDone ? '복습 →' : '시작 →') + '</span>' +
+        '</span>' +
+      '</button>' +
+      '<div class="section-head"><h2>Day 1 ~ 7</h2><span>하루 한 Day · 카드 ' + '→' + ' 퀴즈 ' + '→' + ' 따라 쓰기</span></div>' +
+      '<div class="day-grid">' + cards + '</div>' +
+      '<div class="quick-grid">' +
+        '<button class="quick" data-act="open-wrong"><span class="qi">📕</span><span>오답 노트</span>' + (wc ? '<span class="qb">' + wc + '</span>' : '') + '</button>' +
+        '<button class="quick" data-act="open-board"><span class="qi">🏅</span><span>성취도 보드</span></button>' +
+        '<button class="quick" data-act="open-tones"><span class="qi">📈</span><span>성조 치트시트</span></button>' +
+      '</div>' +
+      '<div class="footnote">이 기기에 자동 저장됩니다 · 카톡 결과 복사로 가족과 공유해요</div>';
+  }
+
+  function cardsStageHTML(d) {
+    var ids = d.cards;
+    var i = Math.min(ui.cardIdx, ids.length - 1);
+    var c = DATA.cards[ids[i]];
+    var dots = ids.map(function (_, k) {
+      return '<i class="' + (k === i ? 'cur' : (k < i ? 'on' : '')) + '"></i>';
+    }).join('');
+    var audioBtns = '<div class="fc-audio">' +
+      '<button class="ab pri" data-act="play" data-src="' + c.audio + '" data-text="' + esc(c.say || c.zh) + '" data-slow="0">🔊 듣기</button>' +
+      '<button class="ab" data-act="play" data-src="' + c.audio + '" data-text="' + esc(c.say || c.zh) + '" data-slow="1">🐢 천천히</button>' +
+    '</div>';
+    var isLast = i === ids.length - 1;
+    return '<div class="fc-meta"><span>카드 <b>' + (i + 1) + '</b> / ' + ids.length + '</span><span class="dots">' + dots + '</span></div>' +
+      '<div class="fc' + (ui.flipped ? ' flipped' : '') + '" data-act="flip" role="button" aria-label="카드를 눌러 뜻 보기">' +
+        '<div class="fc-inner">' +
+          '<div class="fc-face fc-front">' +
+            '<div class="fc-zh zhfont">' + esc(c.zh) + '</div>' +
+            audioBtns +
+            '<div class="fc-hint">👆 카드를 탭하면 뜻이 보여요</div>' +
+          '</div>' +
+          '<div class="fc-face fc-back">' +
+            '<div class="fc-py">' + esc(c.pinyin) + '</div>' +
+            '<div class="fc-ko">' + esc(c.ko) + '</div>' +
+            '<div class="fc-tip">💡 ' + esc(c.tip) + '</div>' +
+            audioBtns +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="fc-nav">' +
+        '<button class="btn" data-act="card-prev"' + (i === 0 ? ' disabled' : '') + '>← 이전</button>' +
+        (isLast
+          ? '<button class="btn primary" data-act="stage" data-stage="quiz">퀴즈 풀기 →</button>'
+          : '<button class="btn primary" data-act="card-next">다음 →</button>') +
+      '</div>';
+  }
+
+  function quizStageHTML() {
+    var qz = ui.quiz;
+    if (!qz) return '';
+    if (qz.done) return doneHTML();
+    var q = qz.qs[qz.idx];
+    var n = qz.qs.length;
+    var done = qz.idx + (qz.locked ? 1 : 0);
+    var pct = Math.round(done / n * 100);
+    var letters = ['A', 'B', 'C', 'D'];
+    var opts = q.options.map(function (o, i) {
+      var cls = 'opt';
+      if (qz.locked) {
+        if (i === q.ans) cls += ' correct';
+        else if (i === qz.selected) cls += ' wrong';
+        else cls += ' dim';
+      }
+      return '<button class="' + cls + '" data-act="answer" data-i="' + i + '"' + (qz.locked ? ' disabled' : '') + '>' +
+        '<span class="oi">' + letters[i] + '</span><span>' + esc(o) + '</span></button>';
+    }).join('');
+    var fb = '';
+    if (qz.locked) {
+      var ok = qz.selected === q.ans;
+      fb = '<div class="q-fb ' + (ok ? 'good' : 'bad') + '">' +
+        '<div class="fb-t">' + (ok ? '⭕ 정답이에요! ★ +1' : '❌ 아쉬워요! 정답은 ' + esc(q.options[q.ans])) + '</div>' +
+        '<div class="fb-x">' + esc(q.explain) + '</div>' +
+        (q.audio
+          ? '<div class="fc-audio">' +
+              '<button class="ab pri" data-act="play" data-src="' + q.audio + '" data-text="' + esc(q.sayText) + '" data-slow="0">🔊 듣기</button>' +
+              '<button class="ab" data-act="play" data-src="' + q.audio + '" data-text="' + esc(q.sayText) + '" data-slow="1">🐢 천천히</button>' +
+            '</div>'
+          : '') +
+        '</div>' +
+        '<button class="btn primary big q-next" data-act="q-next">' + (qz.idx === n - 1 ? '결과 보기 →' : '다음 문제 →') + '</button>';
+    }
+    return '<div class="q-top"><span>문제 <b>' + (qz.idx + 1) + '</b> / ' + n + '</span><span class="qbar"><i style="width:' + pct + '%"></i></span></div>' +
+      '<div class="card q-card">' +
+        '<span class="q-kind">' + (qz.mode === 'review' ? '🔁 오답 복습' : 'DAY ' + qz.day + ' 퀴즈') + '</span>' +
+        '<div class="q-text">' + esc(q.text) + '</div>' +
+        '<div class="q-opts">' + opts + '</div>' +
+        fb +
+      '</div>';
+  }
+
+  function doneHTML() {
+    var qz = ui.quiz;
+    var L = me(), l = ln();
+    var n = qz.qs.length;
+    var isReview = qz.mode === 'review';
+    var d = isReview ? null : dayByNum(qz.day);
+    var starsHTML = '<span>' + (qz.correct > 0 ? new Array(qz.correct + 1).join('★') : '') + '</span>' +
+      (qz.correct < n ? '<span class="off">' + new Array(n - qz.correct + 1).join('☆') + '</span>' : '');
+    var title = isReview ? '오답 복습 완료!' : 'DAY ' + qz.day + ' 완료!';
+    var sub = isReview ? '틀렸던 문제에 다시 도전했어요' : d.emoji + ' ' + d.title;
+    var badge = '';
+    if (!isReview) {
+      if (qz.newBest) badge = '<div class="newbest">🏆 최고 기록 갱신!</div>';
+      else if (qz.firstTry) badge = '<div class="newbest">✅ 오늘 학습 저장 완료!</div>';
+    }
+    var wc = wrongCount();
+    var mini = DATA.learners.map(function (X) {
+      var xl = store.learners[X.id];
+      var cc = completedCount(xl);
+      return '<div class="mb' + (X.id === store.active ? ' me' : '') + '">' +
+        '<div class="m1">' + esc(X.name) + '</div>' +
+        '<div class="m2">★ ' + totalStars(xl) + '</div>' +
+        '<div class="m3">Day ' + cc + '/7</div></div>';
+    }).join('');
+    var btns;
+    if (isReview) {
+      btns = '<div class="done-col">' +
+        '<button class="btn coral big" data-act="copy-result">💬 결과 카톡으로 복사하기</button>' +
+        '<div class="done-btns">' +
+          '<button class="btn primary" data-act="open-wrong">오답 노트로</button>' +
+          '<button class="btn" data-act="go-home">목록으로</button>' +
+        '</div>' +
+      '</div>';
+    } else {
+      var nextDay = qz.day < 7 ? qz.day + 1 : 0;
+      btns = '<div class="done-col">' +
+        '<button class="btn coral big" data-act="copy-result">💬 결과 카톡으로 복사하기</button>' +
+        '<div class="done-btns">' +
+          (nextDay ? '<button class="btn primary" data-act="open-day" data-day="' + nextDay + '">Day ' + nextDay + ' 도전 →</button>' : '') +
+          '<button class="btn' + (nextDay ? '' : ' primary') + '" data-act="retry-day" data-day="' + qz.day + '">다시 풀기</button>' +
+        '</div>' +
+        '<div class="done-btns">' +
+          '<button class="btn" data-act="go-home">Day 목록</button>' +
+          (wc ? '<button class="btn" data-act="start-review">🔁 오답 다시 풀기 (' + wc + ')</button>' : '') +
+        '</div>' +
+      '</div>';
+    }
+    return '<div class="card done">' +
+      '<div class="done-emoji">' + (qz.correct === n ? '🎉' : (qz.correct >= n / 2 ? '👏' : '💪')) + '</div>' +
+      '<div class="done-title">' + title + '</div>' +
+      '<div class="done-sub">' + sub + '</div>' +
+      '<div class="done-score">' + qz.correct + ' <small>/ ' + n + '</small></div>' +
+      '<div class="done-stars">' + starsHTML + '</div>' +
+      badge +
+      '<div class="done-stats">' +
+        '<span class="pill">정답률 ' + Math.round(qz.correct / n * 100) + '%</span>' +
+        '<span class="pill">누적 ★ ' + totalStars(l) + '</span>' +
+        '<span class="pill">🔥 연속 ' + effStreak(l) + '일</span>' +
+      '</div>' +
+      '<div class="result-box" id="resultBox">' + esc(resultText(qz)) + '</div>' +
+      btns +
+      '<div class="mini-board">' + mini + '</div>' +
+      '<div style="font-size:10.5px;color:var(--taupe);font-weight:600;margin-top:9px">이 기기에 자동 저장됩니다 · 카톡 결과 복사로 가족과 공유해요</div>' +
+      '</div>';
+  }
+
+  function traceStageHTML(d) {
+    var chars = d.trace;
+    var idx = Math.min(ui.traceIdx, chars.length - 1);
+    var ch = chars[idx];
+    var chips = chars.map(function (c, k) {
+      return '<button class="chip zhfont' + (k === idx ? ' on' : '') + '" data-act="trace-char" data-i="' + k + '">' + esc(c) + '</button>';
+    }).join('');
+    var cid = findCardForTrace(ch);
+    var card = cid ? DATA.cards[cid] : null;
+    return '<div class="tr-head"><div class="t1">손가락으로 써 보세요 ✍️</div><div class="t2">연한 글씨를 따라 그리면 기억에 쏙!</div></div>' +
+      '<div class="tr-chips" aria-label="따라 쓸 글자 고르기">' + chips + '</div>' +
+      '<div class="tr-pad-wrap"><div class="tr-pad" id="tracePad">' +
+        '<div class="tr-guide zhfont' + (ui.traceGuide ? '' : ' hide') + '" id="traceGuide">' + esc(ch) + '</div>' +
+        '<canvas id="traceCanvas"></canvas>' +
+      '</div></div>' +
+      '<div class="tr-btns">' +
+        '<button class="btn" data-act="trace-clear">🧽 지우기</button>' +
+        '<button class="btn" data-act="trace-toggle" id="traceToggleBtn">' + (ui.traceGuide ? '🙈 가이드 숨기기' : '👁 가이드 보기') + '</button>' +
+        (card ? '<button class="btn" data-act="play" data-src="' + card.audio + '" data-text="' + esc(card.say || card.zh) + '" data-slow="0">🔊 듣기</button>' : '') +
+      '</div>';
+  }
+
+  function dayHTML() {
+    var d = dayByNum(ui.day);
+    if (!d) return homeHTML();
+    if (ui.stage === 'quiz' && !ui.quiz) startQuiz(ui.day);
+    var L = me();
+    var stages = [['cards', '① 카드'], ['quiz', '② 퀴즈'], ['trace', '③ 따라 쓰기']].map(function (x) {
+      return '<button data-act="stage" data-stage="' + x[0] + '" class="' + (ui.stage === x[0] ? 'on' : '') + '">' + x[1] + '</button>';
+    }).join('');
+    var body = ui.stage === 'cards' ? cardsStageHTML(d) : (ui.stage === 'quiz' ? quizStageHTML() : traceStageHTML(d));
+    return '<div class="backrow"><button class="backbtn" data-act="go-home">‹ Day 목록</button>' +
+      '<span class="lchip"><span class="dot" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:' + L.color + '"></span>' + esc(L.name) + '</span></div>' +
+      '<div class="day-head"><div class="day-kicker">DAY ' + d.day + '</div><h2>' + d.emoji + ' ' + esc(d.title) + '</h2><p>' + esc(d.sub) + '</p></div>' +
+      '<div class="seg">' + stages + '</div>' +
+      '<div class="stage">' + body + '</div>';
+  }
+
+  function wrongHTML() {
+    var l = ln();
+    var L = me();
+    var ids = Object.keys(l.wrong).filter(function (id) { return !!Q_BY_ID[id]; });
+    ids.sort(function (a, b) { return (Q_BY_ID[a].day - Q_BY_ID[b].day) || (a < b ? -1 : 1); });
+    var body;
+    if (!ids.length) {
+      body = '<div class="card empty"><div class="e1">🎉</div><div class="e2">오답이 없어요!</div><div class="e3">틀린 문제는 여기에 자동으로 모여요.<br>맞히면 노트에서 사라진답니다.</div>' +
+        '<button class="btn primary" style="margin-top:14px" data-act="go-home">Day 목록으로</button></div>';
+    } else {
+      var items = ids.map(function (id) {
+        var q = Q_BY_ID[id];
+        var d = dayByNum(q.day);
+        return '<div class="card wn-item">' +
+          '<div class="wn-top"><span class="wd">DAY ' + q.day + '</span><span>' + d.emoji + ' ' + esc(d.title) + '</span></div>' +
+          '<div class="wn-q">' + esc(q.text) + '</div>' +
+          '<div class="wn-a">정답 · ' + esc(q.options[q.ans]) + '</div>' +
+          '<div class="wn-x">' + esc(q.explain) + '</div>' +
+          (q.audio
+            ? '<div class="fc-audio">' +
+                '<button class="ab pri" data-act="play" data-src="' + q.audio + '" data-text="' + esc(q.sayText) + '" data-slow="0">🔊 듣기</button>' +
+                '<button class="ab" data-act="play" data-src="' + q.audio + '" data-text="' + esc(q.sayText) + '" data-slow="1">🐢 천천히</button>' +
+              '</div>'
+            : '') +
+          '</div>';
+      }).join('');
+      body = '<div class="card" style="padding:13px 14px 14px;margin-top:12px">' +
+          '<div style="font-size:13px;font-weight:700;color:var(--brown2);line-height:1.5">틀린 문제 <b style="color:var(--coral-deep)">' + ids.length + '개</b>가 모였어요. 맞힐 때마다 오답 노트에서 사라져요!</div>' +
+          '<button class="btn primary big" style="margin-top:10px" data-act="start-review">🔁 오답만 다시 풀기 (' + ids.length + '문제)</button>' +
+        '</div>' + items;
+    }
+    return '<div class="backrow"><button class="backbtn" data-act="go-home">‹ 홈</button>' +
+      '<span class="lchip"><span class="dot" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:' + L.color + '"></span>' + esc(L.name) + ' · 오답 노트</span></div>' +
+      '<div class="wn-head"><h2>📕 오답 노트</h2><p>' + esc(L.name) + ' 님이 틀렸던 문제만 모았어요</p></div>' + body;
+  }
+
+  function reviewHTML() {
+    return '<div class="backrow"><button class="backbtn" data-act="open-wrong">‹ 오답 노트</button><span class="lchip">🔁 오답 다시 풀기</span></div>' +
+      '<div class="wn-head"><h2>🔁 오답 다시 풀기</h2><p>맞히면 오답 노트에서 사라져요!</p></div>' +
+      '<div class="stage">' + quizStageHTML() + '</div>';
+  }
+
+  function boardHTML() {
+    var maxStars = Math.max.apply(null, DATA.learners.map(function (L) { return totalStars(store.learners[L.id]); }));
+    var cards = DATA.learners.map(function (L) {
+      var l = store.learners[L.id];
+      var stars = totalStars(l), comp = completedCount(l), acc = accuracy(l), st = effStreak(l);
+      var crown = (maxStars > 0 && stars === maxStars) ? '<span class="bcrown">👑</span>' : '';
+      var days = DATA.days.map(function (d) {
+        var x = l.days[d.day];
+        var done = x && x.best != null;
+        var perfect = done && x.total && x.best === x.total;
+        return '<span class="bday' + (done ? ' on' : '') + (perfect ? ' perfect' : '') + '">' + d.day + '</span>';
+      }).join('');
+      var cur = L.id === store.active;
+      return '<button class="bcard card' + (cur ? ' cur' : '') + '" data-act="board-pick" data-id="' + L.id + '">' +
+        '<div class="btop"><span class="bava" style="background:' + L.color + '">' + esc(L.name.slice(0, 1)) + '</span>' +
+          '<div><div class="bname">' + esc(L.name) + (L.tag ? ' <span style="font-size:11px;color:var(--taupe);font-weight:700">' + esc(L.tag) + '</span>' : '') + '</div>' +
+          '<div class="bgr">' + (cur ? '지금 보고 있는 학습자' : '눌러서 이 학습자로 전환') + '</div></div>' + crown + '</div>' +
+        '<div class="bstats">' +
+          '<div class="bst"><div class="v" style="color:var(--gold-deep)">★ ' + stars + '</div><div class="l">누적 별</div></div>' +
+          '<div class="bst"><div class="v">🔥 ' + st + '일</div><div class="l">연속 학습</div></div>' +
+          '<div class="bst"><div class="v">' + comp + '/7</div><div class="l">완료 Day</div></div>' +
+          '<div class="bst"><div class="v">' + (acc == null ? '–' : acc + '%') + '</div><div class="l">정답률</div></div>' +
+        '</div>' +
+        '<div class="bprog"><i style="width:' + Math.round(comp / 7 * 100) + '%"></i></div>' +
+        '<div class="bdays">' + days + '</div>' +
+        '</button>';
+    }).join('');
+    return '<div class="backrow"><button class="backbtn" data-act="go-home">‹ 홈</button><span class="lchip">📱 기기에 저장된 기록</span></div>' +
+      '<div class="wn-head"><h2>🏅 우리 가족 성취도</h2><p>정민 · 정우 · 정은 · 호감의 도전 기록이에요</p></div>' +
+      '<div class="board-grid">' + cards + '</div>' +
+      '<div class="footnote">이 기기에 자동 저장됩니다 · 카톡 결과 복사로 가족과 공유해요</div>';
+  }
+
+  function tonesHTML() {
+    var ends = { 1: [110, 16], 2: [110, 12], 3: [110, 26], 4: [110, 54], 0: [70, 30] };
+    var rows = DATA.tones.map(function (t) {
+      var e = ends[t.n];
+      var nlab = t.n === 0 ? '경성' : (t.n + '성');
+      return '<div class="tone-row">' +
+        '<svg class="tone-svg" viewBox="0 0 120 64" aria-hidden="true">' +
+          '<line x1="6" y1="58" x2="114" y2="58" stroke="#EADBC6" stroke-width="2"/>' +
+          '<path d="' + t.path + '" fill="none" stroke="' + t.color + '" stroke-width="4" stroke-linecap="round"/>' +
+          '<circle cx="' + e[0] + '" cy="' + e[1] + '" r="4.5" fill="' + t.color + '"/>' +
+        '</svg>' +
+        '<div class="tone-mid">' +
+          '<div class="tone-syl"><span style="color:' + t.color + '">' + esc(t.syl) + '</span><span class="tc zhfont">' + esc(t.char) + '</span><span class="tk">' + nlab + ' · ' + esc(t.ko) + '</span></div>' +
+          '<div class="tone-desc">' + esc(t.desc) + '</div>' +
+          '<div class="tone-ex">' + esc(t.ex) + '</div>' +
+        '</div>' +
+        '<div class="tone-play">' +
+          '<button class="ab" data-act="play" data-src="' + t.audio + '" data-text="' + esc(t.say) + '" data-slow="0" aria-label="발음 듣기">🔊</button>' +
+          '<button class="ab" data-act="play" data-src="' + t.audio + '" data-text="' + esc(t.say) + '" data-slow="1" aria-label="천천히 듣기">🐢</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    var tips = DATA.toneTips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    return '<div class="modal-back" data-act="modal-back">' +
+      '<div class="modal" role="dialog" aria-modal="true" aria-label="성조 한눈에 보기">' +
+        '<div class="modal-head"><h3>📈 성조 한눈에 보기</h3><button class="close-x" data-act="close-modal" aria-label="닫기">✕</button></div>' +
+        '<p class="modal-sub">음높이를 그림처럼 그려 보면 훨씬 쉬워요. 직접 소리도 들어 보세요!</p>' +
+        rows +
+        '<div class="tip-list"><h4>💡 발음 꿀팁</h4><ul style="margin:0;padding-left:17px">' + tips + '</ul></div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function viewHTML() {
+    if (ui.view === 'day') return dayHTML();
+    if (ui.view === 'wrong') return wrongHTML();
+    if (ui.view === 'review') return reviewHTML();
+    if (ui.view === 'board') return boardHTML();
+    return homeHTML();
+  }
+
+  function render() {
+    var app = $('#app');
+    if (!app) return;
+    app.innerHTML = topbarHTML() + '<main>' + viewHTML() + '</main>';
+    var mr = $('#modal-root');
+    if (mr) mr.innerHTML = ui.modal === 'tones' ? tonesHTML() : '';
+    if (ui.view === 'day' && ui.stage === 'trace') setupTrace();
+  }
+
+  // ───────────── actions
+  function openDay(n) {
+    ui.view = 'day'; ui.day = n; ui.stage = 'cards'; ui.cardIdx = 0; ui.flipped = false;
+    ui.quiz = null; ui.traceIdx = 0; ui.traceGuide = true; ui.modal = null;
+    syncUrl();
+    render();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function goHome() {
+    ui.view = 'home'; ui.day = null; ui.quiz = null; ui.modal = null;
+    syncUrl();
+    render();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function switchLearner(id) {
+    if (!store.learners[id]) return;
+    store.active = id;
+    ui.quiz = null; ui.cardIdx = 0; ui.flipped = false; ui.traceIdx = 0; ui.traceGuide = true; ui.modal = null;
+    if (ui.view === 'review') ui.view = 'home';
+    if (ui.view === 'day') ui.stage = 'cards';
+    save(); syncUrl(); render();
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!t) return;
+    var act = t.getAttribute('data-act');
+    if (act === 'modal-back') {
+      if (e.target === t) { ui.modal = null; render(); }
+      return;
+    }
+    switch (act) {
+      case 'learner':
+        switchLearner(t.getAttribute('data-id'));
+        break;
+      case 'open-day':
+        openDay(parseInt(t.getAttribute('data-day'), 10));
+        break;
+      case 'go-home':
+        goHome();
+        break;
+      case 'stage': {
+        var st = t.getAttribute('data-stage');
+        if (st === 'quiz' && (!ui.quiz || ui.quiz.mode !== 'normal' || ui.quiz.day !== ui.day || ui.quiz.done)) startQuiz(ui.day);
+        ui.stage = st;
+        if (st === 'cards') ui.flipped = false;
+        render();
+        if (st === 'quiz') { try { window.scrollTo(0, 0); } catch (err) {} }
+        break;
+      }
+      case 'flip':
+        ui.flipped = !ui.flipped;
+        t.classList.toggle('flipped', ui.flipped);
+        break;
+      case 'card-prev':
+        if (ui.cardIdx > 0) { ui.cardIdx -= 1; ui.flipped = false; render(); }
+        break;
+      case 'card-next':
+        ui.cardIdx += 1; ui.flipped = false; render();
+        break;
+      case 'play':
+        playSound(t.getAttribute('data-src'), t.getAttribute('data-slow') === '1', t.getAttribute('data-text'));
+        break;
+      case 'answer':
+        answer(parseInt(t.getAttribute('data-i'), 10));
+        break;
+      case 'q-next':
+        nextQuestion();
+        break;
+      case 'copy-result':
+        copyText(resultText(ui.quiz));
+        break;
+      case 'retry-day':
+        startQuiz(parseInt(t.getAttribute('data-day'), 10));
+        ui.stage = 'quiz';
+        render();
+        try { window.scrollTo(0, 0); } catch (err) {}
+        break;
+      case 'open-wrong':
+        ui.view = 'wrong'; ui.modal = null; ui.quiz = null;
+        render();
+        try { window.scrollTo(0, 0); } catch (err) {}
+        break;
+      case 'start-review':
+        startReview();
+        break;
+      case 'open-board':
+        ui.view = 'board'; ui.modal = null; ui.quiz = null;
+        render();
+        try { window.scrollTo(0, 0); } catch (err) {}
+        break;
+      case 'board-pick':
+        switchLearner(t.getAttribute('data-id'));
+        ui.view = 'home'; ui.day = null;
+        syncUrl(); render();
+        try { window.scrollTo(0, 0); } catch (err) {}
+        break;
+      case 'open-tones':
+        ui.modal = 'tones'; render();
+        break;
+      case 'close-modal':
+        ui.modal = null; render();
+        break;
+      case 'trace-char':
+        ui.traceIdx = parseInt(t.getAttribute('data-i'), 10);
+        render();
+        break;
+      case 'trace-clear':
+        clearTrace();
+        break;
+      case 'trace-toggle': {
+        ui.traceGuide = !ui.traceGuide;
+        var g = $('#traceGuide');
+        if (g) g.classList.toggle('hide', !ui.traceGuide);
+        if (t) t.textContent = ui.traceGuide ? '🙈 가이드 숨기기' : '👁 가이드 보기';
+        break;
+      }
+      default:
+        break;
+    }
+  });
+
+  // keyboard flip for desktop testing (space/enter on focused fc handled by button role; skip)
+
+  syncUrl();
+  render();
+})();
+
+</script>
+</body>
+</html>
