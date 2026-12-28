@@ -749,7 +749,7 @@ button:focus-visible{outline:3px solid rgba(148,115,71,.5);outline-offset:2px;}
       var ids = Object.keys(DATA.cards);
       ids.forEach(function (id) {
         var c = DATA.cards[id];
-        if (c.trace === ch && !traceCardMap[ch]) traceCardMap[ch] = id;
+        if (c.trace && !traceCardMap[c.trace]) traceCardMap[c.trace] = id;
       });
       ids.forEach(function (id) {
         var c = DATA.cards[id];
@@ -832,20 +832,22 @@ button:focus-visible{outline:3px solid rgba(148,115,71,.5);outline-offset:2px;}
     }
     var strokeMs = Math.max(240, (clen + 600) / 3);
     var s0 = pts[0];
-    var badge = 12;
+    var shortS = total < 60;
+    var badge = shortS ? 9.5 : 12;
+    var badgeFont = shortS ? 11 : 13;
     var html = '';
     var dotOn = (kind === 'anim' || kind === 'quiz2');
     if (kind !== 'quiz0') {
       var strong = (kind === 'quiz2');
       var color = strong ? '#E06A54' : '#E87561';
-      var sw = strong ? 4.5 : 3;
+      var sw = strong ? (shortS ? 3.5 : 4.5) : 3;
       var d = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L');
       var tail = tracePointAt(pts, cum, Math.max(0, total - 20));
       var ex = pts[pts.length - 1][0], ey = pts[pts.length - 1][1];
       var vx = ex - tail.x, vy = ey - tail.y;
       var vl = Math.sqrt(vx * vx + vy * vy) || 1;
       vx /= vl; vy /= vl;
-      var hs = strong ? 14 : 11;
+      var hs = strong ? (shortS ? 9 : 14) : (shortS ? 7.5 : 11);
       var bx = ex - vx * hs, by = ey - vy * hs;
       var px = -vy, py = vx;
       var head = ex.toFixed(1) + ',' + ey.toFixed(1) + ' ' +
@@ -853,10 +855,10 @@ button:focus-visible{outline:3px solid rgba(148,115,71,.5);outline-offset:2px;}
         (bx - px * hs * 0.55).toFixed(1) + ',' + (by - py * hs * 0.55).toFixed(1);
       html += '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round" opacity="' + (strong ? 0.9 : 0.7) + '"' + (strong ? '' : ' stroke-dasharray="1 7"') + '/>' +
         '<polygon points="' + head + '" fill="' + color + '"/>';
-      if (dotOn) html += '<circle class="hz-dot" cx="' + s0[0].toFixed(1) + '" cy="' + s0[1].toFixed(1) + '" r="' + (strong ? 6 : 5) + '" fill="' + color + '"/>';
+      if (dotOn) html += '<circle class="hz-dot" cx="' + s0[0].toFixed(1) + '" cy="' + s0[1].toFixed(1) + '" r="' + (strong ? (shortS ? 4 : 6) : (shortS ? 3.5 : 5)) + '" fill="' + color + '"/>';
     }
-    html += '<circle cx="' + s0[0].toFixed(1) + '" cy="' + s0[1].toFixed(1) + '" r="' + badge + '" fill="#49382B" stroke="#FFF7EA" stroke-width="2"/>' +
-      '<text x="' + s0[0].toFixed(1) + '" y="' + (s0[1] + 0.5).toFixed(1) + '" text-anchor="middle" dominant-baseline="central" font-family="Pretendard,system-ui,sans-serif" font-size="13" font-weight="800" fill="#FFF7EA">' + (strokeNum + 1) + '</text>';
+    html += '<circle cx="' + s0[0].toFixed(1) + '" cy="' + s0[1].toFixed(1) + '" r="' + badge + '" fill="#49382B" stroke="#FFF7EA" stroke-width="' + (shortS ? 1.5 : 2) + '"/>' +
+      '<text x="' + s0[0].toFixed(1) + '" y="' + (s0[1] + 0.5).toFixed(1) + '" text-anchor="middle" dominant-baseline="central" font-family="Pretendard,system-ui,sans-serif" font-size="' + badgeFont + '" font-weight="800" fill="#FFF7EA">' + (strokeNum + 1) + '</text>';
     svg.innerHTML = html;
     var dot = svg.querySelector('.hz-dot');
     if (dot) {
