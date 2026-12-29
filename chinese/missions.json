@@ -51,7 +51,7 @@
                 {
                   "key": "m3",
                   "tag": "서술형",
-                  "q": "<span class=\"mx\">(<i>a</i> + <i>b</i>)<sup>2</sup> = 25</span>, <span class=\"mx\"><i>ab</i> = 6</span> 일 때, <span class=\"mx\"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup></span> 의 값을 구하고 풀이 과정을 적어 보세요."
+                  "q": "<span class=\"mx\">(<i>a</i> + <i>b</i>)<sup>2</sup> = 25</span>, <span class=\"mx\"><i>ab</i> = 6</span> 일 때, <span class=\"mx\"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup></span> 의 값을 구하고 풀이 과정을 적어 보세요."
                 }
               ]
             }
