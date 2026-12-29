@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>선물 고민 줄이는 큐레이션 | 카카오톡 선물하기 선물 모음</title>
+<meta name="description" content="상황과 가격대에 맞춰 고른 카카오톡 선물하기 추천 모음. 대상·상황과 가격대로 골라 보고, 검색으로 빠르게 찾아보세요.">
+<meta property="og:title" content="선물 고민 줄이는 큐레이션">
+<meta property="og:description" content="상황과 가격대에 맞춰 고른 카카오톡 선물하기 모음">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hogam4u.github.io/picdock-frame/gifts/">
+<meta name="theme-color" content="#FAF9F6">
+<style>
+  :root{
+    --bg:#FAF9F6;
+    --surface:#FFFFFF;
+    --ink:#1F1F1F;
+    --ink-soft:#4A4742;
+    --muted:#7A756C;
+    --line:#E7E2D8;
+    --line-strong:#D3CBBC;
+    --accent:#8C5F27;
+    --accent-ink:#6E4A1D;
+    --accent-soft:#F4EEE1;
+    --radius:18px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:15px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  .page{max-width:760px;margin:0 auto;padding:0 20px 48px;}
+
+  /* Header */
+  .site-header{padding:20px 0 0;}
+  .disclosure{
+    margin:0 0 26px;
+    padding:11px 14px;
+    background:var(--accent-soft);
+    border-radius:10px;
+    color:#5E4A2B;
+    font-size:12.5px;
+    line-height:1.55;
+    letter-spacing:-0.005em;
+  }
+  .eyebrow{margin:0 0 8px;font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:700;}
+  .title{margin:0 0 8px;font-size:26px;line-height:1.3;font-weight:800;letter-spacing:-0.02em;}
+  .lead{margin:0;font-size:14px;color:var(--muted);line-height:1.55;}
+
+  /* Search */
+  .controls{padding-top:24px;}
+  .search-wrap{position:relative;}
+  .search-icon{
+    position:absolute;left:15px;top:50%;transform:translateY(-50%);
+    width:18px;height:18px;color:var(--muted);pointer-events:none;
+  }
+  #search{
+    width:100%;height:48px;padding:0 46px 0 42px;
+    border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);
+    font:inherit;font-size:15px;outline:none;
+    appearance:none;-webkit-appearance:none;
+    transition:border-color .15s,box-shadow .15s;
+  }
+  #search::placeholder{color:#9A9488;}
+  #search:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(140,95,39,.12);}
+  #search::-webkit-search-cancel-button{-webkit-appearance:none;display:none;}
+  .clear-btn{
+    position:absolute;right:10px;top:50%;transform:translateY(-50%);
+    width:30px;height:30px;padding:0;border:0;border-radius:50%;
+    background:#EFEBE2;color:var(--ink-soft);font-size:17px;line-height:1;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .clear-btn:hover{background:#E4DDCE;}
+  .clear-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .clear-btn[hidden]{display:none;}
+
+  /* Filters */
+  .filter-block{margin-top:18px;}
+  .filter-label{margin:0 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--muted);}
+  .chip-row{
+    display:flex;gap:8px;overflow-x:auto;
+    padding:2px 20px 4px;margin:0 -20px;
+    scrollbar-width:none;-ms-overflow-style:none;
+    -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x proximity;
+  }
+  .chip-row::-webkit-scrollbar{display:none;}
+  .chip{
+    flex:0 0 auto;white-space:nowrap;
+    padding:8px 14px;border:1px solid var(--line);border-radius:999px;
+    background:#fff;color:var(--ink-soft);
+    font:inherit;font-size:13px;font-weight:500;line-height:1.2;cursor:pointer;
+    scroll-snap-align:start;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .chip:hover{border-color:var(--line-strong);}
+  .chip.is-active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;}
+  .chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+  .count{margin:16px 2px 0;font-size:12.5px;color:var(--muted);min-height:18px;}
+
+  /* List */
+  .grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:14px;}
+  .grid[hidden]{display:none;}
+  @media (min-width:720px){
+    .grid{grid-template-columns:1fr 1fr;align-items:start;}
+  }
+
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 18px 18px;
+  }
+  .card-top{display:flex;align-items:center;gap:10px;min-height:22px;margin-bottom:12px;}
+  .badge{
+    display:inline-block;padding:3px 9px;border-radius:6px;
+    background:var(--accent-soft);color:var(--accent-ink);
+    font-size:11.5px;font-weight:700;letter-spacing:.01em;
+  }
+  .card-date{margin-left:auto;font-size:11.5px;color:var(--muted);}
+  .card-title{margin:0;font-size:17px;line-height:1.45;font-weight:700;letter-spacing:-0.01em;}
+
+  .price-box{margin:14px 0 16px;padding:14px 16px;border-radius:12px;background:var(--accent-soft);}
+  .price-line{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+  .discount{color:var(--accent-ink);font-size:16px;font-weight:700;}
+  .price{font-size:21px;font-weight:800;letter-spacing:-0.01em;line-height:1.2;}
+  .price-sub{margin-top:5px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 0;font-size:12.5px;color:var(--muted);}
+  .benefit{color:var(--accent-ink);font-weight:600;}
+  .ship::before{content:"·";margin:0 8px;color:var(--line-strong);}
+
+  .why-label{margin:0 0 4px;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--muted);}
+  .why{margin:0;font-size:14.5px;line-height:1.72;color:#33312D;}
+
+  .caution{
+    margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);
+    font-size:12.5px;line-height:1.6;color:var(--muted);
+  }
+  .caution strong{color:var(--ink-soft);font-weight:600;}
+
+  .tags{display:flex;flex-wrap:wrap;gap:4px 8px;margin:12px 0 0;font-size:12px;color:#948E82;}
+  .tags span::before{content:"#";}
+
+  .actions{display:flex;flex-direction:column;gap:8px;margin-top:18px;}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:100%;min-height:48px;padding:12px 16px;border-radius:12px;
+    font-size:14.5px;font-weight:600;line-height:1.3;text-align:center;text-decoration:none;
+    transition:background .15s,border-color .15s;
+  }
+  .btn-primary{background:var(--accent);color:#fff;}
+  .btn-primary:hover{background:var(--accent-ink);}
+  .btn-primary .arrow{font-size:14px;line-height:1;transform:translateY(-1px);}
+  .btn-secondary{background:#fff;border:1px solid var(--line);color:var(--ink-soft);}
+  .btn-secondary:hover{border-color:var(--line-strong);}
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+  /* States */
+  .state{margin-top:14px;}
+  .state-box{
+    padding:44px 20px;border:1px dashed #D9D2C4;border-radius:var(--radius);
+    background:rgba(255,255,255,.55);text-align:center;
+  }
+  .state-box p{margin:0;}
+  .state-title{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--ink);}
+  .state-desc{margin:0 0 18px !important;font-size:13.5px;color:var(--muted);line-height:1.6;}
+  .state-loading{margin:0;font-size:13.5px;color:var(--muted);}
+  .state-btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:42px;padding:0 20px;border-radius:999px;
+    border:1px solid var(--accent);background:#fff;color:var(--accent-ink);
+    font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+  }
+  .state-btn:hover{background:var(--accent-soft);}
+  .state-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+  /* Footer */
+  .site-footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);}
+  .site-footer p{margin:0 0 6px;font-size:12px;line-height:1.65;color:#8C867A;}
+  .site-footer p:last-child{margin-bottom:0;}
+
+  .noscript{margin:16px 0;padding:14px;border-radius:10px;background:var(--accent-soft);font-size:13px;color:#5E4A2B;}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="site-header">
+    <p class="disclosure">이 페이지는 선물하기 큐레이터 활동의 일환으로, 주문 발생 시 일정액의 수수료를 제공받습니다.</p>
+    <p class="eyebrow">GIFT CURATION</p>
+    <h1 class="title">선물 고민 줄이는 큐레이션</h1>
+    <p class="lead">상황과 가격대에 맞춰 고른 카카오톡 선물하기 모음</p>
+  </header>
+
+  <section class="controls" aria-label="검색과 필터">
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input id="search" type="search" inputmode="search" enterkeyhint="search" autocomplete="off"
+             placeholder="상품명 · 브랜드 · 상황 · 태그 검색" aria-label="선물 검색">
+      <button id="clear-search" class="clear-btn" type="button" aria-label="검색어 지우기" hidden>&times;</button>
+    </div>
+
+    <div class="filter-block">
+      <p class="filter-label" id="label-category">대상 · 상황</p>
+      <div class="chip-row" role="group" aria-labelledby="label-category" data-filter="category">
+        <button class="chip is-active" type="button" data-value="전체" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-value="10대·조카" aria-pressed="false">10대·조카</button>
+        <button class="chip" type="button" data-value="20대" aria-pressed="false">20대</button>
+        <button class="chip" type="button" data-value="30대" aria-pressed="false">30대</button>
+        <button class="chip" type="button" data-value="40대" aria-pressed="false">40대</button>
+        <button class="chip" type="button" data-value="부모님" aria-pressed="false">부모님</button>
+        <button class="chip" type="button" data-value="직장·거래처" aria-pressed="false">직장·거래처</button>
+        <button class="chip" type="button" data-value="겨울·시즌" aria-pressed="false">겨울·시즌</button>
+      </div>
+    </div>
+
+    <div class="filter-block">
+      <p class="filter-label" id="label-price">가격대</p>
+      <div class="chip-row" role="group" aria-labelledby="label-price" data-filter="priceBand">
+        <button class="chip is-active" type="button" data-value="전체" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-value="1만원대" aria-pressed="false">1만원대</button>
+        <button class="chip" type="button" data-value="2~3만원대" aria-pressed="false">2~3만원대</button>
+        <button class="chip" type="button" data-value="4~5만원대" aria-pressed="false">4~5만원대</button>
+        <button class="chip" type="button" data-value="5만원 이상" aria-pressed="false">5만원 이상</button>
+      </div>
+    </div>
+
+    <p class="count" id="count" aria-live="polite"></p>
+  </section>
+
+  <main>
+    <div id="list" class="grid" hidden></div>
+    <div id="state" class="state" hidden></div>
+    <noscript><p class="noscript">상품 목록을 보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <p>가격·할인·재고는 카카오톡 선물하기 상품 페이지 기준이며, 시점에 따라 변동될 수 있습니다.</p>
+    <p>직접 사용하지 않은 상품은 사용 후기처럼 작성하지 않고, 상품 정보와 선택 기준만 담백하게 정리합니다.</p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var state = { category: '전체', priceBand: '전체', query: '' };
+  var items = [];
+  var loaded = false;
+
+  var listEl = document.getElementById('list');
+  var stateEl = document.getElementById('state');
+  var countEl = document.getElementById('count');
+  var searchEl = document.getElementById('search');
+  var clearBtn = document.getElementById('clear-search');
+  var chipRows = Array.prototype.slice.call(document.querySelectorAll('.chip-row'));
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function norm(s) {
+    return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, '');
+  }
+
+  function safeUrl(u) {
+    if (!u) return '';
+    try {
+      var url = new URL(String(u), window.location.href);
+      if (url.protocol === 'https:' || url.protocol === 'http:') return url.href;
+    } catch (e) {}
+    return '';
+  }
+
+  function buildHaystack(item) {
+    var parts = [item.title, item.brand, item.priceBand, item.priceLabel, item.price,
+                 item.benefitPrice, item.shipping, item.why, item.badge];
+    if (Array.isArray(item.categories)) parts = parts.concat(item.categories);
+    if (Array.isArray(item.tags)) parts = parts.concat(item.tags);
+    return norm(parts.join(' '));
+  }
+
+  function matches(item) {
+    if (state.category !== '전체') {
+      var cats = Array.isArray(item.categories) ? item.categories : [];
+      if (cats.indexOf(state.category) === -1) return false;
+    }
+    if (state.priceBand !== '전체') {
+      if (String(item.priceBand || '') !== state.priceBand) return false;
+    }
+    var raw = state.query.trim();
+    if (!raw) return true;
+    var tokens = raw.toLowerCase().split(/\s+/).filter(Boolean).map(norm);
+    var hay = item._hay != null ? item._hay : buildHaystack(item);
+    for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i] && hay.indexOf(tokens[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function cardHtml(item) {
+    var giftHref = safeUrl(item.giftUrl);
+    var blogHref = safeUrl(item.blogUrl);
+    var tags = Array.isArray(item.tags) ? item.tags : [];
+
+    var badgeHtml = item.badge ? '<span class="badge">' + esc(item.badge) + '</span>' : '';
+    var dateHtml = item.updatedAt ? '<span class="card-date">' + esc(item.updatedAt) + ' 기준</span>' : '';
+
+    var priceLabel = item.priceLabel ||
+      (item.price != null ? Number(item.price).toLocaleString('ko-KR') + '원' : '');
+    var priceRow = '<div class="price-line">'
+      + (item.discount ? '<span class="discount">' + esc(item.discount) + '</span>' : '')
+      + (priceLabel ? '<span class="price">' + esc(priceLabel) + '</span>' : '')
+      + '</div>';
+
+    var subParts = '';
+    if (item.benefitPrice) subParts += '<span class="benefit">' + esc(item.benefitPrice) + '</span>';
+    if (item.shipping) subParts += '<span class="ship">' + esc(item.shipping) + '</span>';
+    var subRow = subParts ? '<div class="price-sub">' + subParts + '</div>' : '';
+
+    var tagsHtml = '';
+    if (tags.length) {
+      tagsHtml = '<div class="tags" aria-label="태그">' +
+        tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') +
+        '</div>';
+    }
+
+    var actionsHtml = '';
+    if (giftHref) {
+      actionsHtml += '<a class="btn btn-primary" href="' + esc(giftHref) +
+        '" target="_blank" rel="noopener">카카오톡 선물하기에서 보기<span class="arrow" aria-hidden="true">&#8599;</span></a>';
+    }
+    if (blogHref) {
+      actionsHtml += '<a class="btn btn-secondary" href="' + esc(blogHref) +
+        '" target="_blank" rel="noopener">자세한 소개 보기</a>';
+    }
+    var actions = actionsHtml ? '<div class="actions">' + actionsHtml + '</div>' : '';
+
+    return '<article class="card">'
+      + '<div class="card-top">' + badgeHtml + dateHtml + '</div>'
+      + '<h2 class="card-title">' + esc(item.title) + '</h2>'
+      + ((priceRow !== '<div class="price-line"></div>' || subRow)
+          ? '<div class="price-box">' + priceRow + subRow + '</div>' : '')
+      + (item.why ? '<p class="why-label">선택 기준</p><p class="why">' + esc(item.why) + '</p>' : '')
+      + (item.caution ? '<p class="caution"><strong>확인해 둘 점</strong> ' + esc(item.caution) + '</p>' : '')
+      + tagsHtml
+      + actions
+      + '</article>';
+  }
+
+  function renderState(kind) {
+    if (kind === 'loading') {
+      stateEl.hidden = false;
+      stateEl.innerHTML = '<div class="state-box"><p class="state-loading">목록을 불러오는 중…</p></div>';
+      return;
+    }
+    if (kind === 'error') {
+      stateEl.hidden = false;
+      stateEl.innerHTML = '<div class="state-box">'
+        + '<p class="state-title">목록을 불러오지 못했어요.</p>'
+        + '<p class="state-desc">잠시 후 다시 시도해 주세요.</p>'
+        + '<button class="state-btn" type="button" id="retry-btn">다시 불러오기</button>'
+        + '</div>';
+      var retry = document.getElementById('retry-btn');
+      if (retry) retry.addEventListener('click', load);
+      return;
+    }
+    if (kind === 'empty') {
+      stateEl.hidden = false;
+      stateEl.innerHTML = '<div class="state-box">'
+        + '<p class="state-title">아직 준비 중인 목록이에요.</p>'
+        + '<p class="state-desc">새 선물 추천이 올라오면 바로 채워 둘게요.</p>'
+        + '<button class="state-btn" type="button" id="reset-btn">전체 보기</button>'
+        + '</div>';
+      var reset = document.getElementById('reset-btn');
+      if (reset) reset.addEventListener('click', resetAll);
+      return;
+    }
+    stateEl.hidden = true;
+    stateEl.innerHTML = '';
+  }
+
+  function syncChips() {
+    chipRows.forEach(function (row) {
+      var key = row.getAttribute('data-filter');
+      var chips = row.querySelectorAll('.chip');
+      for (var i = 0; i < chips.length; i++) {
+        var active = chips[i].getAttribute('data-value') === state[key];
+        chips[i].classList.toggle('is-active', active);
+        chips[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+      }
+    });
+  }
+
+  function updateClearBtn() {
+    clearBtn.hidden = searchEl.value.length === 0;
+  }
+
+  function isFiltered() {
+    return state.category !== '전체' || state.priceBand !== '전체' || state.query.trim() !== '';
+  }
+
+  function render() {
+    if (!loaded) return;
+    var filtered = items.filter(matches);
+    var total = items.length;
+    var shown = filtered.length;
+
+    if (shown === 0) {
+      listEl.hidden = true;
+      listEl.innerHTML = '';
+      renderState('empty');
+    } else {
+      listEl.hidden = false;
+      renderState('none');
+      listEl.innerHTML = filtered.map(cardHtml).join('');
+    }
+
+    countEl.textContent = isFiltered()
+      ? '조건에 맞는 선물 ' + shown + '개 · 전체 ' + total + '개'
+      : '선물 ' + total + '개';
+  }
+
+  function resetAll() {
+    state.category = '전체';
+    state.priceBand = '전체';
+    state.query = '';
+    searchEl.value = '';
+    updateClearBtn();
+    syncChips();
+    render();
+  }
+
+  function load() {
+    loaded = false;
+    listEl.hidden = true;
+    listEl.innerHTML = '';
+    countEl.textContent = '';
+    renderState('loading');
+
+    fetch('./items.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        var list = Array.isArray(data) ? data : (data && Array.isArray(data.items) ? data.items : []);
+        items = list.map(function (it, idx) {
+          var copy = Object.assign({}, it);
+          if (!copy.id) copy.id = 'item-' + (idx + 1);
+          copy._hay = buildHaystack(copy);
+          return copy;
+        });
+        loaded = true;
+        render();
+      })
+      .catch(function (err) {
+        console.error('items.json load failed', err);
+        loaded = false;
+        listEl.hidden = true;
+        countEl.textContent = '';
+        renderState('error');
+      });
+  }
+
+  chipRows.forEach(function (row) {
+    row.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.chip') : null;
+      if (!btn) return;
+      var key = row.getAttribute('data-filter');
+      state[key] = btn.getAttribute('data-value');
+      syncChips();
+      render();
+    });
+  });
+
+  searchEl.addEventListener('input', function () {
+    state.query = searchEl.value;
+    updateClearBtn();
+    render();
+  });
+
+  clearBtn.addEventListener('click', function () {
+    state.query = '';
+    searchEl.value = '';
+    updateClearBtn();
+    searchEl.focus();
+    render();
+  });
+
+  updateClearBtn();
+  syncChips();
+  load();
+})();
+</script>
+</body>
+</html>
