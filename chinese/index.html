@@ -461,7 +461,6 @@ button:focus-visible{outline:3px solid rgba(148,115,71,.5);outline-offset:2px;}
 .ms-hero-kicker{font-family:var(--round);font-weight:400;font-size:13px;color:var(--mint-deep);letter-spacing:.1px;line-height:1.25;}
 .ms-hero-name{margin-top:5px;font-family:var(--round);font-weight:400;font-size:27px;letter-spacing:-.3px;line-height:1.2;color:var(--brown);display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;}
 .ms-grade{font-family:var(--round);font-weight:400;font-size:13px;color:var(--brown2);background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:2px 9px;letter-spacing:0;}
-.ms-total{font-family:var(--round);font-weight:400;font-size:13px;color:var(--gold-deep);background:var(--gold-soft);border-radius:999px;padding:2px 9px;letter-spacing:0;}
 .ms-prog{height:10px;border-radius:99px;background:rgba(73,56,43,.08);margin-top:12px;overflow:hidden;}
 .ms-prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7FC8B4,#4FA98D);transition:width .35s ease;}
 .ms-prog-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;font-weight:700;color:var(--taupe);}
@@ -480,7 +479,6 @@ button:focus-visible{outline:3px solid rgba(148,115,71,.5);outline-offset:2px;}
 .ms-num{width:34px;height:34px;flex:0 0 auto;border-radius:50%;border:2.5px solid var(--c);color:var(--c-deep);background:var(--c-soft);display:flex;align-items:center;justify-content:center;font-family:var(--round);font-weight:400;font-size:18px;line-height:1;}
 .ms-head-txt{flex:1;min-width:0;}
 .ms-title{margin:0;font-family:var(--round);font-weight:400;font-size:19px;letter-spacing:-.2px;line-height:1.25;color:var(--brown);}
-.ms-min{display:inline-block;margin-left:5px;font-family:var(--round);font-weight:400;font-size:13px;color:var(--c-deep);background:var(--c-soft);border-radius:999px;padding:2px 8px;vertical-align:2px;letter-spacing:0;white-space:nowrap;}
 .ms-count{flex:0 0 auto;font-family:var(--round);font-weight:400;font-size:13.5px;color:var(--c-deep);background:var(--c-soft);border-radius:999px;padding:3px 10px;white-space:nowrap;}
 .ms-check{width:34px;height:34px;flex:0 0 auto;border-radius:50%;border:2px solid #D9C9B5;background:var(--paper);display:flex;align-items:center;justify-content:center;color:transparent;font-size:18px;font-weight:900;line-height:1;transition:background .15s,border-color .15s,color .15s,transform .1s;}
 .ms-check .ms-check-ic{transform:translateY(-1px);}
@@ -1896,12 +1894,11 @@ button:focus-visible{outline:3px solid rgba(148,115,71,.5);outline-offset:2px;}
     var tone = MISSION_TONES[it.type] || 'mint';
     var num = idx + 1;
     var head = '', body = '', cardDone = false;
-    var minHtml = it.min ? '<span class="ms-min">' + esc(it.min) + '분</span>' : '';
     if (it.type === 'talk') {
       cardDone = !!done[it.key];
       var tday = it.talkDay || 1;
       head = '<div class="ms-head"><span class="ms-num">' + num + '</span>' +
-        '<div class="ms-head-txt"><h3 class="ms-title">' + esc(it.title) + minHtml + '</h3></div>' +
+        '<div class="ms-head-txt"><h3 class="ms-title">' + esc(it.title) + '</h3></div>' +
         mCheckBtn(it.key, cardDone, it.title) + '</div>';
       body = '<p class="ms-desc">' + esc(it.desc || '') + '</p>' +
         '<div class="ms-talk-row">' +
@@ -1911,7 +1908,7 @@ button:focus-visible{outline:3px solid rgba(148,115,71,.5);outline-offset:2px;}
     } else if (it.type === 'read') {
       cardDone = !!done[it.key];
       head = '<div class="ms-head"><span class="ms-num">' + num + '</span>' +
-        '<div class="ms-head-txt"><h3 class="ms-title">' + esc(it.title) + minHtml + '</h3></div>' +
+        '<div class="ms-head-txt"><h3 class="ms-title">' + esc(it.title) + '</h3></div>' +
         mCheckBtn(it.key, cardDone, it.title) + '</div>';
       body = '<p class="ms-read">' + esc(it.text || '') + '</p>';
     } else if (it.type === 'words') {
@@ -1929,7 +1926,7 @@ button:focus-visible{outline:3px solid rgba(148,115,71,.5);outline-offset:2px;}
       cardDone = probs.length > 0 && dcount === probs.length;
       var hasEssay = probs.some(function (p) { return !!p.tag; });
       head = '<div class="ms-head"><span class="ms-num">' + num + '</span>' +
-        '<div class="ms-head-txt"><h3 class="ms-title">' + esc(it.title) + minHtml +
+        '<div class="ms-head-txt"><h3 class="ms-title">' + esc(it.title) +
           (it.unit ? ' <span class="ms-hint">' + esc(it.unit) + '</span>' : '') + '</h3></div>' +
         '<span class="ms-count">' + dcount + '/' + probs.length + '</span></div>';
       body = '<div class="ms-probs">' + probs.map(function (p, i) {
@@ -1987,7 +1984,6 @@ button:focus-visible{outline:3px solid rgba(148,115,71,.5);outline-offset:2px;}
       '<div class="ms-hero-kicker">📚 ' + esc(md.title || '오늘의 공부 미션') + ' · DAY ' + md.day + '</div>' +
       '<div class="ms-hero-name">' + esc(L.name) +
         (ML.grade ? '<span class="ms-grade">' + esc(ML.grade) + '</span>' : '') +
-        (ML.totalMin ? '<span class="ms-total">⏱ 총 ' + esc(ML.totalMin) + '분 컷!</span>' : '') +
       '</div>' +
       '<div class="ms-prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + totalN + '" aria-valuenow="' + doneN + '"><i style="width:' + pct + '%"></i></div>' +
       '<div class="ms-prog-row"><span>오늘 완료 <b>' + doneN + '</b> / ' + totalN + '</span><span class="ms-pct">' + (allDone ? '🎉 완료!' : pct + '%') + '</span></div>' +

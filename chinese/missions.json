@@ -9,13 +9,11 @@
       "learners": {
         "jeongmin": {
           "grade": "예비 고1",
-          "totalMin": 50,
           "items": [
             {
               "key": "talk",
               "type": "talk",
               "title": "중국어 톡",
-              "min": 10,
               "talkDay": 1,
               "cta": "중국어 톡 Day 1 바로가기",
               "desc": "Day 1 기초 인사 · 발음 듣고 따라 쓰기"
@@ -24,7 +22,6 @@
               "key": "book",
               "type": "read",
               "title": "책 읽기",
-              "min": 15,
               "text": "『페인트』 1~20쪽"
             },
             {
@@ -59,13 +56,11 @@
         },
         "jeongwoo": {
           "grade": "예비 중2",
-          "totalMin": 50,
           "items": [
             {
               "key": "talk",
               "type": "talk",
               "title": "중국어 톡",
-              "min": 10,
               "talkDay": 1,
               "cta": "중국어 톡 Day 1 바로가기",
               "desc": "Day 1 기초 인사 · 발음 듣고 따라 쓰기"
@@ -74,7 +69,6 @@
               "key": "book",
               "type": "read",
               "title": "책 읽기",
-              "min": 15,
               "text": "『시간 속의 너에게』 1~20쪽"
             },
             {
@@ -111,13 +105,11 @@
         },
         "jeongeun": {
           "grade": "예비 중1",
-          "totalMin": 45,
           "items": [
             {
               "key": "talk",
               "type": "talk",
               "title": "중국어 톡",
-              "min": 10,
               "talkDay": 1,
               "cta": "중국어 톡 Day 1 바로가기",
               "desc": "Day 1 기초 인사 · 발음 듣고 따라 쓰기"
@@ -126,7 +118,6 @@
               "key": "book",
               "type": "read",
               "title": "책 읽기",
-              "min": 15,
               "text": "『불편한 편의점』 1~15쪽"
             },
             {
