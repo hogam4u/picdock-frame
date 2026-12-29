@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "updated": "2026-12-29",
+  "days": [
+    {
+      "day": 1,
+      "date": "2026-12-29",
+      "title": "겨울방학 공부 미션",
+      "learners": {
+        "jeongmin": {
+          "grade": "예비 고1",
+          "totalMin": 50,
+          "items": [
+            {
+              "key": "talk",
+              "type": "talk",
+              "title": "중국어 톡",
+              "min": 10,
+              "talkDay": 1,
+              "cta": "중국어 톡 Day 1 바로가기",
+              "desc": "Day 1 기초 인사 · 발음 듣고 따라 쓰기"
+            },
+            {
+              "key": "book",
+              "type": "read",
+              "title": "책 읽기",
+              "min": 15,
+              "text": "『페인트』 1~20쪽"
+            },
+            {
+              "key": "words",
+              "type": "words",
+              "title": "영단어 3개 (뜻 적어 보기)",
+              "words": ["abundant", "compromise", "inevitable"]
+            },
+            {
+              "key": "math",
+              "type": "math",
+              "title": "수학 3문제",
+              "unit": "공통수학1",
+              "problems": [
+                {
+                  "key": "m1",
+                  "q": "<span class=\"mx\">(<i>x</i> + 2)(<i>x</i> − 3)</span> 을 전개하세요."
+                },
+                {
+                  "key": "m2",
+                  "q": "다항식 <span class=\"mx\">2<i>x</i><sup>2</sup> + 3<i>x</i> − 5</span> 를 <span class=\"mx\"><i>x</i> − 1</span> 로 나눈 나머지는?",
+                  "hint": "나머지정리"
+                },
+                {
+                  "key": "m3",
+                  "tag": "서술형",
+                  "q": "<span class=\"mx\">(<i>a</i> + <i>b</i>)<sup>2</sup> = 25</span>, <span class=\"mx\"><i>ab</i> = 6</span> 일 때, <span class=\"mx\"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup></span> 의 값을 구하고 풀이 과정을 적어 보세요."
+                }
+              ]
+            }
+          ]
+        },
+        "jeongwoo": {
+          "grade": "예비 중2",
+          "totalMin": 50,
+          "items": [
+            {
+              "key": "talk",
+              "type": "talk",
+              "title": "중국어 톡",
+              "min": 10,
+              "talkDay": 1,
+              "cta": "중국어 톡 Day 1 바로가기",
+              "desc": "Day 1 기초 인사 · 발음 듣고 따라 쓰기"
+            },
+            {
+              "key": "book",
+              "type": "read",
+              "title": "책 읽기",
+              "min": 15,
+              "text": "『시간 속의 너에게』 1~20쪽"
+            },
+            {
+              "key": "words",
+              "type": "words",
+              "title": "영단어 3개 (뜻 적어 보기)",
+              "words": ["curious", "encourage", "solution"]
+            },
+            {
+              "key": "math",
+              "type": "math",
+              "title": "수학 3문제",
+              "unit": "중2-1",
+              "problems": [
+                {
+                  "key": "m1",
+                  "q": "<span class=\"mx\"><i>a</i><sup>2</sup> × <i>a</i><sup>3</sup></span> 을 간단히 하세요.",
+                  "hint": "지수법칙"
+                },
+                {
+                  "key": "m2",
+                  "q": "<span class=\"frac\"><span class=\"num\">6<i>x</i><sup>2</sup><i>y</i></span><span class=\"den\">2<i>xy</i></span></span> 를 간단히 하세요.",
+                  "hint": "단항식의 나눗셈"
+                },
+                {
+                  "key": "m3",
+                  "tag": "서술형",
+                  "q": "<span class=\"mx\">3(<i>x</i> − 2) + 2(<i>x</i> + 5)</span> 를 간단히 하고, 풀이 과정을 차례대로 적어 보세요.",
+                  "hint": "다항식의 계산"
+                }
+              ]
+            }
+          ]
+        },
+        "jeongeun": {
+          "grade": "예비 중1",
+          "totalMin": 45,
+          "items": [
+            {
+              "key": "talk",
+              "type": "talk",
+              "title": "중국어 톡",
+              "min": 10,
+              "talkDay": 1,
+              "cta": "중국어 톡 Day 1 바로가기",
+              "desc": "Day 1 기초 인사 · 발음 듣고 따라 쓰기"
+            },
+            {
+              "key": "book",
+              "type": "read",
+              "title": "책 읽기",
+              "min": 15,
+              "text": "『불편한 편의점』 1~15쪽"
+            },
+            {
+              "key": "words",
+              "type": "words",
+              "title": "영단어 3개 (뜻 적어 보기)",
+              "words": ["morning", "library", "favorite"]
+            },
+            {
+              "key": "math",
+              "type": "math",
+              "title": "수학 3문제",
+              "unit": "정수와 유리수",
+              "problems": [
+                {
+                  "key": "m1",
+                  "q": "<span class=\"mx\">(−3) + (+7)</span> 의 값은?"
+                },
+                {
+                  "key": "m2",
+                  "q": "<span class=\"mx\">(+2) − (−5)</span> 의 값은?"
+                },
+                {
+                  "key": "m3",
+                  "tag": "서술형",
+                  "q": "<span class=\"mx\">(−4) × (+3) + (−12) ÷ (−4)</span> 를 계산하고, 풀이 과정을 차례대로 적어 보세요."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
