@@ -495,6 +495,25 @@
     hasToken: function () { return !!getToken(); },
     tokenHint: function () { return maskToken(getToken()); },
     setToken: setToken,
+    get: function (action, params) {
+      var url = getApiUrl();
+      if (!url) return Promise.resolve({ ok: false, localOnly: true });
+      var q = Object.assign({ action: action }, params || {});
+      var t = getToken();
+      if (t && !q.token) q.token = t;
+      var qs = Object.keys(q).filter(function (k) { return q[k] !== undefined && q[k] !== null && q[k] !== ''; })
+        .map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(String(q[k])); }).join('&');
+      var full = url + (url.indexOf('?') === -1 ? '?' : '&') + qs;
+      try {
+        return fetch(full, {
+          method: 'GET',
+          redirect: 'follow',
+          credentials: 'omit',
+          cache: 'no-store'
+        }).then(function (r) { return r.json(); })
+          .catch(function (e) { return { ok: false, error: 'network', message: String(e) }; });
+      } catch (e) { return Promise.resolve({ ok: false, error: String(e) }); }
+    },
     post: function (action, payload) {
       var url = getApiUrl();
       if (!url) return Promise.resolve({ ok: false, localOnly: true });
@@ -502,19 +521,21 @@
       try {
         return fetch(url, {
           method: 'POST',
+          redirect: 'follow',
+          credentials: 'omit',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(body)
         }).then(function (r) { return r.json(); })
           .catch(function (e) { return { ok: false, error: 'network', message: String(e) }; });
       } catch (e) { return Promise.resolve({ ok: false, error: String(e) }); }
     },
-    /* 연결 점검: ① 서버 health ② 이 기기의 토큰으로 listSubmissions → 역할(부모/학생)까지 확인 */
+    /* 연결 점검: ① 서버 health (GET) ② 이 기기의 토큰으로 listSubmissions (GET) → 역할(부모/학생)까지 확인 */
     check: function () {
       if (!getApiUrl()) return Promise.resolve({ ok: false, localOnly: true, stage: 'url' });
-      return api.post('health', {}).then(function (h) {
+      return api.get('health', {}).then(function (h) {
         if (!h || !h.ok) return { ok: false, stage: 'health', health: h };
         if (!getToken()) return { ok: true, stage: 'health', health: h, token: 'missing' };
-        return api.post('listSubmissions', {}).then(function (l) {
+        return api.get('listSubmissions', {}).then(function (l) {
           return { ok: !!(l && l.ok), stage: 'token', health: h, list: l };
         });
       });

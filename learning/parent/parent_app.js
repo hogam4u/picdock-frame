@@ -515,6 +515,9 @@
       } else if (r && r.ok && r.token === 'missing') {
         ui.setupMsg = '서버 연결은 됐어요. 이제 부모 토큰을 넣어 주세요.';
         ui.setupMsgKind = 'info';
+      } else if (r && r.stage === 'token' && r.list && r.list.error === 'network') {
+        ui.setupMsg = '토큰 문제가 아니라 브라우저 통신 오류예요. 잠시 후 다시 누르거나 크롬에서 열어 보세요. (' + (r.list.message || '') + ')';
+        ui.setupMsgKind = 'no';
       } else if (r && r.stage === 'token') {
         ui.setupMsg = '서버는 응답했지만 토큰이 올바르지 않아요. ' + ((r.list && r.list.message) || '');
         ui.setupMsgKind = 'no';
