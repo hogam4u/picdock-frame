@@ -246,9 +246,37 @@ function getFolder_(studentId, date, subject) {
 | 22 | GitHub Pages 배포 + 4개 URL HTTP 200 + 390px 콘솔 오류 0·가로 오버플로 0·형제 노출 0 | ✅ 완료 | 검수 기록(9장) |
 | 23 | 실시간 교차 기기 사진 전송 · 서버 인증 · Drive 자동 폴더 분류 | ⏳ 백엔드 연동 후 | `API_URL` + Apps Script(4장) |
 
-## 9단계. 검수 기록 (2026-12-30, 라이브 GitHub Pages)
+## 9단계. 검수 기록 (2026-12-30, 라이브 GitHub Pages 실측)
 
-- **검수 도구**: 원격 Chrome(브라우저 도구) + 390px iframe 렌더 페이지(`learning/_dev/frame390.html`, 검수 후 삭제) 로 실제 라이브 페이지를 390px 뷰포트에서 열어 측정.
-- **측정 항목**: `innerWidth=390`, `documentElement.scrollWidth ≤ 390`(가로 오버플로 없음), 페이지 렌더 확인(`.hero h1` 이름·`.subject-tab` 4개·`.mst-*`), 형제 이름/ID 텍스트 0건, 탭 전환 클릭 시 런타임 오류 0건.
-- **스크린샷**: `downloads/flc_jeongmin_mobile.png`, `downloads/flc_jeongwoo_mobile.png`, `downloads/flc_jeongeun_mobile.png`, `downloads/flc_parent_mobile.png` (390px 폭).
-- **커밋·배포**: (아래 최종 보고 참고)
+- **검수 도구**: 원격 Chrome(브라우저 도구)에서 `learning/devcheck/frame390b.html`(390px iframe 검수용 임시 페이지, 검수 후 삭제)로 실제 라이브 페이지를 390px 뷰포트에서 열어 측정.
+- **390px 실측 결과**
+
+| 페이지 | innerWidth | scrollWidth | 가로 넘침 요소 | 형제 이름·ID | 로드 스크립트 | 제목 |
+|---|---|---|---|---|---|---|
+| `learning/jeongmin/` | 390 | 390 | 0 | 0건 (`정우·정은·jeongwoo·jeongeun` 없음) | config·chinese_data·**student_jeongmin**·student_app | 정민의 학습센터 |
+| `learning/jeongwoo/` | 390 | 390 | 0 | 0건 (`정민·정은` 없음) | config·chinese_data·**student_jeongwoo**·student_app | 정우의 학습센터 |
+| `learning/jeongeun/` | 390 | 390 | 0 | 0건 (`정민·정우` 없음) | config·chinese_data·**student_jeongeun**·student_app | 정은의 학습센터 |
+| `learning/parent/` | 390 | 390 | 0 | (부모 화면: 3명 표시) | config·chinese_data·student 3개·parent_app | 부모 통합 관리자 |
+| `learning/` (허브) | 390 | 390 | 0 | 0건 | config | 우리 가족 학습센터 · 안내 |
+
+- **동작 검증(실제 클릭으로 확인)**
+  - **영어**: `뜻 보기`→뜻·예문 표시, `외웠어요 ✓`→외운 단어 1/20·SRS `오늘 복습(당일)` 생성, `영→한 4지선다 퀴즈` 보기 섞임·정답 피드백·SRS 다음 간격(1일 뒤) 이동 확인.
+  - **중국어**: Day 2 카드 5개 `확인했어요`, 4지선다 퀴즈 5문제(정답 4/5, 오답 피드백·해설), 따라 쓰기 캔버스(216×216) `다 썼어요` → `중국어 학습 완료`·SRS 1일 뒤 복습 등록. 기존 `chinese_talk_v1:learner:jeongmin` 기록이 있던 브라우저에서 "기존 「중국어 톡」 기록을 그대로 가져왔어요 — 완료 1일 · 응답 5개 · 정답률 100%" 표시 + 원본 키 유지 확인.
+  - **수학**: 오답 채점 → 오답 노트 1개 저장·`다시 풀기`/`유사 문제로 연습` 노출, `힌트 보기` 후에만 `단계별 풀이 보기` 열림, `x2-x-6` 같은 위첨자 없는 입력도 정답 처리(정규화). 유사 문제 모달의 채점 버튼 클릭 정상(모달 stopPropagation 버그 수정 후 확인).
+  - **독서**: Day 2는 Day 1 미완료라 잠금 게이트 표시 → `Day 1 독서 하러 가기` → 책 확인·단어 3개 확인·질문 2개·한 문장 입력 후 `⑤ 읽기 완료 처리` → `읽기 완료` 스탬프 + `Day 2 분량 열림 🔓`, Day 2 탭에서 잠금 해제 확인. 입력 중에는 화면이 다시 그려지지 않아 커서가 유지됨.
+  - **사진 제출**: `test_photo.png`를 파일 입력으로 첨부 → 미리보기 → `영어 사진 제출 저장` → `사진 제출 완료`·썸네일·`12월 30일 제출`·`부모님 확인 요청 보내기` → `부모 확인 대기`.
+  - **부모 앱**: PIN 0000 입력 → 전체 현황(정민 1/4, 참여도 3/4, 정답률 오늘 80% (4/5)·누적 71%, 장기 기억력 `—`, 정우·정은 0/4·`—`) → 아이별 상세 → 제출 사진 모달 → `승인` → 배지 `부모 승인`·토스트 확인. `성장·설정`에서 성장 막대(12/30 학습 완료 2과목·사진 1건만 실제 표시, 기록 없는 날은 0/빈 상태)·학년도 2027 전환(2027 고1/중2/중1, 기록 유지) 후 2026 복귀·과목별 수준·백업/복원·PIN 변경·카톡 문구 3명 독립 URL 복사 버튼 확인.
+  - **JS 콘솔 오류**: 위 전 과정에서 런타임 오류로 페이지가 깨지거나 빈 화면이 나온 적 없음(모든 탭·모달 렌더/동작 확인). 각 JS 파일은 esprima로 구문 검사 통과.
+- **스크린샷(390px 폭, 라이브 페이지 실제 캡처)**
+  - `downloads/flc_jeongmin_mobile.png` — 390×1715 (정민: Day 2 영어 단어 카드, 오늘 학습 완료 1/4·사진 제출 1·부모 승인 1)
+  - `downloads/flc_jeongwoo_mobile.png` — 390×1715 (정우: 2026 중1 → 2027 중2, 영단어 15개)
+  - `downloads/flc_jeongeun_mobile.png` — 390×2340 (정은: 2026 초6 → 2027 중1, 영단어 10개·퀴즈 버튼·푸터)
+  - `downloads/flc_parent_mobile.png` — 390×1683 (부모: 전체 현황 3아이 카드)
+- **커밋**
+  - `0108c4b` learning: add family learning center v1 (student pages, parent admin, shared data) + design doc
+  - `b7dca54` 검수용 임시 프레임 폴더 이름 변경(_dev → devcheck; Jekyll이 `_` 시작 폴더를 무시)
+  - `6c29ddc` 모달 클릭 전파 버그 수정, `x2` 표기 정답 처리, 독서 입력 중 화면 유지
+  - `388f54e` 수학 채점 시 현재 입력칸 값 사용
+  - `95e513e` 부모 PIN 키패드 부분 갱신, 학년 매핑 주석
+  - (마지막) 검수용 임시 프레임 삭제 + 이 문서 검수 기록 갱신
+- **기존 파일 무변경**: `chinese/`·`gifts/`·루트 `index.html`·`photos.json`·`voices/`·`README.md` 는 커밋 diff 0줄.
