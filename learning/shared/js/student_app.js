@@ -1065,9 +1065,9 @@
   function renderTabsExtra() {
     var html = '<div class="subject-tabs" style="grid-template-columns:1fr 1fr 1fr">' +
       '<button class="subject-tab' + (ui.tab === 'photo' ? ' on' : '') + '" data-act="set-tab" data-tab="photo" style="--sub-color:' + S.color + ';--sub-soft:' + S.soft + ';--sub-deep:' + S.deep + ';min-height:58px">' +
-      '<span class="st-dot"></span><span class="st-name">📷 사진 제출</span><span class="st-state">숙제 인증</span></button>' +
+      '<span class="st-name">📷 사진 제출</span><span class="st-state">숙제 인증</span></button>' +
       '<button class="subject-tab' + (ui.tab === 'setup' ? ' on' : '') + '" data-act="set-tab" data-tab="setup" style="--sub-color:#3F9E80;--sub-soft:#E4F5EE;--sub-deep:#2A7A61;min-height:58px">' +
-      '<span class="st-dot"></span><span class="st-name">🔑 연결 설정</span><span class="st-state">' + (F.api.configured() && F.api.hasToken() ? '연결됨' : '서버 동기화') + '</span></button>' +
+      '<span class="st-name">🔑 연결 설정</span><span class="st-state">' + (F.api.configured() && F.api.hasToken() ? '연결됨' : '서버 동기화') + '</span></button>' +
       '<button class="subject-tab" data-act="backup" style="--sub-color:#6E5540;--sub-soft:#F5EBDD;--sub-deep:#4E3A2B;min-height:58px">' +
       '<span class="st-name">⬇ 내 기록 백업</span><span class="st-state">JSON 내보내기</span></button>' +
       '</div>';
