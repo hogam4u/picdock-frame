@@ -20,7 +20,7 @@
        ⚠ 토큰(PARENT_TOKEN / STUDENT_TOKEN)은 절대 이 파일·저장소에 적지 않습니다.
          토큰은 그 기기의 localStorage에만 저장됩니다.
        자세한 설정 방법: docs/family-learning-center-design.md 4장 */
-    API_URL: '',
+    API_URL: 'https://script.google.com/macros/s/AKfycbzxxQfdIx4c8CuOi3fEe2r89oguDvh12rnRDsC01Boohnvs-MubNI_IlkAu2cNC_3tQ8g/exec',
 
     STORE_PREFIX: 'flc_v1',
     LEGACY_CHINESE_PREFIX: 'chinese_talk_v1:learner:',   // 기존 「중국어 톡」 기록 (읽기 전용으로만 읽음)
