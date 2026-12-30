@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>선물 고민 줄이는 큐레이션 | 카카오톡 선물하기 선물 모음</title>
-<meta name="description" content="상황과 가격대에 맞춰 고른 카카오톡 선물하기 추천 모음. 대상·상황과 가격대로 골라 보고, 검색으로 빠르게 찾아보세요.">
+<title>선물 고민 줄이는 큐레이션 | 카카오톡 선물하기·올리브영·네이버 쇼핑 커넥트 선물 모음</title>
+<meta name="description" content="상황과 가격대에 맞춰 고른 선물 추천 모음. 카카오톡 선물하기·올리브영·네이버 쇼핑 커넥트에서 골라 보고, 검색과 필터로 빠르게 찾아보세요.">
 <meta property="og:title" content="선물 고민 줄이는 큐레이션">
-<meta property="og:description" content="상황과 가격대에 맞춰 고른 카카오톡 선물하기 모음">
+<meta property="og:description" content="상황과 가격대에 맞춰 고른 선물 모음">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hogam4u.github.io/picdock-frame/gifts/">
 <meta name="theme-color" content="#FAF9F6">
@@ -56,7 +56,7 @@
 
   /* Search */
   .controls{padding-top:24px;}
-  .search-wrap{position:relative;}
+  .search-wrap{position:relative;margin-top:16px;}
   .search-icon{
     position:absolute;left:15px;top:50%;transform:translateY(-50%);
     width:18px;height:18px;color:var(--muted);pointer-events:none;
@@ -102,6 +102,24 @@
   .chip.is-active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;}
   .chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 
+  /* Platform tabs */
+  .platform-block{margin-top:0;}
+  .platform-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  @media (min-width:720px){
+    .platform-tabs{grid-template-columns:repeat(4,minmax(0,1fr));}
+  }
+  .ptab{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:9px 8px;border:1px solid var(--line);border-radius:12px;
+    background:#fff;color:var(--ink-soft);
+    font:inherit;font-size:13px;font-weight:600;line-height:1.25;letter-spacing:-0.01em;
+    white-space:nowrap;cursor:pointer;
+    transition:background .15s,color .15s,border-color .15s,box-shadow .15s;
+  }
+  .ptab:hover{border-color:var(--line-strong);}
+  .ptab.is-active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 6px rgba(140,95,39,.18);}
+  .ptab:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
   .count{margin:16px 2px 0;font-size:12.5px;color:var(--muted);min-height:18px;}
 
   /* List */
@@ -117,7 +135,14 @@
     border-radius:var(--radius);
     padding:20px 18px 18px;
   }
-  .card-top{display:flex;align-items:center;gap:10px;min-height:22px;margin-bottom:12px;}
+  .card-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;min-height:22px;margin-bottom:12px;}
+  .platform-badge{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:3px 8px;border-radius:6px;border:1px solid var(--line-strong);
+    background:#fff;color:var(--ink-soft);
+    font-size:11px;font-weight:700;line-height:1.35;letter-spacing:.01em;white-space:nowrap;
+  }
+  .platform-dot{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--accent);}
   .badge{
     display:inline-block;padding:3px 9px;border-radius:6px;
     background:var(--accent-soft);color:var(--accent-ink);
@@ -167,6 +192,7 @@
     background:rgba(255,255,255,.55);text-align:center;
   }
   .state-box p{margin:0;}
+  .state-platform{margin:0 0 12px;}
   .state-title{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--ink);}
   .state-desc{margin:0 0 18px !important;font-size:13.5px;color:var(--muted);line-height:1.6;}
   .state-loading{margin:0;font-size:13.5px;color:var(--muted);}
@@ -191,13 +217,23 @@
 <div class="page">
 
   <header class="site-header">
-    <p class="disclosure">이 페이지는 선물하기 큐레이터 활동의 일환으로, 주문 발생 시 일정액의 수수료를 제공받습니다.</p>
+    <p class="disclosure" id="disclosure" aria-live="polite">이 페이지는 카카오톡 선물하기 큐레이터·올리브영 쇼핑 큐레이터·네이버 쇼핑 커넥트 활동의 일환으로, 각 플랫폼에서 주문·구매·판매가 발생하면 일정액의 수수료를 제공받습니다.</p>
     <p class="eyebrow">GIFT CURATION</p>
     <h1 class="title">선물 고민 줄이는 큐레이션</h1>
-    <p class="lead">상황과 가격대에 맞춰 고른 카카오톡 선물하기 모음</p>
+    <p class="lead">상황과 가격대에 맞춰 고른 선물 모음</p>
   </header>
 
   <section class="controls" aria-label="검색과 필터">
+    <div class="filter-block platform-block">
+      <p class="filter-label" id="label-platform">플랫폼</p>
+      <div class="platform-tabs" role="group" aria-labelledby="label-platform" data-filter="platform">
+        <button class="ptab is-active" type="button" data-value="전체" aria-pressed="true">전체</button>
+        <button class="ptab" type="button" data-value="kakao" aria-pressed="false">카카오톡 선물하기</button>
+        <button class="ptab" type="button" data-value="oliveyoung" aria-pressed="false">올리브영</button>
+        <button class="ptab" type="button" data-value="naver" aria-pressed="false">네이버 쇼핑 커넥트</button>
+      </div>
+    </div>
+
     <div class="search-wrap">
       <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="11" cy="11" r="7"></circle>
@@ -243,7 +279,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>가격·할인·재고는 카카오톡 선물하기 상품 페이지 기준이며, 시점에 따라 변동될 수 있습니다.</p>
+    <p>가격·할인·재고는 각 플랫폼의 상품 페이지 기준이며, 시점에 따라 변동될 수 있습니다.</p>
     <p>직접 사용하지 않은 상품은 사용 후기처럼 작성하지 않고, 상품 정보와 선택 기준만 담백하게 정리합니다.</p>
   </footer>
 
@@ -253,7 +289,27 @@
 (function () {
   'use strict';
 
-  var state = { category: '전체', priceBand: '전체', query: '' };
+  var PLATFORMS = {
+    kakao: {
+      label: '카카오톡 선물하기',
+      activity: '카카오톡 선물하기 큐레이터',
+      disclosure: '이 포스팅은 선물하기 큐레이터 활동의 일환으로, 주문 발생 시 일정액의 수수료를 제공받습니다.'
+    },
+    oliveyoung: {
+      label: '올리브영',
+      activity: '올리브영 쇼핑 큐레이터',
+      disclosure: '이 포스팅은 올리브영 쇼핑 큐레이터 활동의 일환으로, 구매 시 일정 금액의 수수료를 제공받습니다.'
+    },
+    naver: {
+      label: '네이버 쇼핑 커넥트',
+      activity: '네이버 쇼핑 커넥트',
+      disclosure: '이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.'
+    }
+  };
+  var PLATFORM_ORDER = ['kakao', 'oliveyoung', 'naver'];
+  var DEFAULT_PLATFORM = 'kakao';
+
+  var state = { platform: '전체', category: '전체', priceBand: '전체', query: '' };
   var items = [];
   var loaded = false;
 
@@ -262,7 +318,8 @@
   var countEl = document.getElementById('count');
   var searchEl = document.getElementById('search');
   var clearBtn = document.getElementById('clear-search');
-  var chipRows = Array.prototype.slice.call(document.querySelectorAll('.chip-row'));
+  var disclosureEl = document.getElementById('disclosure');
+  var filterGroups = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
 
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -283,15 +340,30 @@
     return '';
   }
 
+  function normalizePlatform(v) {
+    var s = norm(v);
+    if (!s) return DEFAULT_PLATFORM;
+    if (s === 'olive-young' || s === 'olive_young' || s === '올리브영') return 'oliveyoung';
+    if (s === 'naverconnect' || s === 'naver-connect' || s === 'naver_connect' ||
+        s === '네이버쇼핑커넥트' || s === '네이버커넥트' || s === '쇼핑커넥트') return 'naver';
+    if (PLATFORMS[s]) return s;
+    return DEFAULT_PLATFORM;
+  }
+
+  function platformMeta(item) {
+    return PLATFORMS[item.platform] || PLATFORMS[DEFAULT_PLATFORM];
+  }
+
   function buildHaystack(item) {
     var parts = [item.title, item.brand, item.priceBand, item.priceLabel, item.price,
-                 item.benefitPrice, item.shipping, item.why, item.badge];
+                 item.benefitPrice, item.shipping, item.why, item.badge, platformMeta(item).label];
     if (Array.isArray(item.categories)) parts = parts.concat(item.categories);
     if (Array.isArray(item.tags)) parts = parts.concat(item.tags);
     return norm(parts.join(' '));
   }
 
   function matches(item) {
+    if (state.platform !== '전체' && item.platform !== state.platform) return false;
     if (state.category !== '전체') {
       var cats = Array.isArray(item.categories) ? item.categories : [];
       if (cats.indexOf(state.category) === -1) return false;
@@ -313,7 +385,9 @@
     var giftHref = safeUrl(item.giftUrl);
     var blogHref = safeUrl(item.blogUrl);
     var tags = Array.isArray(item.tags) ? item.tags : [];
+    var meta = platformMeta(item);
 
+    var platformHtml = '<span class="platform-badge"><span class="platform-dot" aria-hidden="true"></span>' + esc(meta.label) + '</span>';
     var badgeHtml = item.badge ? '<span class="badge">' + esc(item.badge) + '</span>' : '';
     var dateHtml = item.updatedAt ? '<span class="card-date">' + esc(item.updatedAt) + ' 기준</span>' : '';
 
@@ -339,7 +413,7 @@
     var actionsHtml = '';
     if (giftHref) {
       actionsHtml += '<a class="btn btn-primary" href="' + esc(giftHref) +
-        '" target="_blank" rel="noopener">카카오톡 선물하기에서 보기<span class="arrow" aria-hidden="true">&#8599;</span></a>';
+        '" target="_blank" rel="noopener">' + esc(meta.label) + '에서 보기<span class="arrow" aria-hidden="true">&#8599;</span></a>';
     }
     if (blogHref) {
       actionsHtml += '<a class="btn btn-secondary" href="' + esc(blogHref) +
@@ -348,7 +422,7 @@
     var actions = actionsHtml ? '<div class="actions">' + actionsHtml + '</div>' : '';
 
     return '<article class="card">'
-      + '<div class="card-top">' + badgeHtml + dateHtml + '</div>'
+      + '<div class="card-top">' + platformHtml + badgeHtml + dateHtml + '</div>'
       + '<h2 class="card-title">' + esc(item.title) + '</h2>'
       + ((priceRow !== '<div class="price-line"></div>' || subRow)
           ? '<div class="price-box">' + priceRow + subRow + '</div>' : '')
@@ -387,14 +461,38 @@
       if (reset) reset.addEventListener('click', resetAll);
       return;
     }
+    if (kind === 'no-match') {
+      stateEl.hidden = false;
+      stateEl.innerHTML = '<div class="state-box">'
+        + '<p class="state-title">조건에 맞는 선물이 없어요.</p>'
+        + '<p class="state-desc">검색어나 필터를 바꿔서 다시 찾아보세요.</p>'
+        + '<button class="state-btn" type="button" id="reset-btn">필터 초기화</button>'
+        + '</div>';
+      var resetFilter = document.getElementById('reset-btn');
+      if (resetFilter) resetFilter.addEventListener('click', resetFilters);
+      return;
+    }
+    if (kind === 'platform-empty') {
+      var meta = PLATFORMS[state.platform] || PLATFORMS[DEFAULT_PLATFORM];
+      stateEl.hidden = false;
+      stateEl.innerHTML = '<div class="state-box">'
+        + '<span class="platform-badge state-platform"><span class="platform-dot" aria-hidden="true"></span>' + esc(meta.label) + '</span>'
+        + '<p class="state-title">' + esc(meta.label) + ' 추천템 준비 중입니다</p>'
+        + '<p class="state-desc">곧 추천템이 추가돼요. 추가되면 이 탭에서 바로 확인할 수 있어요.</p>'
+        + '<button class="state-btn" type="button" id="reset-btn">전체 보기</button>'
+        + '</div>';
+      var resetPlatform = document.getElementById('reset-btn');
+      if (resetPlatform) resetPlatform.addEventListener('click', resetAll);
+      return;
+    }
     stateEl.hidden = true;
     stateEl.innerHTML = '';
   }
 
   function syncChips() {
-    chipRows.forEach(function (row) {
-      var key = row.getAttribute('data-filter');
-      var chips = row.querySelectorAll('.chip');
+    filterGroups.forEach(function (group) {
+      var key = group.getAttribute('data-filter');
+      var chips = group.querySelectorAll('.chip, .ptab');
       for (var i = 0; i < chips.length; i++) {
         var active = chips[i].getAttribute('data-value') === state[key];
         chips[i].classList.toggle('is-active', active);
@@ -403,12 +501,31 @@
     });
   }
 
+  function syncDisclosure() {
+    if (!disclosureEl) return;
+    var text;
+    if (state.platform === '전체') {
+      var activities = PLATFORM_ORDER.map(function (k) { return PLATFORMS[k].activity; });
+      text = '이 페이지는 ' + activities.join('·') + ' 활동의 일환으로, 각 플랫폼에서 주문·구매·판매가 발생하면 일정액의 수수료를 제공받습니다.';
+    } else {
+      text = (PLATFORMS[state.platform] || PLATFORMS[DEFAULT_PLATFORM]).disclosure;
+    }
+    disclosureEl.textContent = text;
+  }
+
   function updateClearBtn() {
     clearBtn.hidden = searchEl.value.length === 0;
   }
 
   function isFiltered() {
-    return state.category !== '전체' || state.priceBand !== '전체' || state.query.trim() !== '';
+    return state.platform !== '전체' || state.category !== '전체' || state.priceBand !== '전체' || state.query.trim() !== '';
+  }
+
+  function hasPlatformItems(platform) {
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].platform === platform) return true;
+    }
+    return false;
   }
 
   function render() {
@@ -416,23 +533,32 @@
     var filtered = items.filter(matches);
     var total = items.length;
     var shown = filtered.length;
+    var platformEmpty = state.platform !== '전체' && !hasPlatformItems(state.platform);
 
     if (shown === 0) {
       listEl.hidden = true;
       listEl.innerHTML = '';
-      renderState('empty');
+      if (platformEmpty) renderState('platform-empty');
+      else if (total === 0) renderState('empty');
+      else renderState('no-match');
     } else {
       listEl.hidden = false;
       renderState('none');
       listEl.innerHTML = filtered.map(cardHtml).join('');
     }
 
-    countEl.textContent = isFiltered()
-      ? '조건에 맞는 선물 ' + shown + '개 · 전체 ' + total + '개'
-      : '선물 ' + total + '개';
+    if (platformEmpty) {
+      countEl.textContent = '';
+    } else if (isFiltered()) {
+      countEl.textContent = '조건에 맞는 선물 ' + shown + '개 · 전체 ' + total + '개';
+    } else {
+      countEl.textContent = '선물 ' + total + '개';
+    }
+
+    syncDisclosure();
   }
 
-  function resetAll() {
+  function resetFilters() {
     state.category = '전체';
     state.priceBand = '전체';
     state.query = '';
@@ -440,6 +566,11 @@
     updateClearBtn();
     syncChips();
     render();
+  }
+
+  function resetAll() {
+    state.platform = '전체';
+    resetFilters();
   }
 
   function load() {
@@ -459,6 +590,7 @@
         items = list.map(function (it, idx) {
           var copy = Object.assign({}, it);
           if (!copy.id) copy.id = 'item-' + (idx + 1);
+          copy.platform = normalizePlatform(copy.platform);
           copy._hay = buildHaystack(copy);
           return copy;
         });
@@ -474,11 +606,11 @@
       });
   }
 
-  chipRows.forEach(function (row) {
-    row.addEventListener('click', function (e) {
-      var btn = e.target.closest ? e.target.closest('.chip') : null;
+  filterGroups.forEach(function (group) {
+    group.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.chip, .ptab') : null;
       if (!btn) return;
-      var key = row.getAttribute('data-filter');
+      var key = group.getAttribute('data-filter');
       state[key] = btn.getAttribute('data-value');
       syncChips();
       render();
@@ -501,6 +633,7 @@
 
   updateClearBtn();
   syncChips();
+  syncDisclosure();
   load();
 })();
 </script>
