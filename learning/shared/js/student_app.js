@@ -733,7 +733,7 @@
     if (!p) { ui.similar = null; return ''; }
     var sm = p.similar;
     var fb = ui.mathFb['sim_' + p.key];
-    var h = '<div class="modal-backdrop" data-act="close-similar"><div class="modal-sheet" onclick="event.stopPropagation()">' +
+    var h = '<div class="modal-backdrop" data-act="close-similar" data-backdrop="1"><div class="modal-sheet">' +
       '<div class="row between"><h3>유사 문제 연습</h3><button class="btn tiny ghost" data-act="close-similar">닫기</button></div>' +
       '<div class="math-prob" style="margin-top:8px"><div class="mp-head"><span class="type-badge ' + esc(p.type) + '">' + esc(p.type) + ' · 유사</span></div>' +
       '<div class="math-q">' + esc(sm.q) + '</div>' +
@@ -773,6 +773,28 @@
       q1: q1.length >= 2, q2: q2.length >= 2, sentence: sent.length >= 5,
       all: !!r.checked.book && vocabOk && q1.length >= 2 && q2.length >= 2 && sent.length >= 5
     };
+  }
+  function refreshReadingUI() {
+    if (ui.tab !== 'reading') return;
+    var rd = readingReady(ui.day);
+    var steps = root.querySelectorAll('.panel .step');
+    if (steps.length >= 4) {
+      steps[0].classList.toggle('done', rd.book);
+      steps[1].classList.toggle('done', rd.vocab);
+      steps[2].classList.toggle('done', rd.q1 && rd.q2);
+      steps[3].classList.toggle('done', rd.sentence);
+    }
+    var btn = root.querySelector('[data-act="read-complete"]');
+    if (btn) btn.disabled = !rd.all;
+    var note = document.getElementById('readCompleteNote');
+    if (note) {
+      var missing = [];
+      if (!rd.book) missing.push('책 확인');
+      if (!rd.vocab) missing.push('단어 확인');
+      if (!rd.q1 || !rd.q2) missing.push('질문 2개 답변');
+      if (!rd.sentence) missing.push('한 문장 기록');
+      note.textContent = rd.all ? '준비 완료! 버튼을 누르면 오늘 독서가 완료되고 다음 분량이 열려요.' : '아직 남은 단계: ' + missing.join(', ');
+    }
   }
   function renderReading() {
     var d = dayObj();
@@ -853,8 +875,7 @@
       if (!rd.sentence) missing.push('한 문장 기록');
       html += '<div class="card">' +
         '<button class="btn primary block" data-act="read-complete"' + (rd.all ? '' : ' disabled') + '>⑤ 읽기 완료 처리</button>' +
-        (rd.all ? '<p class="note" style="margin-top:6px;text-align:center">준비 완료! 버튼을 누르면 오늘 독서가 완료되고 다음 분량이 열려요.</p>'
-          : '<p class="note" style="margin-top:6px;text-align:center">아직 남은 단계: ' + esc(missing.join(', ')) + '</p>') +
+        '<p class="note" id="readCompleteNote" style="margin-top:6px;text-align:center">' + (rd.all ? '준비 완료! 버튼을 누르면 오늘 독서가 완료되고 다음 분량이 열려요.' : '아직 남은 단계: ' + esc(missing.join(', '))) + '</p>' +
         '</div>';
     }
     return html;
@@ -1144,7 +1165,7 @@
       case 'sim-hint': ui.similar.hint = true; render(); break;
       case 'sim-grade': gradeMath(key, true); break;
       case 'sim-again': delete ui.mathFb['sim_' + key]; ui.mathDraft['sim_' + key] = ''; ui.similar.hint = false; render(); break;
-      case 'close-similar': ui.similar = null; render(); break;
+      case 'close-similar': if (t.getAttribute('data-backdrop') === '1' && t !== ev.target) break; ui.similar = null; render(); break;
 
       /* 독서 */
       case 'read-book': { var r = ensureReadingDay(ui.day); r.checked.book = !r.checked.book; save(); render(); break; }
@@ -1195,6 +1216,7 @@
     if (rd) {
       var r = ensureReadingDay(ui.day);
       if (rd === 'sentence') r.sentence = el.value; else { r.answers[rd] = el.value; }
+      refreshReadingUI();
       clearTimeout(ui._readSave);
       ui._readSave = setTimeout(function () { save(); }, 400);
       return;
@@ -1219,7 +1241,8 @@
     if (rd) {
       var r = ensureReadingDay(ui.day);
       if (rd === 'sentence') r.sentence = el.value; else r.answers[rd] = el.value;
-      save(); render();
+      refreshReadingUI();
+      save();
     }
   });
   root.addEventListener('keydown', function (ev) {

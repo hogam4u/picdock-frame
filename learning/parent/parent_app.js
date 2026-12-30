@@ -285,7 +285,7 @@
     });
     if (!found) { ui.photoId = null; return ''; }
     var info = CFG.SUBJECTS[found.subject] || { label: found.subject };
-    var h = '<div class="modal-backdrop" data-act="photo-close"><div class="modal-sheet" onclick="event.stopPropagation()">' +
+    var h = '<div class="modal-backdrop" data-act="photo-close" data-backdrop="1"><div class="modal-sheet">' +
       '<div class="row between"><h3>' + esc(kid.name) + ' · ' + esc(info.label) + ' · Day ' + found.day + '</h3><button class="btn tiny ghost" data-act="photo-close">닫기</button></div>' +
       '<img class="preview-img" style="max-height:46vh" src="' + found.dataUrl + '" alt="제출 사진 크게 보기">' +
       '<div class="row" style="margin-top:8px;gap:5px">' + chip(found.status) + '<span class="note">' + esc(F.fmtDate(found.date)) + ' 제출</span></div>' +
@@ -501,7 +501,7 @@
       case 'growth-kid': ui.growthKid = id; render(); break;
       case 'period': ui.period = t.getAttribute('data-period'); render(); break;
       case 'photo-open': ui.photoId = t.getAttribute('data-pid'); ui.memoDraft = ''; render(); break;
-      case 'photo-close': ui.photoId = null; ui.memoDraft = ''; render(); break;
+      case 'photo-close': if (t.getAttribute('data-backdrop') === '1' && t !== ev.target) break; ui.photoId = null; ui.memoDraft = ''; render(); break;
       case 'photo-approve': decidePhoto(t.getAttribute('data-pid'), 'approved'); break;
       case 'photo-needsfix': decidePhoto(t.getAttribute('data-pid'), 'needs_fix'); break;
       case 'export-all': {

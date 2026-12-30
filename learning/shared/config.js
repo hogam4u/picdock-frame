@@ -456,7 +456,8 @@
       .replace(/[−–—]/g, '-').replace(/[＋]/g, '+').replace(/[×·•]/g, '*').replace(/÷/g, '/')
       .replace(/²/g, '^2').replace(/³/g, '^3').replace(/⁴/g, '^4').replace(/⁵/g, '^5').replace(/⁶/g, '^6')
       .replace(/\s+/g, '').toLowerCase()
-      .replace(/\^/g, '^').replace(/[()]/g, '');
+      .replace(/([a-z])([2-9])/g, '$1^$2')
+      .replace(/[()]/g, '');
   }
   function answerMatches(input, accept) {
     var n = normalizeAnswer(input);
