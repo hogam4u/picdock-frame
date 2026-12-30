@@ -116,6 +116,8 @@
     if (own) return own;
     return (student.defaultLevels && student.defaultLevels[subject]) || '기본';
   }
+  /* 학년 매핑: 학생별 2026/2027 학년표는 student_<id>.js 의 gradeByYear 에 있다
+     (config.js 에는 학생 이름·데이터를 넣지 않는 원칙). 아래 함수가 학년도 설정에 맞는 학년을 고른다. */
   function gradeOf(student, cfg) {
     var year = (cfg && cfg.academicYear) || new Date().getFullYear();
     var map = student.gradeByYear || {};

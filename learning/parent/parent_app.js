@@ -61,7 +61,7 @@
       '<svg class="mascot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="24" cy="26" r="12" fill="#6E5540" opacity=".85"/><circle cx="76" cy="26" r="12" fill="#6E5540" opacity=".85"/><circle cx="24" cy="27" r="6" fill="#F5EBDD"/><circle cx="76" cy="27" r="6" fill="#F5EBDD"/><ellipse cx="50" cy="55" rx="35" ry="33" fill="#F5EBDD" stroke="#6E5540" stroke-width="4"/><circle cx="38" cy="50" r="4.6" fill="#4A3B31"/><circle cx="62" cy="50" r="4.6" fill="#4A3B31"/><ellipse cx="29" cy="60" rx="5.5" ry="3.6" fill="#FFB7A8" opacity=".75"/><ellipse cx="71" cy="60" rx="5.5" ry="3.6" fill="#FFB7A8" opacity=".75"/><path d="M42 63 Q50 71 58 63" stroke="#4A3B31" stroke-width="3.6" fill="none" stroke-linecap="round"/></svg>' +
       '<div class="who"><div class="kicker">부모 전용</div><h1 style="font-size:22px">우리 가족 학습센터</h1><div class="grade">통합 관리자 · PIN을 눌러 주세요</div></div></div>' +
       '<div class="card"><div class="pin-dots">' + dots + '</div>' +
-      (ui.pinError ? '<p class="fb no" style="margin:0 0 8px">' + esc(ui.pinError) + '</p>' : '<p class="sub">초기 PIN은 0000이에요. 설정에서 바꿀 수 있어요.</p>') +
+      '<div id="pinMsg">' + (ui.pinError ? '<p class="fb no" style="margin:0 0 8px">' + esc(ui.pinError) + '</p>' : '<p class="sub">초기 PIN은 0000이에요. 설정에서 바꿀 수 있어요.</p>') + '</div>' +
       '<div class="pin-pad">' +
       [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return '<button class="pin-key" data-pin="' + n + '">' + n + '</button>'; }).join('') +
       '<button class="pin-key wide" data-pin="del">지우기</button>' +
@@ -72,24 +72,30 @@
       '<div class="footer"><a class="pill-link" href="../index.html">← 안내 허브로</a></div>' +
       '</div></div>';
   }
+  function pinUpdate() {
+    var dots = root.querySelectorAll('.pin-dot');
+    for (var i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i < ui.pin.length);
+    var box = document.getElementById('pinMsg');
+    if (box) box.innerHTML = ui.pinError ? '<p class="fb no" style="margin:0 0 8px">' + esc(ui.pinError) + '</p>' : '<p class="sub">초기 PIN은 0000이에요. 설정에서 바꿀 수 있어요.</p>';
+  }
   function pinPress(k) {
-    if (k === 'del') { ui.pin = ui.pin.slice(0, -1); ui.pinError = ''; renderPin(); return; }
+    if (k === 'del') { ui.pin = ui.pin.slice(0, -1); ui.pinError = ''; pinUpdate(); return; }
     if (k === 'ok') { checkPin(); return; }
     if (ui.pin.length >= 4) return;
     ui.pin += k;
     ui.pinError = '';
     if (ui.pin.length === 4) { checkPin(); return; }
-    renderPin();
+    pinUpdate();
   }
   function checkPin() {
-    if (ui.pin.length !== 4) { ui.pinError = '4자리를 모두 눌러 주세요.'; renderPin(); return; }
+    if (ui.pin.length !== 4) { ui.pinError = '4자리를 모두 눌러 주세요.'; pinUpdate(); return; }
     if (ui.pin === cfg.pin) {
       ui.unlocked = true; ui.pin = ''; ui.pinError = '';
       try { sessionStorage.setItem(UNLOCK_KEY, '1'); } catch (e) {}
       render();
     } else {
       ui.pin = ''; ui.pinError = 'PIN이 맞지 않아요. 다시 눌러 주세요.';
-      renderPin();
+      pinUpdate();
     }
   }
 
