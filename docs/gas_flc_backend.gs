@@ -191,6 +191,18 @@ function handleSubmitPhoto_(body, token) {
   lock.waitLock(30000);
   try {
     ensureHeader_();
+
+    // 1) 같은 photoId 가 이미 있는지 먼저 확인한다 (파일을 만들기 전에 — 다른 학생 photoId 면 파일을 남기지 않고 거절)
+    var rows = readRows_();
+    var found = null;
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].photoId === photoId) { found = rows[i]; break; }
+    }
+    if (found && found.studentId !== studentId) {
+      return json_({ ok: false, error: 'photo_id_conflict', message: '다른 학생이 쓰는 photoId 입니다.' });
+    }
+
+    // 2) Drive 에 사진 저장 (기존 파일은 건드리지 않고 새 파일로 추가)
     var now = new Date();
     var nowIso = now.toISOString();
     var stamp = Utilities.formatDate(now, CONFIG.TIMEZONE, 'yyyyMMdd_HHmm');
@@ -202,26 +214,18 @@ function handleSubmitPhoto_(body, token) {
     var fileId = file.getId();
     var fileUrl = file.getUrl();
 
+    // 3) 원장 행 추가/갱신 — 상태 "사진 제출 완료", 메모·reviewedAt 초기화
     var label = STATUS_TO_LABEL.photo_submitted;
-    var rows = readRows_();
-    var found = null;
-    for (var i = 0; i < rows.length; i++) {
-      if (rows[i].photoId === photoId) { found = rows[i]; break; }
-    }
-    var rowNo;
     if (found) {
-      if (found.studentId !== studentId) {
-        return json_({ ok: false, error: 'photo_id_conflict', message: '다른 학생이 쓰는 photoId 입니다.' });
-      }
-      rowNo = found.row;
-      sheet_().getRange(rowNo, COL.date, 1, COL.reviewedAt - COL.date + 1).setValues([[
-        date, subject, label, '', fileId, fileUrl, nowIso, ''
+      // date·subject·status·memo·fileId·fileUrl (3~8열) 갱신 후 submittedAt·reviewedAt (9~10열) 갱신
+      sheet_().getRange(found.row, COL.date, 1, COL.fileUrl - COL.date + 1).setValues([[
+        date, subject, label, '', fileId, fileUrl
       ]]);
+      sheet_().getRange(found.row, COL.submittedAt, 1, 2).setValues([[nowIso, '']]);
     } else {
       sheet_().appendRow([
         photoId, studentId, date, subject, label, '', fileId, fileUrl, nowIso, ''
       ]);
-      rowNo = sheet_().getLastRow();
     }
 
     return json_({
@@ -322,7 +326,9 @@ function handleParentDecision_(body, token) {
 
     var label = STATUS_TO_LABEL[decisionKey];
     var nowIso = new Date().toISOString();
-    sheet_().getRange(found.row, COL.status, 1, 3).setValues([[label, memo, nowIso]]);
+    // status·memo (5~6열) 와 reviewedAt (10열) 은 떨어져 있어 따로 쓴다
+    sheet_().getRange(found.row, COL.status, 1, 2).setValues([[label, memo]]);
+    sheet_().getRange(found.row, COL.reviewedAt).setValue(nowIso);
 
     return json_({
       ok: true,
