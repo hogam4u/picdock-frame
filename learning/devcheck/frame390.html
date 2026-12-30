@@ -18,6 +18,8 @@
 (function () {
   var q = new URLSearchParams(location.search);
   var p = q.get('p') || '../jeongmin/';
+  var cb = q.get('cb') || '';
+  if (cb) p += (p.indexOf('?') >= 0 ? '&' : '?') + 'v=' + cb;
   var fr = document.getElementById('fr');
   var h0 = q.get('h') ? Number(q.get('h')) : 0; // 0이면 자동(전체 높이)
   window.__report = null;
