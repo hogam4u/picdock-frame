@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "days": [
     {
       "day": 1,
@@ -343,6 +343,206 @@
                   "key": "m3",
                   "tag": "서술형",
                   "q": "<span class=\"mx\">(−20) ÷ (+4) − (−3) × 2</span> 를 계산하고, 풀이 과정을 차례대로 적어 보세요."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "day": 3,
+      "date": "2026-12-31",
+      "title": "겨울방학 공부 미션",
+      "learners": {
+        "jeongmin": {
+          "grade": "예비 고1",
+          "items": [
+            {
+              "key": "talk",
+              "type": "talk",
+              "title": "중국어 톡",
+              "talkDay": 3,
+              "cta": "중국어 톡 Day 3 바로가기",
+              "desc": "Day 3 숫자 1~10 & 나이 · 몇 살이에요? · 발음 듣고 따라 쓰기"
+            },
+            {
+              "key": "book",
+              "type": "read",
+              "title": "책 읽기",
+              "text": "『페인트』 41~60쪽"
+            },
+            {
+              "key": "words",
+              "type": "words",
+              "title": "영단어 20개 (뜻 적어 보기)",
+              "words": [
+                "accurate",
+                "achieve",
+                "adjust",
+                "advocate",
+                "alternative",
+                "ambitious",
+                "announce",
+                "appeal",
+                "apply",
+                "appropriate",
+                "arise",
+                "arrange",
+                "assign",
+                "assist",
+                "attempt",
+                "aware",
+                "balance",
+                "barrier",
+                "capable",
+                "capture"
+              ]
+            },
+            {
+              "key": "math",
+              "type": "math",
+              "title": "수학 3문제",
+              "unit": "공통수학1",
+              "problems": [
+                {
+                  "key": "m1",
+                  "q": "<span class=\"mx\">(<i>x</i> + 4)<sup>2</sup></span> 을 전개하세요.",
+                  "hint": "곱셈공식"
+                },
+                {
+                  "key": "m2",
+                  "q": "<span class=\"mx\"><i>x</i><sup>2</sup> + 7<i>x</i> + 12</span> 를 인수분해하세요.",
+                  "hint": "인수분해"
+                },
+                {
+                  "key": "m3",
+                  "tag": "서술형",
+                  "q": "다항식 <span class=\"mx\"><i>x</i><sup>3</sup> − 2<i>x</i><sup>2</sup> + 3<i>x</i> − 4</span> 를 <span class=\"mx\"><i>x</i> − 2</span> 로 나눈 나머지를 구하고, 풀이 과정을 차례대로 적어 보세요.",
+                  "hint": "나머지정리"
+                }
+              ]
+            }
+          ]
+        },
+        "jeongwoo": {
+          "grade": "예비 중2",
+          "items": [
+            {
+              "key": "talk",
+              "type": "talk",
+              "title": "중국어 톡",
+              "talkDay": 3,
+              "cta": "중국어 톡 Day 3 바로가기",
+              "desc": "Day 3 숫자 1~10 & 나이 · 몇 살이에요? · 발음 듣고 따라 쓰기"
+            },
+            {
+              "key": "book",
+              "type": "read",
+              "title": "책 읽기",
+              "text": "『시간 속의 너에게』 41~60쪽"
+            },
+            {
+              "key": "words",
+              "type": "words",
+              "title": "영단어 15개 (뜻 적어 보기)",
+              "words": [
+                "accept",
+                "admire",
+                "advise",
+                "afford",
+                "agree",
+                "allow",
+                "appear",
+                "argue",
+                "attend",
+                "attract",
+                "average",
+                "borrow",
+                "breathe",
+                "celebrate",
+                "choose"
+              ]
+            },
+            {
+              "key": "math",
+              "type": "math",
+              "title": "수학 3문제",
+              "unit": "유리수와 순환소수·지수법칙·단항식의 계산",
+              "problems": [
+                {
+                  "key": "m1",
+                  "q": "분수 <span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">11</span></span> 을 소수로 나타내면 순환소수가 됩니다. 이때 순환마디를 구하세요.",
+                  "hint": "순환소수"
+                },
+                {
+                  "key": "m2",
+                  "q": "<span class=\"mx\">(<i>x</i><sup>2</sup>)<sup>3</sup> × <i>x</i><sup>2</sup></span> 을 간단히 하세요.",
+                  "hint": "지수법칙"
+                },
+                {
+                  "key": "m3",
+                  "tag": "서술형",
+                  "q": "<span class=\"mx\">(−2<i>x</i><sup>2</sup><i>y</i>)<sup>3</sup> ÷ (4<i>x</i><sup>3</sup><i>y</i><sup>2</sup>)</span> 를 계산하고, 풀이 과정을 차례대로 적어 보세요.",
+                  "hint": "단항식의 계산"
+                }
+              ]
+            }
+          ]
+        },
+        "jeongeun": {
+          "grade": "예비 중1",
+          "items": [
+            {
+              "key": "talk",
+              "type": "talk",
+              "title": "중국어 톡",
+              "talkDay": 3,
+              "cta": "중국어 톡 Day 3 바로가기",
+              "desc": "Day 3 숫자 1~10 & 나이 · 몇 살이에요? · 발음 듣고 따라 쓰기"
+            },
+            {
+              "key": "book",
+              "type": "read",
+              "title": "책 읽기",
+              "text": "『불편한 편의점』 31~45쪽"
+            },
+            {
+              "key": "words",
+              "type": "words",
+              "title": "영단어 10개 (뜻 적어 보기)",
+              "words": [
+                "animal",
+                "apple",
+                "book",
+                "brother",
+                "sister",
+                "happy",
+                "water",
+                "music",
+                "color",
+                "winter"
+              ]
+            },
+            {
+              "key": "math",
+              "type": "math",
+              "title": "수학 3문제",
+              "unit": "정수와 유리수의 사칙계산",
+              "problems": [
+                {
+                  "key": "m1",
+                  "q": "<span class=\"mx\">(−7) − (−12)</span> 의 값은?"
+                },
+                {
+                  "key": "m2",
+                  "q": "분수 <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span> 에 <span class=\"mx\">(+8)</span> 을 곱한 값은?",
+                  "hint": "유리수의 곱셈"
+                },
+                {
+                  "key": "m3",
+                  "tag": "서술형",
+                  "q": "<span class=\"mx\">(−5) × (+4) − (−18) ÷ (+3)</span> 를 계산하고, 풀이 과정을 차례대로 적어 보세요."
                 }
               ]
             }
