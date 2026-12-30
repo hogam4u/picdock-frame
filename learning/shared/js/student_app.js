@@ -620,16 +620,21 @@
     var p = d.math.problems.filter(function (x) { return x.key === key; })[0];
     if (!p) return;
     if (fromSimilar) {
-      var inp = (ui.mathDraft['sim_' + key] || '').trim();
+      var simEl = document.getElementById('simIn');
+      var inp = String(ui.mathDraft['sim_' + key] != null ? ui.mathDraft['sim_' + key] : (simEl ? simEl.value : '')).trim();
       if (!inp) { toast('답을 입력해 주세요.'); return; }
       var okS = F.answerMatches(inp, p.similar.accept);
       ui.mathFb['sim_' + key] = { ok: okS, value: inp, at: F.nowIso() };
       render();
       return;
     }
-    var raw = (ui.mathDraft[key] || '').trim();
+    var md0 = ensureMathDay();
+    var inEl = document.getElementById('mathIn-' + key);
+    var procEl = document.getElementById('mathProc-' + key);
+    var raw = String(ui.mathDraft[key] != null ? ui.mathDraft[key] : (inEl ? inEl.value : (md0.solved[key] ? md0.solved[key].value : ''))).trim();
+    var proc = String(ui.mathProc[key] != null ? ui.mathProc[key] : (procEl ? procEl.value : (md0.solved[key] && md0.solved[key].process) || '')).trim();
     if (!raw) { toast('답을 입력해 주세요.'); return; }
-    if (p.type === '서술형' && !(ui.mathProc[key] || '').trim()) {
+    if (p.type === '서술형' && !proc) {
       toast('풀이 과정을 한 줄이라도 적어 보세요!');
       return;
     }
@@ -637,7 +642,7 @@
     var md = ensureMathDay();
     var prev = md.solved[key] || { attempts: 0 };
     md.solved[key] = { value: raw, correct: ok, at: F.nowIso(), attempts: (prev.attempts || 0) + 1 };
-    if (p.type === '서술형') md.solved[key].process = ui.mathProc[key] || '';
+    if (p.type === '서술형') md.solved[key].process = proc;
     state.attempts.math.total++;
     if (ok) state.attempts.math.correct++;
     if (ok) delete md.wrong[key]; else md.wrong[key] = { value: raw, at: F.nowIso() };
