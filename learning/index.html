@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFF8EE">
+<title>우리 가족 학습센터 · 안내</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="shared/styles/cute.css">
+</head>
+<body style="--kid:#6E5540;--kid-soft:#F5EBDD;--kid-deep:#4E3A2B">
+<div class="app">
+  <div class="topbar">
+    <svg class="mini-mascot" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="24" cy="26" r="12" fill="#6E5540" opacity=".85"/><circle cx="76" cy="26" r="12" fill="#6E5540" opacity=".85"/>
+      <circle cx="24" cy="27" r="6" fill="#F5EBDD"/><circle cx="76" cy="27" r="6" fill="#F5EBDD"/>
+      <ellipse cx="50" cy="55" rx="35" ry="33" fill="#F5EBDD" stroke="#6E5540" stroke-width="4"/>
+      <circle cx="38" cy="50" r="4.6" fill="#4A3B31"/><circle cx="62" cy="50" r="4.6" fill="#4A3B31"/>
+      <ellipse cx="29" cy="60" rx="5.5" ry="3.6" fill="#FFB7A8" opacity=".75"/><ellipse cx="71" cy="60" rx="5.5" ry="3.6" fill="#FFB7A8" opacity=".75"/>
+      <path d="M42 63 Q50 71 58 63" stroke="#4A3B31" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="brand">우리 가족 학습센터<small>Family Learning Center · 안내</small></div>
+  </div>
+
+  <section class="hero">
+    <svg class="mascot" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="24" cy="26" r="12" fill="#6E5540" opacity=".85"/><circle cx="76" cy="26" r="12" fill="#6E5540" opacity=".85"/>
+      <circle cx="24" cy="27" r="6" fill="#F5EBDD"/><circle cx="76" cy="27" r="6" fill="#F5EBDD"/>
+      <ellipse cx="50" cy="55" rx="35" ry="33" fill="#F5EBDD" stroke="#6E5540" stroke-width="4"/>
+      <circle cx="38" cy="50" r="4.6" fill="#4A3B31"/><circle cx="62" cy="50" r="4.6" fill="#4A3B31"/>
+      <ellipse cx="29" cy="60" rx="5.5" ry="3.6" fill="#FFB7A8" opacity=".75"/><ellipse cx="71" cy="60" rx="5.5" ry="3.6" fill="#FFB7A8" opacity=".75"/>
+      <path d="M42 63 Q50 71 58 63" stroke="#4A3B31" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="who">
+      <div class="kicker">안내 허브</div>
+      <h1>우리 가족 학습센터</h1>
+      <div class="grade">영어 · 중국어 · 수학 · 독서를 하루 분량씩, 사진 인증까지 한곳에서.</div>
+    </div>
+  </section>
+
+  <div class="card">
+    <h2 class="card-title"><span class="dot"></span>아이 전용 페이지</h2>
+    <p class="sub" style="margin-bottom:8px">아이마다 <b>자기만의 독립 주소</b>가 있어요. 카카오톡으로 각자에게 자기 링크를 1:1로 보내 주세요.</p>
+    <ul class="note" style="padding-left:18px;margin:6px 0 0;line-height:1.8">
+      <li>학생 페이지는 자기 데이터 파일 하나만 불러오고, 다른 가족의 이름·기록은 보이지 않아요.</li>
+      <li>주소를 외우지 않아도 돼요 — 받은 카톡 링크를 홈 화면에 추가하면 앱처럼 열려요.</li>
+      <li>아이 링크를 여기서는 안내하지 않아요. 부모 관리자 화면의 <b>성장·설정 → 카카오톡 발송 문구</b>에서 3명 링크를 복사할 수 있어요.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title"><span class="dot"></span>부모 전용 통합 관리자</h2>
+    <p class="sub" style="margin-bottom:10px">세 아이의 오늘 학습 현황, 제출 사진 승인·보완 요청, 학년·수준 변경, 백업까지.<br>초기 PIN은 <b>0000</b>이며 설정에서 바꿀 수 있어요.</p>
+    <a class="btn primary block" href="parent/">부모 관리자 열기</a>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title"><span class="dot"></span>저장 · 동기화 안내</h2>
+    <p class="sub">지금은 <b>이 기기(localStorage) 저장 모드</b>예요. 학습 기록·사진은 그 기기에 안전하게 남고, 다른 기기로 실시간 전송되지는 않아요. 백엔드(Google Apps Script 등)를 연결하면 사진 자동 분류와 부모 실시간 승인이 켜져요.</p>
+  </div>
+
+  <div class="footer">우리 가족 학습센터 v1 · <span id="todayLine"></span></div>
+</div>
+<script src="shared/config.js"></script>
+<script>
+(function () {
+  var el = document.getElementById('todayLine');
+  if (el && window.FLC) el.textContent = FLC.fmtDate(FLC.todayStr()) + ' · ' + (FLC.api.configured() ? '서버 동기화 연결됨' : '이 기기 저장 모드');
+})();
+</script>
+</body>
+</html>
