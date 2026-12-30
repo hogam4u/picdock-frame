@@ -42,7 +42,9 @@
     zhCardShown: {},   // cardId -> true (훈음 펼침)
     photoSubject: 'english',
     pendingPhoto: null, // {subject, dataUrl}
-    readingDraftSaved: 0
+    readingDraftSaved: 0,
+    setupMsg: '',        // 연결 설정 결과 메시지
+    setupMsgKind: ''     // 'ok' | 'info' | 'no'
   };
 
   /* ── 공통 도우미 ─────────────────────────────────────────── */
@@ -937,9 +939,11 @@
         '<div class="row" style="margin-top:9px"><button class="btn primary grow" data-act="photo-submit">' + esc(CFG.SUBJECTS[ps2].label) + ' 사진 제출 저장</button>' +
         '<button class="btn ghost small" data-act="photo-cancel">취소</button></div>';
     }
-    html += '<div class="note-box" style="margin-top:10px">' + (F.api.configured()
+    html += '<div class="note-box" style="margin-top:10px">' + (F.api.configured() && F.api.hasToken()
       ? '백엔드가 연결돼 있어요. 제출 사진은 서버로 전송되어 부모 화면에 실시간으로 나타나요.'
-      : '이 기기에 안전 저장됨 · 실시간 부모 전송은 백엔드 연결 후 자동 동기화') + '</div>' +
+      : F.api.configured()
+        ? '서버 주소는 설정됐지만 내 토큰이 없어요. 「🔑 연결 설정」에서 내 토큰을 넣어 주세요.'
+        : '이 기기에 안전 저장됨 · 실시간 부모 전송은 백엔드 연결 후 자동 동기화') + '</div>' +
       '</div>';
 
     // 오늘 제출 현황 요약
@@ -1004,7 +1008,10 @@
     toast(CFG.SUBJECTS[sub].label + ' 사진을 제출했어요! (사진 제출 완료)');
     if (F.api.configured()) {
       F.api.post('submitPhoto', { studentId: S.id, subject: sub, day: ui.day, date: t, dataUrl: rec.dataUrl, photoId: rec.id, status: rec.status })
-        .then(function (r) { if (r && r.ok) { rec.synced = true; save(); } })
+        .then(function (r) {
+          if (r && r.ok) { rec.synced = true; save(); }
+          else toast('서버 전송에 실패해 이 기기에만 저장됐어요. 연결 설정을 확인해 주세요.');
+        })
         .catch(function () {});
     }
   }
@@ -1056,17 +1063,106 @@
     return h;
   }
   function renderTabsExtra() {
-    var html = '<div class="subject-tabs" style="grid-template-columns:1fr 1fr">' +
+    var html = '<div class="subject-tabs" style="grid-template-columns:1fr 1fr 1fr">' +
       '<button class="subject-tab' + (ui.tab === 'photo' ? ' on' : '') + '" data-act="set-tab" data-tab="photo" style="--sub-color:' + S.color + ';--sub-soft:' + S.soft + ';--sub-deep:' + S.deep + ';min-height:58px">' +
       '<span class="st-dot"></span><span class="st-name">📷 사진 제출</span><span class="st-state">숙제 인증</span></button>' +
+      '<button class="subject-tab' + (ui.tab === 'setup' ? ' on' : '') + '" data-act="set-tab" data-tab="setup" style="--sub-color:#3F9E80;--sub-soft:#E4F5EE;--sub-deep:#2A7A61;min-height:58px">' +
+      '<span class="st-dot"></span><span class="st-name">🔑 연결 설정</span><span class="st-state">' + (F.api.configured() && F.api.hasToken() ? '연결됨' : '서버 동기화') + '</span></button>' +
       '<button class="subject-tab" data-act="backup" style="--sub-color:#6E5540;--sub-soft:#F5EBDD;--sub-deep:#4E3A2B;min-height:58px">' +
       '<span class="st-name">⬇ 내 기록 백업</span><span class="st-state">JSON 내보내기</span></button>' +
       '</div>';
     return html;
   }
+
+  /* ── 기기 1회 연결 설정 (주소 + 내 학생 토큰 → localStorage에만 저장) ── */
+  function renderSetupPanel() {
+    var url = F.api.url();
+    var hasTok = F.api.hasToken();
+    var msgCls = ui.setupMsgKind === 'ok' ? 'fb ok' : (ui.setupMsgKind === 'info' ? 'note-box' : 'fb no');
+    var html = '<div class="card">' +
+      '<h2 class="card-title"><span class="dot" style="background:#3F9E80"></span>서버 연결 설정</h2>' +
+      '<p class="sub">부모님이 알려 준 <b>웹 앱 주소(/exec)</b>와 <b>내 토큰</b>을 이 기기에 한 번만 넣으면, 제출한 사진이 서버로 전송돼요. 토큰은 이 기기의 저장공간(localStorage)에만 남고 GitHub·코드에는 올라가지 않아요.</p>' +
+      '<div class="status-row" style="margin-top:10px">' +
+      (url ? '<span class="chip approved"><span class="d"></span>주소 설정됨</span>' : '<span class="chip">주소 없음</span>') +
+      (hasTok ? '<span class="chip approved"><span class="d"></span>내 토큰 저장됨 ' + esc(F.api.tokenHint()) + '</span>' : '<span class="chip">토큰 없음</span>') +
+      '</div>' +
+      '<div style="margin-top:10px"><label class="sub" style="font-weight:800">웹 앱 주소 (/exec)</label>' +
+      '<input class="input" id="flcApiUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec" value="' + esc(url) + '"></div>' +
+      '<div style="margin-top:8px"><label class="sub" style="font-weight:800">내 학생 토큰</label>' +
+      '<input class="input" id="flcStudentToken" type="password" autocomplete="off" placeholder="' + (hasTok ? '저장됨 ' + esc(F.api.tokenHint()) + ' · 바꿀 때만 새로 입력' : '부모님이 준 내 토큰을 붙여넣기') + '"></div>' +
+      '<div class="row" style="margin-top:10px">' +
+      '<button class="btn primary small" data-act="setup-save">저장</button>' +
+      '<button class="btn small" data-act="setup-check">연결 확인</button>' +
+      '<button class="btn ghost small" data-act="setup-clear">지우기</button></div>' +
+      (ui.setupMsg ? '<div class="' + msgCls + '" style="margin-top:10px">' + esc(ui.setupMsg) + '</div>' : '') +
+      '<p class="note" style="margin-top:10px">기기 설정을 지우면 이 기기 저장 모드(localStorage)로 돌아가요. 쓰던 학습 기록·사진은 그대로 남아 있어요.</p>' +
+      '</div>';
+    return html;
+  }
+  function readSetupInputs() {
+    var a = document.getElementById('flcApiUrl');
+    var b = document.getElementById('flcStudentToken');
+    return { url: a ? a.value.trim() : '', tok: b ? b.value.trim() : '' };
+  }
+  function saveSetup(silent) {
+    var v = readSetupInputs();
+    if (v.url && !/^https:\/\//i.test(v.url)) {
+      ui.setupMsg = '웹 앱 주소는 https:// 로 시작하는 /exec 주소예요.';
+      ui.setupMsgKind = 'no';
+      render();
+      return;
+    }
+    F.api.setUrl(v.url);
+    if (v.tok) F.api.setToken(v.tok);
+    if (!silent) {
+      if (F.api.configured() && F.api.hasToken()) { ui.setupMsg = '이 기기에 저장했어요. 「연결 확인」을 눌러 확인해 보세요.'; ui.setupMsgKind = 'ok'; }
+      else if (F.api.configured()) { ui.setupMsg = '주소를 저장했어요. 내 학생 토큰도 넣어 주세요.'; ui.setupMsgKind = 'info'; }
+      else { ui.setupMsg = '주소가 비어 있어 이 기기 저장 모드로 동작해요.'; ui.setupMsgKind = 'info'; }
+    }
+    render();
+  }
+  function checkSetup() {
+    var v = readSetupInputs();
+    if (v.url || v.tok) {
+      if (v.url && !/^https:\/\//i.test(v.url)) { ui.setupMsg = '웹 앱 주소는 https:// 로 시작하는 /exec 주소예요.'; ui.setupMsgKind = 'no'; render(); return; }
+      F.api.setUrl(v.url);
+      if (v.tok) F.api.setToken(v.tok);
+    }
+    if (!F.api.configured()) { ui.setupMsg = '웹 앱 주소가 없어 확인할 수 없어요. 먼저 주소를 넣어 주세요.'; ui.setupMsgKind = 'no'; render(); return; }
+    ui.setupMsg = '연결을 확인하고 있어요…'; ui.setupMsgKind = 'info';
+    render();
+    F.api.check().then(function (r) {
+      if (r && r.ok && r.list && r.list.role === 'student' && r.list.studentId === S.id) {
+        ui.setupMsg = '연결 확인 완료! 서버 응답이 정상이고 내 토큰으로 접속됐어요. 내 제출 사진 ' + (r.list.count || 0) + '건.';
+        ui.setupMsgKind = 'ok';
+      } else if (r && r.ok && r.list && r.list.role === 'student') {
+        ui.setupMsg = '이 페이지(' + S.name + ')가 아닌 다른 학생의 토큰이에요. 내 토큰을 넣어 주세요.';
+        ui.setupMsgKind = 'no';
+      } else if (r && r.ok && r.list && r.list.role === 'parent') {
+        ui.setupMsg = '부모 토큰이에요. 학생 페이지에는 그 학생의 토큰을 넣어 주세요.';
+        ui.setupMsgKind = 'no';
+      } else if (r && r.ok && r.token === 'missing') {
+        ui.setupMsg = '서버 연결은 됐어요. 이제 내 학생 토큰을 넣어 주세요.';
+        ui.setupMsgKind = 'info';
+      } else if (r && r.stage === 'token') {
+        ui.setupMsg = '서버는 응답했지만 토큰이 올바르지 않아요. ' + ((r.list && r.list.message) || '');
+        ui.setupMsgKind = 'no';
+      } else {
+        ui.setupMsg = '서버 응답이 정상이 아니에요. 주소(/exec)를 다시 확인해 주세요.';
+        ui.setupMsgKind = 'no';
+      }
+      render();
+    });
+  }
+  function clearSetup() {
+    F.api.setUrl(''); F.api.setToken('');
+    ui.setupMsg = F.api.configured() ? '이 기기 설정을 지웠어요. 기본 주소(config.js)로 동작해요.' : '이 기기의 서버 주소와 토큰을 지웠어요. 이제 이 기기 저장 모드로 동작해요.';
+    ui.setupMsgKind = 'info';
+    render();
+  }
   function renderFooter() {
     return '<div class="footer">우리 가족 학습센터 v1 · ' + esc(S.name) + ' 전용 페이지<br>' +
-      (F.api.configured() ? '서버 동기화 연결됨' : '이 기기(localStorage)에만 저장 · 실시간 부모 전송은 백엔드 연결 후 자동 동기화') + '</div>';
+      (F.api.configured() ? (F.api.hasToken() ? '서버 동기화 연결됨' : '서버 주소 설정됨 · 연결 설정에서 내 토큰을 넣으면 전송돼요') : '이 기기(localStorage)에만 저장 · 실시간 부모 전송은 백엔드 연결 후 자동 동기화') + '</div>';
   }
 
   /* ── 렌더 ───────────────────────────────────────────────── */
@@ -1080,6 +1176,7 @@
     else if (ui.tab === 'math') html += renderMath();
     else if (ui.tab === 'reading') html += renderReading();
     else if (ui.tab === 'photo') html += renderPhotoPanel();
+    else if (ui.tab === 'setup') html += renderSetupPanel();
     html += '</div>';
     html += renderSimilarModal();
     html += renderFooter();
@@ -1199,6 +1296,11 @@
       case 'photo-cancel': ui.pendingPhoto = null; render(); break;
       case 'photo-submit': submitPhoto(); break;
       case 'photo-request': requestParentReview(t.getAttribute('data-subject')); break;
+
+      /* 연결 설정 */
+      case 'setup-save': saveSetup(false); break;
+      case 'setup-check': checkSetup(); break;
+      case 'setup-clear': clearSetup(); break;
 
       /* 백업 */
       case 'backup': {

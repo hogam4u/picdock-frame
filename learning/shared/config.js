@@ -13,8 +13,12 @@
 
     /* ── 백엔드 연동 슬롯 ──────────────────────────────────────────
        비어 있으면 "이 기기 저장 모드"(localStorage)로 동작합니다.
-       Google Apps Script 웹앱(또는 Supabase Edge Function) 주소를
-       여기에 한 줄 넣으면 사진 제출·부모 승인이 자동으로 서버 동기화됩니다.
+       Google Apps Script 웹앱의 /exec 주소를 여기에 한 줄 넣으면
+       사진 제출·부모 승인이 자동으로 서버 동기화됩니다.
+       기기에서만 임시로 쓰려면 각 페이지의 「연결 설정」(localStorage)이나
+       URL 해시 한 번 주입(#flc_api=<exec주소>&flc_token=<토큰>)을 쓰세요.
+       ⚠ 토큰(PARENT_TOKEN / STUDENT_TOKEN)은 절대 이 파일·저장소에 적지 않습니다.
+         토큰은 그 기기의 localStorage에만 저장됩니다.
        자세한 설정 방법: docs/family-learning-center-design.md 4장 */
     API_URL: '',
 
@@ -94,6 +98,56 @@
     catch (e) { return false; }
   }
   function readRaw(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+
+  /* ── 기기 연결 설정 (localStorage 전용 — 코드·저장소에 토큰 없음) ──
+     · API 주소: CFG.API_URL(기본값) 또는 이 기기에서 따로 넣은 주소
+     · 토큰: 부모 페이지는 PARENT_TOKEN, 학생 페이지는 그 학생의 STUDENT 토큰
+     · URL 해시 1회 주입: #flc_api=<exec주소>&flc_token=<토큰> → 저장 후 주소창에서 해시 제거 */
+  var TOKEN_KEY = CFG.STORE_PREFIX + ':token';
+  var API_KEY = CFG.STORE_PREFIX + ':api_url';
+  function getToken() { return String(readRaw(TOKEN_KEY) || '').trim(); }
+  function setToken(t) {
+    t = String(t == null ? '' : t).trim();
+    try {
+      if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY);
+      return true;
+    } catch (e) { return false; }
+  }
+  function getApiUrl() {
+    return String(readRaw(API_KEY) || '').trim() || String(CFG.API_URL || '').trim();
+  }
+  function setApiUrl(u) {
+    u = String(u == null ? '' : u).trim();
+    try {
+      if (u && u !== String(CFG.API_URL || '').trim()) localStorage.setItem(API_KEY, u);
+      else localStorage.removeItem(API_KEY);
+      return true;
+    } catch (e) { return false; }
+  }
+  function maskToken(t) {
+    t = String(t || '');
+    if (!t) return '';
+    return t.length <= 6 ? '••••' : ('••••' + t.slice(-4));
+  }
+  function applyHashConfig() {
+    var changed = false;
+    try {
+      var h = String(window.location.hash || '').replace(/^#/, '');
+      if (!h) return false;
+      var p = {};
+      h.split('&').forEach(function (kv) {
+        var i = kv.indexOf('=');
+        if (i < 0) return;
+        try { p[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); } catch (e) {}
+      });
+      if (p.flc_api) { setApiUrl(p.flc_api); changed = true; }
+      if (p.flc_token) { setToken(p.flc_token); changed = true; }
+      if (changed && window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    } catch (e) {}
+    return changed;
+  }
 
   /* ── 환경 설정 (부모 앱에서 변경) ──────────────────────────── */
   var CONFIG_KEY = CFG.STORE_PREFIX + ':config';
@@ -432,18 +486,38 @@
     } catch (e) { return false; }
   }
 
-  /* ── 백엔드 동기화 슬롯 (API_URL 이 있을 때만 실제 전송) ─────── */
+  /* ── 백엔드 동기화 슬롯 (웹 앱 주소가 있을 때만 실제 전송) ───────
+     요청 본문에 이 기기의 토큰이 자동으로 붙습니다(token 필드). */
   var api = {
-    configured: function () { return !!CFG.API_URL; },
+    configured: function () { return !!getApiUrl(); },
+    url: getApiUrl,
+    setUrl: setApiUrl,
+    hasToken: function () { return !!getToken(); },
+    tokenHint: function () { return maskToken(getToken()); },
+    setToken: setToken,
     post: function (action, payload) {
-      if (!CFG.API_URL) return Promise.resolve({ ok: false, localOnly: true });
+      var url = getApiUrl();
+      if (!url) return Promise.resolve({ ok: false, localOnly: true });
+      var body = Object.assign({ action: action, token: getToken(), sentAt: nowIso() }, payload || {});
       try {
-        return fetch(CFG.API_URL, {
+        return fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(Object.assign({ action: action, sentAt: nowIso() }, payload))
-        }).then(function (r) { return r.json(); });
+          body: JSON.stringify(body)
+        }).then(function (r) { return r.json(); })
+          .catch(function (e) { return { ok: false, error: 'network', message: String(e) }; });
       } catch (e) { return Promise.resolve({ ok: false, error: String(e) }); }
+    },
+    /* 연결 점검: ① 서버 health ② 이 기기의 토큰으로 listSubmissions → 역할(부모/학생)까지 확인 */
+    check: function () {
+      if (!getApiUrl()) return Promise.resolve({ ok: false, localOnly: true, stage: 'url' });
+      return api.post('health', {}).then(function (h) {
+        if (!h || !h.ok) return { ok: false, stage: 'health', health: h };
+        if (!getToken()) return { ok: true, stage: 'health', health: h, token: 'missing' };
+        return api.post('listSubmissions', {}).then(function (l) {
+          return { ok: !!(l && l.ok), stage: 'token', health: h, list: l };
+        });
+      });
     }
   };
 
@@ -494,4 +568,7 @@
     exportStudent: exportStudent, exportAll: exportAll, downloadJSON: downloadJSON,
     api: api, esc: esc, normalizeAnswer: normalizeAnswer, answerMatches: answerMatches, shuffle: shuffle
   };
+
+  /* URL 해시로 들어온 1회 연결 설정(#flc_api=...&flc_token=...)을 기기에 저장 */
+  applyHashConfig();
 })();

@@ -116,6 +116,13 @@ API_URL: '',   // ← 여기에 Apps Script 웹앱 /exec 주소를 넣으면 즉
 
 (`API_URL`이 비어 있으면 `post()`는 `{ok:false, localOnly:true}`를 즉시 돌려주고, 화면에는 "이 기기에 안전 저장됨 · 실시간 부모 전송은 백엔드 연결 후 자동 동기화"라고 정직하게 표시된다.)
 
+**토큰·주소의 기기별 설정 (2026-12-30 추가, 토큰 미커밋)**
+- `config.js`의 `API_URL`은 기본값이다. 기기마다 다른 주소를 쓰거나 주소를 커밋하지 않고 쓰려면 그 기기의 `localStorage`에 `flc_v1:api_url`, `flc_v1:token`을 저장한다. `FLC.api.configured()`는 `기기 주소 || CFG.API_URL`을 본다.
+- `FLC.api.post()`는 요청 본문에 이 기기의 토큰을 `token` 필드로 자동으로 붙인다(부모 기기 = `PARENT_TOKEN`, 학생 기기 = 그 학생의 `STUDENT_TOKEN`).
+- **URL 해시 1회 주입**: `…/learning/jeongmin/#flc_api=<exec주소>&flc_token=<토큰>` 을 한 번 열면 기기에 저장되고 주소창 해시는 곧바로 지워진다(히스토리에도 남지 않게 `replaceState`). 해시 조각은 서버·GitHub Pages로 전송되지 않는다.
+- **기기 설정 UI**: 부모 관리자 `성장·설정 → 서버 연결 (부모 토큰)` 카드, 학생 페이지 `🔑 연결 설정` 탭. 각각 주소/토큰 입력 → 저장 → **연결 확인**(서버 `health` + 이 토큰으로 `listSubmissions` → `role: parent|student`, `studentId`까지 확인) → 지우기. 토큰은 저장 후 `••••끝4자리`로만 표시한다.
+- ⚠ 토큰 원문은 `config.js`·저장소·보고서 어디에도 적지 않는다. (`.flc/tokens.json` 같은 저장소 밖 파일 또는 Apps Script 스크립트 속성에만 둔다.)
+
 ### 4-3. Drive 폴더 · 시트 설계
 ```
 FLC/
@@ -168,12 +175,19 @@ function getFolder_(studentId, date, subject) {
 > 위 코드는 형태만 보여 주는 스켈레톤이다. 실제 연결(v2)에서는 토큰을 학생 페이지 HTML에 그대로 박지 말고 `flc_v1` 설정에 넣거나 Apps Script가 발급한 짧은 토큰을 `localStorage`에 저장하는 방식을 쓴다.
 
 ### 4-5. 단계별 설정 가이드(v2에서 할 일)
-1. Google 드라이브에 `FLC` 폴더를 만들고, `FLC_submissions` 스프레드시트를 만든다.
-2. `script.google.com` → 새 프로젝트 → 위 코드 붙여넣기 → `배포 → 새 배포 → 웹 앱` → "실행: 나", "액세스: 모든 사람" → 배포 후 `/exec` URL 복사.
-3. `learning/shared/config.js`의 `API_URL`에 그 URL을 넣고 커밋·푸시.
-4. 학생 페이지에서 사진 제출 → Drive `FLC/submissions/<아이>/<날짜>/<과목>/`에 사진이 생기는지 확인.
-5. 부모 앱에서 승인/보완 → 시트 행이 바뀌고, 학생 페이지를 새로 열면 상태가 반영되는지 확인.
-6. (선택) Supabase 같은 대안: `flc_submissions` 테이블 + Storage 버킷 + Edge Function 하나로 같은 `FLC.api.post` 계약(action 3개)을 구현하면 코드 변경 없이 교체 가능.
+1. ~~Google 드라이브에 `FLC` 폴더·`FLC_submissions` 시트 만들기~~ → 완료(2026-12-30, ID는 `docs/gas_flc_backend.gs`의 `CONFIG`에 들어 있음).
+2. `script.google.com` → 새 프로젝트 이름 `FLC 백엔드` → `docs/gas_flc_backend.gs` 전체 붙여넣기 → 저장 → 함수 `flcSetupTokens` 1회 실행(권한 승인) → 실행 로그의 `PARENT_TOKEN`·학생 3명 토큰을 기기 설정에 넣을 값으로 보관(채팅·파일에 평문으로 남기지 않기).
+3. 오른쪽 위 `배포 → 새 배포 → 웹 앱` · 실행 계정 `나` · 액세스 `모든 사람` → 배포 → `…/exec` URL 복사.
+4. `learning/shared/config.js`의 `API_URL`에 그 URL을 넣고 커밋·푸시(토큰은 절대 커밋 금지) — 또는 커밋 없이 각 기기의 **연결 설정**에서 주소를 입력.
+5. 각 기기에서 토큰 1회 입력: 부모 기기 `성장·설정 → 서버 연결 (부모 토큰)`에 `PARENT_TOKEN`, 아이 기기 `🔑 연결 설정`에 그 아이 토큰 → `연결 확인`이 `연결 확인 완료`로 나오는지.
+6. 학생 페이지에서 사진 제출 → Drive `우리_가족_학습센터/submissions/<아이>/<날짜>/<과목>/`에 파일이 생기고 시트 행이 늘어나는지 확인.
+7. 부모 앱에서 승인/보완 → 시트 행의 `status`·`memo`·`reviewedAt`이 바뀌는지 확인.
+8. (선택) Supabase 같은 대안: `flc_submissions` 테이블 + Storage 버킷 + Edge Function 하나로 같은 `FLC.api.post` 계약(action 3개)을 구현하면 코드 변경 없이 교체 가능.
+
+### 4-7. 2026-12-30 현재 상태 — 자동 배포는 런타임 차단, PC에서 1회만
+- 이 작업 환경의 `gog appscript`는 런타임에서 막혀 있다: `gog appscript is not available in this runtime. This runtime provides gmail, calendar, drive (docs, sheets, slides, forms), tasks, and meet…` (게다가 gog appscript에는 create/run/get/content/pull/deployments(list)/versions(list)만 있고 코드 업로드·웹앱 배포 명령이 없다). `gog api`(generic REST)도 같은 차단. 브라우저의 Google 로그인도 없어 `script.google.com`을 대신 조작할 수 없다.
+- 그래서 프런트엔드(`config.js`·`student_app.js`·`parent_app.js`·안내 허브)는 **/exec 주소 + 기기 localStorage 토큰**을 받을 준비를 마쳤다. `API_URL`은 아직 비어 있어 종전처럼 이 기기 저장 모드로 동작한다.
+- 남은 일은 호감님 PC에서 위 4-5의 2~3번(붙여넣기 → `flcSetupTokens` → 웹 앱 배포 → `/exec` 주소 전달) 한 번. 주소를 받으면 `config.js` `API_URL` 한 줄 커밋·푸시 후 라이브 `?action=health`로 검증한다. 토큰은 호감님이 각 기기의 연결 설정에 직접 넣거나, 해시 링크(`#flc_token=…`)를 만들어 보내면 된다.
 
 ### 4-6. v1에서 백엔드 미연결로 남은 것 (정직 표기)
 - **실시간 교차 기기 사진 전송**: 미연결. 지금은 그 기기의 localStorage에만 저장 → 같은 기기에서 아이 페이지와 부모 페이지를 열면 승인/보완이 서로 보임(같은 origin·같은 localStorage).

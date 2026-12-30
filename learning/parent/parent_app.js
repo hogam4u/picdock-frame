@@ -34,7 +34,9 @@
     photoId: null,
     memoDraft: '',
     pinNew: '',
-    pinNew2: ''
+    pinNew2: '',
+    setupMsg: '',        // 서버 연결 설정 결과 메시지
+    setupMsgKind: ''     // 'ok' | 'info' | 'no'
   };
   try { ui.unlocked = sessionStorage.getItem(UNLOCK_KEY) === '1'; } catch (e) { ui.unlocked = false; }
 
@@ -302,7 +304,7 @@
       '<button class="btn good grow" data-act="photo-approve" data-pid="' + found.id + '">승인</button>' +
       '<button class="btn bad grow" data-act="photo-needsfix" data-pid="' + found.id + '">보완 요청</button>' +
       '</div>' +
-      '<p class="note" style="margin-top:8px">' + (F.api.configured() ? '승인/보완 요청이 서버로 전송돼 아이 화면에 표시돼요.' : '지금은 이 기기 저장 모드예요. 같은 기기에서 아이 페이지를 열면 승인/보완 요청이 바로 보여요. 다른 기기로 보내려면 백엔드를 연결해 주세요.') + '</p>' +
+      '<p class="note" style="margin-top:8px">' + (F.api.configured() && F.api.hasToken() ? '승인/보완 요청이 서버로 전송돼 아이 화면에 표시돼요.' : F.api.configured() ? '서버 주소는 설정됐지만 부모 토큰이 없어 아직 전송되지 않아요. 성장·설정 → 서버 연결에서 토큰을 넣어 주세요.' : '지금은 이 기기 저장 모드예요. 같은 기기에서 아이 페이지를 열면 승인/보완 요청이 바로 보여요. 다른 기기로 보내려면 백엔드를 연결해 주세요.') + '</p>' +
       '</div></div>';
     return h;
   }
@@ -413,6 +415,9 @@
     });
     h += '</div>';
 
+    // 서버 연결 (부모 토큰 — 기기 localStorage에만 저장)
+    h += renderServerCard();
+
     // 백업/복원
     h += '<div class="card"><h2 class="card-title"><span class="dot" style="background:#6E5540"></span>백업 · 복원</h2>' +
       '<p class="sub">세 아이의 학습 기록·사진과 설정을 JSON 파일 하나로 내보내요.</p>' +
@@ -443,6 +448,88 @@
     });
     h += '</div>';
     return h;
+  }
+
+  /* ── 서버 연결 설정 카드 (주소 + 부모 토큰 → 이 기기 localStorage에만 저장) ── */
+  function renderServerCard() {
+    var url = F.api.url();
+    var hasTok = F.api.hasToken();
+    var msgCls = ui.setupMsgKind === 'ok' ? 'fb ok' : (ui.setupMsgKind === 'info' ? 'note-box' : 'fb no');
+    return '<div class="card"><h2 class="card-title"><span class="dot" style="background:#3F9E80"></span>서버 연결 (부모 토큰)</h2>' +
+      '<p class="sub">Google Apps Script 웹 앱 주소(/exec)와 <b>부모 토큰</b>을 이 기기에 한 번만 넣으면 승인/보완 요청이 서버로 전송돼요. 토큰은 이 기기의 저장공간(localStorage)에만 남고 GitHub·코드에는 절대 올리지 않아요.</p>' +
+      '<div class="status-row" style="margin-top:10px">' +
+      (url ? '<span class="chip approved"><span class="d"></span>주소 설정됨</span>' : '<span class="chip">주소 없음</span>') +
+      (hasTok ? '<span class="chip approved"><span class="d"></span>부모 토큰 저장됨 ' + esc(F.api.tokenHint()) + '</span>' : '<span class="chip">토큰 없음</span>') +
+      '</div>' +
+      '<div style="margin-top:10px"><label class="sub" style="font-weight:800">웹 앱 주소 (/exec)</label>' +
+      '<input class="input" id="flcParentApiUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec" value="' + esc(url) + '"></div>' +
+      '<div style="margin-top:8px"><label class="sub" style="font-weight:800">부모 토큰 (PARENT_TOKEN)</label>' +
+      '<input class="input" id="flcParentToken" type="password" autocomplete="off" placeholder="' + (hasTok ? '저장됨 ' + esc(F.api.tokenHint()) + ' · 바꿀 때만 새로 입력' : 'Apps Script flcSetupTokens 실행 로그의 PARENT_TOKEN') + '"></div>' +
+      '<div class="row" style="margin-top:10px">' +
+      '<button class="btn primary small" data-act="server-save">저장</button>' +
+      '<button class="btn small" data-act="server-check">연결 확인</button>' +
+      '<button class="btn ghost small" data-act="server-clear">지우기</button></div>' +
+      (ui.setupMsg ? '<div class="' + msgCls + '" style="margin-top:10px">' + esc(ui.setupMsg) + '</div>' : '') +
+      '<p class="note" style="margin-top:10px">주소를 지우면 이 기기 저장 모드(localStorage)로 돌아가요. 기존 학습 기록·사진은 그대로 남아 있어요.</p>' +
+      '</div>';
+  }
+  function readServerInputs() {
+    var a = document.getElementById('flcParentApiUrl');
+    var b = document.getElementById('flcParentToken');
+    return { url: a ? a.value.trim() : '', tok: b ? b.value.trim() : '' };
+  }
+  function saveServerSetup(silent) {
+    var v = readServerInputs();
+    if (v.url && !/^https:\/\//i.test(v.url)) {
+      ui.setupMsg = '웹 앱 주소는 https:// 로 시작하는 /exec 주소예요.';
+      ui.setupMsgKind = 'no';
+      render();
+      return;
+    }
+    F.api.setUrl(v.url);
+    if (v.tok) F.api.setToken(v.tok);
+    if (!silent) {
+      if (F.api.configured() && F.api.hasToken()) { ui.setupMsg = '이 기기에 저장했어요. 「연결 확인」을 눌러 확인해 보세요.'; ui.setupMsgKind = 'ok'; }
+      else if (F.api.configured()) { ui.setupMsg = '주소를 저장했어요. 부모 토큰도 넣어 주세요.'; ui.setupMsgKind = 'info'; }
+      else { ui.setupMsg = '주소가 비어 있어 이 기기 저장 모드로 동작해요.'; ui.setupMsgKind = 'info'; }
+    }
+    render();
+  }
+  function checkServer() {
+    var v = readServerInputs();
+    if (v.url || v.tok) {
+      if (v.url && !/^https:\/\//i.test(v.url)) { ui.setupMsg = '웹 앱 주소는 https:// 로 시작하는 /exec 주소예요.'; ui.setupMsgKind = 'no'; render(); return; }
+      F.api.setUrl(v.url);
+      if (v.tok) F.api.setToken(v.tok);
+    }
+    if (!F.api.configured()) { ui.setupMsg = '웹 앱 주소가 없어 확인할 수 없어요. 먼저 주소를 넣어 주세요.'; ui.setupMsgKind = 'no'; render(); return; }
+    ui.setupMsg = '연결을 확인하고 있어요…'; ui.setupMsgKind = 'info';
+    render();
+    F.api.check().then(function (r) {
+      if (r && r.ok && r.list && r.list.role === 'parent') {
+        ui.setupMsg = '연결 확인 완료! 부모 토큰으로 서버에 접속했어요. 서버 제출 목록 ' + (r.list.count || 0) + '건.';
+        ui.setupMsgKind = 'ok';
+      } else if (r && r.ok && r.list && r.list.role === 'student') {
+        ui.setupMsg = '학생 토큰이에요. 부모 관리자에는 부모 토큰(PARENT_TOKEN)을 넣어 주세요.';
+        ui.setupMsgKind = 'no';
+      } else if (r && r.ok && r.token === 'missing') {
+        ui.setupMsg = '서버 연결은 됐어요. 이제 부모 토큰을 넣어 주세요.';
+        ui.setupMsgKind = 'info';
+      } else if (r && r.stage === 'token') {
+        ui.setupMsg = '서버는 응답했지만 토큰이 올바르지 않아요. ' + ((r.list && r.list.message) || '');
+        ui.setupMsgKind = 'no';
+      } else {
+        ui.setupMsg = '서버 응답이 정상이 아니에요. 주소(/exec)를 다시 확인해 주세요.';
+        ui.setupMsgKind = 'no';
+      }
+      render();
+    });
+  }
+  function clearServer() {
+    F.api.setUrl(''); F.api.setToken('');
+    ui.setupMsg = F.api.configured() ? '이 기기 설정을 지웠어요. 기본 주소(config.js)로 동작해요.' : '이 기기의 서버 주소와 부모 토큰을 지웠어요. 이제 이 기기 저장 모드로 동작해요.';
+    ui.setupMsgKind = 'info';
+    render();
   }
 
   function copyText(text) {
@@ -479,7 +566,7 @@
     else h += renderGrowth();
     h += '</div>';
     h += renderPhotoModal();
-    h += '<div class="footer">부모 관리자 v1 · ' + (F.api.configured() ? '서버 동기화 연결됨' : '이 기기(localStorage) 저장 모드 · 실시간 교차 기기 동기화는 백엔드 연결 후') + '<br>' +
+    h += '<div class="footer">부모 관리자 v1 · ' + (F.api.configured() ? (F.api.hasToken() ? '서버 동기화 연결됨' : '서버 주소 설정됨 · 부모 토큰을 넣으면 전송돼요') : '이 기기(localStorage) 저장 모드 · 실시간 교차 기기 동기화는 백엔드 연결 후') + '<br>' +
       '<a class="pill-link" href="../index.html" style="margin-top:8px">← 안내 허브</a></div>';
     root.innerHTML = h;
   }
@@ -530,6 +617,9 @@
         break;
       }
       case 'copy-url': copyText('https://hogam4u.github.io/picdock-frame/learning/' + id + '/'); break;
+      case 'server-save': saveServerSetup(false); break;
+      case 'server-check': checkServer(); break;
+      case 'server-clear': clearServer(); break;
     }
   });
   root.addEventListener('input', function (ev) {
