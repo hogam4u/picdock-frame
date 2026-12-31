@@ -11,6 +11,11 @@ iframe{display:block;width:390px;height:844px;border:0;margin:0 auto;background:
 <script>
 var q = new URLSearchParams(location.search);
 var page = q.get('page') || 'jeongmin';
+// 임시 테스트 하네스: 실서버 제출(실제 Drive 업로드)을 막기 위해 토큰을 비운다
+if (q.get('notoken') === '1') { try { localStorage.removeItem('flc_v1:token'); } catch (e) {} }
+if (q.get('reset')) {
+  q.get('reset').split(',').forEach(function (id) { try { localStorage.removeItem('flc_v1:' + id + ':state'); } catch (e) {} });
+}
 var base = new URL('../' + page + '/index.html', location.href).href;
 var f = document.getElementById('f');
 fetch(base + '?t=' + Date.now()).then(function (r) { return r.text(); }).then(function (html) {
