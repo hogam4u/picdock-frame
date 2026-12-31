@@ -314,6 +314,35 @@
   function readingDay(state, dayNum) {
     return state.readingDays[String(dayNum)] || { checked: {}, answers: {}, sentence: '' };
   }
+  /* 독서 진도는 날짜가 아니라 실제 '읽기 완료(completedAt)' 기록으로만 진행한다.
+     · readingProgressDay: 아직 완료하지 않은 첫 분량 (모두 완료면 마지막 분량)
+     · readingUnlocked: 그 날 이전 분량이 모두 완료돼야 열림 (누적 진도)
+     · readingAllCompleted: 모든 분량 완료 여부 */
+  function readingProgressDay(student, state) {
+    var nums = dayNumbers(student);
+    if (!nums.length) return 1;
+    for (var i = 0; i < nums.length; i++) {
+      if (!readingDay(state, nums[i]).completedAt) return nums[i];
+    }
+    return nums[nums.length - 1];
+  }
+  function readingAllCompleted(student, state) {
+    var nums = dayNumbers(student);
+    if (!nums.length) return false;
+    for (var i = 0; i < nums.length; i++) {
+      if (!readingDay(state, nums[i]).completedAt) return false;
+    }
+    return true;
+  }
+  function readingUnlocked(student, state, dayNum) {
+    var nums = dayNumbers(student);
+    var idx = nums.indexOf(Number(dayNum));
+    if (idx < 0) return false;
+    for (var i = 0; i < idx; i++) {
+      if (!readingDay(state, nums[i]).completedAt) return false;
+    }
+    return true;
+  }
   function subjectActivity(student, state, dayNum, subject) {
     var d = dayData(student, dayNum) || {};
     if (subject === 'english') {
@@ -581,6 +610,7 @@
     loadState: loadState, saveState: saveState, migrateLegacy: migrateLegacy,
     dayNumbers: dayNumbers, todayDay: todayDay, dayData: dayData,
     englishDay: englishDay, chineseLesson: chineseLesson, mathDay: mathDay, readingDay: readingDay,
+    readingProgressDay: readingProgressDay, readingAllCompleted: readingAllCompleted, readingUnlocked: readingUnlocked,
     subjectActivity: subjectActivity, subjectLearned: subjectLearned, learnStatus: learnStatus,
     latestPhoto: latestPhoto, photoStatus: photoStatus, stage8: stage8, dayProgress: dayProgress,
     logEvent: logEvent, eventsOn: eventsOn,

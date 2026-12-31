@@ -26,6 +26,7 @@
   var state = F.loadState(S);
   var ui = {
     day: F.todayDay(S),
+    readingDay: F.readingProgressDay(S, state),
     tab: 'english',
     zhLesson: null,
     revealed: {},      // word -> true (뜻 펼침)
@@ -90,9 +91,10 @@
     if (!key) return '';
     return '<span class="chip ' + key + '"><span class="d"></span>' + esc(CFG.statusLabel(key)) + '</span>';
   }
-  function statusRow(subject) {
-    var ls = F.learnStatus(S, state, ui.day, subject);
-    var ps = F.photoStatus(S, state, ui.day, subject);
+  function statusRow(subject, dayNum) {
+    var dn = (dayNum == null) ? ui.day : dayNum;
+    var ls = F.learnStatus(S, state, dn, subject);
+    var ps = F.photoStatus(S, state, dn, subject);
     return '<div class="status-row">' + chip(ls) + (ps ? chip(ps) : '') + '</div>';
   }
   function allWords() {
@@ -760,14 +762,25 @@
   }
 
   /* ── 독서 ───────────────────────────────────────────────── */
+  /* 독서 진도는 날짜가 아니라 아이가 실제로 '읽기 완료'한 기록을 기준으로만 넘어간다. */
+  function readingProgressDay() { return F.readingProgressDay(S, state); }
+  /* 독서 탭에서 보여 줄 분량: 진행해야 할 분량(첫 미완료)이 기준.
+     이미 완료한 이전 분량은 다시 볼 수 있고, 진행 전 분량은 절대 앞서 열리지 않는다. */
+  function readingViewDay() {
+    var cur = readingProgressDay();
+    var nums = planDayList();
+    var sel = Number(ui.readingDay);
+    var iSel = nums.indexOf(sel), iCur = nums.indexOf(cur);
+    if (iSel < 0 || iCur < 0 || iSel > iCur) sel = cur;
+    return sel;
+  }
   function readingLocked(dayNum) {
     var nums = planDayList();
     var idx = nums.indexOf(Number(dayNum));
-    if (idx <= 0) return null;
-    var prev = nums[idx - 1];
-    var prevRec = F.readingDay(state, prev);
-    if (prevRec && prevRec.completedAt) return null;
-    return prev;
+    for (var i = 0; i < idx; i++) {
+      if (!F.readingDay(state, nums[i]).completedAt) return nums[i];
+    }
+    return null;
   }
   function readingReady(dn) {
     var d = F.dayData(S, dn);
@@ -783,7 +796,7 @@
   }
   function refreshReadingUI() {
     if (ui.tab !== 'reading') return;
-    var rd = readingReady(ui.day);
+    var rd = readingReady(readingViewDay());
     var steps = root.querySelectorAll('.panel .step');
     if (steps.length >= 4) {
       steps[0].classList.toggle('done', rd.book);
@@ -804,10 +817,11 @@
     }
   }
   function renderReading() {
-    var d = dayObj();
-    var r = ensureReadingDay(ui.day);
+    var rDay = readingViewDay();
+    var d = F.dayData(S, rDay);
+    var r = ensureReadingDay(rDay);
     var book = d.reading;
-    var lockedBy = readingLocked(ui.day);
+    var lockedBy = readingLocked(rDay);
     var html = '';
 
     if (lockedBy) {
@@ -821,18 +835,18 @@
       return html;
     }
 
-    var rd = readingReady(ui.day);
+    var rd = readingReady(rDay);
     var done = !!r.completedAt;
     html += '<div class="card">' +
       '<h2 class="card-title"><span class="dot" style="background:' + subjColor('reading') + '"></span>독서 · ' + esc(d.label) + '</h2>' +
-      statusRow('reading') +
+      statusRow('reading', rDay) +
       '<div class="row between" style="margin-top:6px"><b style="font-size:16px">『' + esc(book.book) + '』 ' + esc(book.pages) + '</b></div>' +
       '<p class="sub">' + esc(book.author) + ' · ' + esc(book.publisher) + ' · 독서 수준 <b>' + esc(F.levelFor(S, cfg, 'reading')) + '</b></p>' +
       (done ? '<div class="row" style="margin-top:9px"><span class="stamp">✓ 읽기 완료 · ' + esc(F.fmtDate(String(r.completedAt).slice(0, 10))) + '</span></div>' : '') +
       '</div>';
 
-    if (!done && ui.day === F.todayDay(S) && !rd.all) {
-      html += '<div class="note-box" style="margin-bottom:10px">📌 ① 책·페이지 확인 → ② 어려운 단어 → ③ 질문 2개 → ④ 한 문장 → ⑤ 읽기 완료 버튼까지 하면 다음 날 분량이 열려요.</div>';
+    if (!done && rDay === readingProgressDay() && !rd.all) {
+      html += '<div class="note-box" style="margin-bottom:10px">📌 ① 책·페이지 확인 → ② 어려운 단어 → ③ 질문 2개 → ④ 한 문장 → ⑤ 읽기 완료 버튼까지 하면 다음 분량이 열려요.</div>';
     }
 
     // ① 책·페이지 확인
@@ -870,7 +884,7 @@
 
     // ⑤ 읽기 완료
     if (done) {
-      var nextDay = planDayList()[planDayList().indexOf(ui.day) + 1];
+      var nextDay = planDayList()[planDayList().indexOf(rDay) + 1];
       html += '<div class="card" style="border-color:#CDEBDD;background:#F6FCF9">' +
         '<div class="row"><span class="stamp stamp-pop">✓ 읽기 완료!</span>' + (nextDay ? '<span class="chip photo_submitted">' + esc(F.dayData(S, nextDay).label) + ' 분량 열림 🔓</span>' : '') + '</div>' +
         '<p class="sub" style="margin-top:7px">독서 학습 완료! 사진 제출 탭에서 인증 사진도 남겨 보세요.</p></div>';
@@ -897,9 +911,10 @@
 
     CFG.SUBJECT_ORDER.forEach(function (sub) {
       var info = CFG.SUBJECTS[sub];
-      var ls = F.learnStatus(S, state, ui.day, sub);
-      var p = F.latestPhoto(state, ui.day, sub);
-      var ps = F.photoStatus(S, state, ui.day, sub);
+      var pday = (sub === 'reading') ? readingViewDay() : ui.day;
+      var ls = F.learnStatus(S, state, pday, sub);
+      var p = F.latestPhoto(state, pday, sub);
+      var ps = F.photoStatus(S, state, pday, sub);
       html += '<div class="card tight">' +
         '<div class="photo-row" style="border:0;padding:0">' +
         (p ? '<img class="photo-thumb" src="' + p.dataUrl + '" alt="' + esc(info.label) + ' 제출 사진">' : '<div class="photo-thumb empty">' + '📷' + '</div>') +
@@ -986,7 +1001,8 @@
     if (!ui.pendingPhoto) { toast('먼저 사진을 골라 주세요.'); return; }
     var sub = ui.photoSubject;
     var t = F.todayStr();
-    var existing = F.latestPhoto(state, ui.day, sub);
+    var pday = (sub === 'reading') ? readingViewDay() : ui.day;
+    var existing = F.latestPhoto(state, pday, sub);
     var rec;
     if (existing) {
       existing.dataUrl = ui.pendingPhoto.dataUrl;
@@ -997,17 +1013,17 @@
       existing.synced = false;
       rec = existing;
     } else {
-      rec = { id: F.uid('ph'), subject: sub, day: ui.day, date: t, dataUrl: ui.pendingPhoto.dataUrl, submittedAt: F.nowIso(), status: 'photo_submitted', memo: '', reviewedAt: '', synced: false };
+      rec = { id: F.uid('ph'), subject: sub, day: pday, date: t, dataUrl: ui.pendingPhoto.dataUrl, submittedAt: F.nowIso(), status: 'photo_submitted', memo: '', reviewedAt: '', synced: false };
       state.photos.push(rec);
     }
-    F.logEvent(state, 'photo', sub, ui.day);
+    F.logEvent(state, 'photo', sub, pday);
     var ok = save();
     ui.pendingPhoto = null;
     render();
     if (!ok) { toast('저장 공간이 부족해 사진을 저장하지 못했어요.'); return; }
     toast(CFG.SUBJECTS[sub].label + ' 사진을 제출했어요! (사진 제출 완료)');
     if (F.api.configured()) {
-      F.api.post('submitPhoto', { studentId: S.id, subject: sub, day: ui.day, date: t, dataUrl: rec.dataUrl, photoId: rec.id, status: rec.status })
+      F.api.post('submitPhoto', { studentId: S.id, subject: sub, day: pday, date: t, dataUrl: rec.dataUrl, photoId: rec.id, status: rec.status })
         .then(function (r) {
           if (r && r.ok) { rec.synced = true; save(); }
           else toast('서버 전송에 실패해 이 기기에만 저장됐어요. 연결 설정을 확인해 주세요.');
@@ -1016,13 +1032,14 @@
     }
   }
   function requestParentReview(sub) {
-    var rec = F.latestPhoto(state, ui.day, sub);
+    var pday = (sub === 'reading') ? readingViewDay() : ui.day;
+    var rec = F.latestPhoto(state, pday, sub);
     if (!rec) return;
     rec.status = 'parent_review';
-    F.logEvent(state, 'review_request', sub, ui.day);
+    F.logEvent(state, 'review_request', sub, pday);
     save(); render();
     toast('부모님 확인 대기로 표시했어요.');
-    if (F.api.configured()) F.api.post('requestReview', { studentId: S.id, photoId: rec.id, subject: sub, day: ui.day }).catch(function () {});
+    if (F.api.configured()) F.api.post('requestReview', { studentId: S.id, photoId: rec.id, subject: sub, day: pday }).catch(function () {});
   }
 
   /* ── 헤더/탭 ────────────────────────────────────────────── */
@@ -1041,9 +1058,10 @@
       '<div class="grade"><b>' + esc(F.gradeText(S, cfg)) + '</b></div>' +
       '<div class="lv-row">' + lv + '</div></div></section>';
 
+    var listDay = (ui.tab === 'reading') ? readingViewDay() : ui.day;
     var dayTabs = planDayList().map(function (dn) {
       var dd = F.dayData(S, dn);
-      return '<button class="day-tab' + (dn === ui.day ? ' on' : '') + '" data-act="set-day" data-day="' + dn + '">' + esc(dd.label) + '</button>';
+      return '<button class="day-tab' + (dn === listDay ? ' on' : '') + '" data-act="set-day" data-day="' + dn + '">' + esc(dd.label) + '</button>';
     }).join('');
     h += '<div class="today-strip"><div><div class="today-date">' + esc(F.fmtDate(F.todayStr())) + '</div>' +
       '<div>오늘 학습 완료 ' + prog.learned + '/4 · 사진 제출 ' + prog.photosSubmitted + ' · 부모 승인 ' + prog.approved + '</div></div>' +
@@ -1052,8 +1070,8 @@
     h += '<div class="subject-tabs">';
     CFG.SUBJECT_ORDER.forEach(function (sub) {
       var info = CFG.SUBJECTS[sub];
-      var ls = F.learnStatus(S, state, ui.day, sub);
-      var ps = F.photoStatus(S, state, ui.day, sub);
+      var ls = F.learnStatus(S, state, (sub === 'reading') ? readingViewDay() : ui.day, sub);
+      var ps = F.photoStatus(S, state, (sub === 'reading') ? readingViewDay() : ui.day, sub);
       var st = ls === 'learned' ? (ps === 'approved' ? '승인 ✓' : ps === 'parent_review' ? '확인 대기' : ps === 'photo_submitted' ? '사진 제출' : ps === 'needs_fix' ? '보완 요청' : '학습 완료') : (ls === 'in_progress' ? '진행 중' : '학습 전');
       h += '<button class="subject-tab' + (ui.tab === sub ? ' on' : '') + '" data-act="set-tab" data-tab="' + sub + '" style="--sub-color:' + info.color + ';--sub-soft:' + info.soft + ';--sub-deep:' + info.deep + '">' +
         '<span class="st-dot"></span>' + (ls === 'learned' ? '<span class="st-check">✓</span>' : '') +
@@ -1200,8 +1218,8 @@
     var id = t.getAttribute('data-id');
 
     switch (act) {
-      case 'set-tab': ui.tab = t.getAttribute('data-tab'); render(); break;
-      case 'set-day': ui.day = Number(t.getAttribute('data-day')); ui.enQuiz = null; ui.zhQuiz = null; ui.zhLesson = null; ui.zhTraceIdx = 0; ui.similar = null; render(); break;
+      case 'set-tab': ui.tab = t.getAttribute('data-tab'); if (ui.tab === 'reading') ui.readingDay = readingProgressDay(); render(); break;
+      case 'set-day': ui.day = Number(t.getAttribute('data-day')); ui.readingDay = ui.day; ui.enQuiz = null; ui.zhQuiz = null; ui.zhLesson = null; ui.zhTraceIdx = 0; ui.similar = null; render(); break;
 
       /* 영어 */
       case 'en-speak': speak(word, 'en-US'); break;
@@ -1273,26 +1291,29 @@
       case 'close-similar': if (t.getAttribute('data-backdrop') === '1' && t !== ev.target) break; ui.similar = null; render(); break;
 
       /* 독서 */
-      case 'read-book': { var r = ensureReadingDay(ui.day); r.checked.book = !r.checked.book; save(); render(); break; }
+      case 'read-book': { var r = ensureReadingDay(readingViewDay()); r.checked.book = !r.checked.book; save(); render(); break; }
       case 'read-word': {
-        var r2 = ensureReadingDay(ui.day);
+        var r2 = ensureReadingDay(readingViewDay());
         var k = 'w:' + word;
         r2.checked[k] = !r2.checked[k];
         save(); render();
         break;
       }
       case 'read-complete': {
-        var r3 = ensureReadingDay(ui.day);
-        if (!readingReady(ui.day).all) { toast('아직 남은 단계가 있어요.'); break; }
+        var rvDay = readingViewDay();
+        var r3 = ensureReadingDay(rvDay);
+        if (!readingReady(rvDay).all) { toast('아직 남은 단계가 있어요.'); break; }
         r3.completedAt = F.nowIso();
-        F.logEvent(state, 'learned', 'reading', ui.day);
-        save(); render();
+        F.logEvent(state, 'learned', 'reading', rvDay);
+        save();
         var nums = planDayList();
-        var nx = nums[nums.indexOf(ui.day) + 1];
+        var nx = nums[nums.indexOf(rvDay) + 1];
+        ui.readingDay = readingProgressDay();   // 완료해야만 다음 분량으로 이동
+        render();
         toast(nx ? '독서 완료! ' + F.dayData(S, nx).label + ' 분량이 열렸어요 🔓' : '독서 완료! 🎉');
         break;
       }
-      case 'read-goto': ui.day = Number(t.getAttribute('data-day')); render(); break;
+      case 'read-goto': ui.day = Number(t.getAttribute('data-day')); ui.readingDay = ui.day; render(); break;
 
       /* 사진 */
       case 'photo-pick-subject': ui.photoSubject = t.getAttribute('data-subject'); render(); setTimeout(function () { var el = document.getElementById('photoFile'); if (el) { try { el.focus(); } catch (e) {} } }, 30); break;
@@ -1324,7 +1345,7 @@
     if (mp) { ui.mathProc[mp] = el.value; return; }
     var rd = el.getAttribute && el.getAttribute('data-read');
     if (rd) {
-      var r = ensureReadingDay(ui.day);
+      var r = ensureReadingDay(readingViewDay());
       if (rd === 'sentence') r.sentence = el.value; else { r.answers[rd] = el.value; }
       refreshReadingUI();
       clearTimeout(ui._readSave);
@@ -1349,7 +1370,7 @@
     }
     var rd = el.getAttribute && el.getAttribute('data-read');
     if (rd) {
-      var r = ensureReadingDay(ui.day);
+      var r = ensureReadingDay(readingViewDay());
       if (rd === 'sentence') r.sentence = el.value; else r.answers[rd] = el.value;
       refreshReadingUI();
       save();

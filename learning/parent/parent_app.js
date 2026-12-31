@@ -163,8 +163,10 @@
 
       CFG.SUBJECT_ORDER.forEach(function (sub) {
         var info = CFG.SUBJECTS[sub];
-        var ls = F.learnStatus(s, st, dayNum, sub);
-        var ps = F.photoStatus(s, st, dayNum, sub);
+        // 독서는 날짜가 아니라 실제 '읽기 완료' 기록을 기준으로 한 진도 분량으로 보여 준다.
+        var sday = (sub === 'reading') ? F.readingProgressDay(s, st) : dayNum;
+        var ls = F.learnStatus(s, st, sday, sub);
+        var ps = F.photoStatus(s, st, sday, sub);
         h += '<div class="subj-line"><span class="sn" style="color:' + info.color + '">' + esc(info.label) + '</span>' + chip(ls) + chip(ps) + '</div>';
       });
 
@@ -236,13 +238,17 @@
     });
     h += '</div>';
 
-    // 독서
-    var rd = F.readingDay(st, dayNum);
-    var lockedBy = null;
-    var nums = F.dayNumbers(s); var idx = nums.indexOf(dayNum);
-    if (idx > 0 && !F.readingDay(st, nums[idx - 1]).completedAt) lockedBy = nums[idx - 1];
-    h += '<div class="card tight"><h2 class="card-title" style="color:' + CFG.SUBJECTS.reading.color + '"><span class="dot" style="background:' + CFG.SUBJECTS.reading.color + '"></span>독서 · 『' + esc(d.reading.book) + '』 ' + esc(d.reading.pages) + '</h2>' +
-      '<p class="note">독서 수준: <b>' + esc(F.levelFor(s, cfg, 'reading')) + '</b> · ' + (rd.completedAt ? '✓ 읽기 완료 (' + esc(F.fmtDate(String(rd.completedAt).slice(0, 10))) + ')' : (lockedBy ? '🔒 이전 분량(Day ' + lockedBy + ') 미완료로 잠김' : '⏳ 아직 읽기 전')) + '</p>';
+    // 독서 (날짜가 아니라 실제 '읽기 완료' 기록 기반 누적 진도)
+    var rdDay = F.readingProgressDay(s, st);
+    var rdD = F.dayData(s, rdDay) || d;
+    var rd = F.readingDay(st, rdDay);
+    var rdNums = F.dayNumbers(s);
+    var rdPs = F.photoStatus(s, st, rdDay, 'reading');
+    var rdState = rd.completedAt
+      ? '✓ 읽기 완료 (' + esc(F.fmtDate(String(rd.completedAt).slice(0, 10))) + ')'
+      : (F.subjectActivity(s, st, rdDay, 'reading') ? '📖 읽는 중' : '⏳ 아직 읽기 전');
+    h += '<div class="card tight"><h2 class="card-title" style="color:' + CFG.SUBJECTS.reading.color + '"><span class="dot" style="background:' + CFG.SUBJECTS.reading.color + '"></span>독서 · ' + esc(rdD.label) + ' 『' + esc(rdD.reading.book) + '』 ' + esc(rdD.reading.pages) + '</h2>' +
+      '<p class="note">독서 진도: <b>' + esc(rdD.label) + '</b> (전체 ' + rdNums.length + '분량) · 독서 수준: <b>' + esc(F.levelFor(s, cfg, 'reading')) + '</b> · ' + rdState + (rdPs ? ' · ' + chip(rdPs) : '') + '</p>';
     if (rd.answers && (rd.answers.q1 || rd.answers.q2)) {
       h += '<p class="note"><b>Q1.</b> ' + esc(rd.answers.q1 || '—') + '<br><b>Q2.</b> ' + esc(rd.answers.q2 || '—') + '</p>';
     }
