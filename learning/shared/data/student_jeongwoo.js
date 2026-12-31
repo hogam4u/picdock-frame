@@ -406,6 +406,492 @@
           "인물들이 '함께 꾸었던 꿈'은 무엇이었나요?"
         ]
       }
+    },
+    "3": {
+      "label": "Day 3",
+      "date": "2026-12-31",
+      "chineseDay": 3,
+      "english": {
+        "title": "영단어 15개",
+        "words": [
+          {
+            "word": "accept",
+            "ipa": "/əkˈsept/",
+            "pos": "동사",
+            "ko": "받아들이다",
+            "example": "She decided to accept the invitation.",
+            "exampleKo": "그녀는 초대를 받아들이기로 했다."
+          },
+          {
+            "word": "admire",
+            "ipa": "/ədˈmaɪər/",
+            "pos": "동사",
+            "ko": "존경하다, 감탄하다",
+            "example": "Many people admire her kind heart.",
+            "exampleKo": "많은 사람이 그녀의 착한 마음을 존경한다."
+          },
+          {
+            "word": "advise",
+            "ipa": "/ədˈvaɪz/",
+            "pos": "동사",
+            "ko": "조언하다, 충고하다",
+            "example": "My teacher advised me to read aloud.",
+            "exampleKo": "선생님은 내게 소리 내어 읽으라고 조언하셨다."
+          },
+          {
+            "word": "afford",
+            "ipa": "/əˈfɔːrd/",
+            "pos": "동사",
+            "ko": "~할 여유가 있다",
+            "example": "We cannot afford a new computer right now.",
+            "exampleKo": "우리는 지금 새 컴퓨터를 살 여유가 없다."
+          },
+          {
+            "word": "agree",
+            "ipa": "/əˈɡriː/",
+            "pos": "동사",
+            "ko": "동의하다",
+            "example": "I agree with your idea.",
+            "exampleKo": "나는 네 생각에 동의한다."
+          },
+          {
+            "word": "allow",
+            "ipa": "/əˈlaʊ/",
+            "pos": "동사",
+            "ko": "허락하다, 허용하다",
+            "example": "The library allows drinks in covered cups.",
+            "exampleKo": "그 도서관은 뚜껑이 있는 컵에 담긴 음료는 허용한다."
+          },
+          {
+            "word": "appear",
+            "ipa": "/əˈpɪr/",
+            "pos": "동사",
+            "ko": "나타나다",
+            "example": "Stars appear as soon as the sky gets dark.",
+            "exampleKo": "하늘이 어두워지자 별이 나타난다."
+          },
+          {
+            "word": "argue",
+            "ipa": "/ˈɑːrɡjuː/",
+            "pos": "동사",
+            "ko": "주장하다, 논쟁하다",
+            "example": "Do not argue over small things.",
+            "exampleKo": "작은 일로 다투지 마라."
+          },
+          {
+            "word": "attend",
+            "ipa": "/əˈtend/",
+            "pos": "동사",
+            "ko": "참석하다, 다니다",
+            "example": "All students must attend the morning meeting.",
+            "exampleKo": "모든 학생은 아침 모임에 참석해야 한다."
+          },
+          {
+            "word": "attract",
+            "ipa": "/əˈtrækt/",
+            "pos": "동사",
+            "ko": "끌다, 매혹하다",
+            "example": "The bright colors attract children's eyes.",
+            "exampleKo": "밝은 색깔은 아이들의 시선을 끈다."
+          },
+          {
+            "word": "average",
+            "ipa": "/ˈævərɪdʒ/",
+            "pos": "명사·형용사",
+            "ko": "평균(의), 보통의",
+            "example": "The average temperature in January is low.",
+            "exampleKo": "1월의 평균 기온은 낮다."
+          },
+          {
+            "word": "borrow",
+            "ipa": "/ˈbɑːroʊ/",
+            "pos": "동사",
+            "ko": "빌리다",
+            "example": "Can I borrow your pencil for a minute?",
+            "exampleKo": "잠깐 네 연필 좀 빌릴 수 있니?"
+          },
+          {
+            "word": "breathe",
+            "ipa": "/briːð/",
+            "pos": "동사",
+            "ko": "숨 쉬다, 호흡하다",
+            "example": "It is hard to breathe on a very hot day.",
+            "exampleKo": "아주 더운 날에는 숨 쉬기가 힘들다."
+          },
+          {
+            "word": "celebrate",
+            "ipa": "/ˈselɪbreɪt/",
+            "pos": "동사",
+            "ko": "축하하다",
+            "example": "We celebrate the new year with family.",
+            "exampleKo": "우리는 가족과 함께 새해를 축하한다."
+          },
+          {
+            "word": "choose",
+            "ipa": "/tʃuːz/",
+            "pos": "동사",
+            "ko": "선택하다, 고르다",
+            "example": "You can choose any book from the shelf.",
+            "exampleKo": "선반에서 아무 책이나 골라도 된다."
+          }
+        ]
+      },
+      "math": {
+        "unit": "유리수와 순환소수·지수법칙·단항식의 계산",
+        "problems": [
+          {
+            "key": "m1",
+            "type": "기초",
+            "q": "분수 4/11을 소수로 나타내면 순환소수가 됩니다. 이때 순환마디를 구하세요.",
+            "answer": "36",
+            "accept": [
+              "36"
+            ],
+            "hint": "4 ÷ 11을 직접 나눠 보세요.",
+            "steps": [
+              "4 ÷ 11 = 0.363636…",
+              "36이 계속 반복돼요",
+              "순환마디: 36"
+            ],
+            "similar": {
+              "q": "분수 5/11을 소수로 나타낼 때 순환마디는?",
+              "answer": "45",
+              "accept": [
+                "45"
+              ],
+              "steps": [
+                "5 ÷ 11 = 0.454545…",
+                "순환마디: 45"
+              ]
+            }
+          },
+          {
+            "key": "m2",
+            "type": "응용",
+            "q": "(x²)³ × x²을 간단히 하세요.",
+            "answer": "x⁸",
+            "accept": [
+              "x⁸",
+              "x^8"
+            ],
+            "hint": "(xᵃ)ᵇ = xᵃᵇ로 거듭제곱을 먼저 계산하고, xᵃ × xᵇ = xᵃ⁺ᵇ로 지수를 더해요.",
+            "steps": [
+              "(x²)³ = x^(2×3) = x⁶",
+              "x⁶ × x² = x^(6+2)",
+              "= x⁸"
+            ],
+            "similar": {
+              "q": "(x³)² × x⁴을 간단히 하세요.",
+              "answer": "x¹⁰",
+              "accept": [
+                "x¹⁰",
+                "x^10"
+              ],
+              "steps": [
+                "(x³)² = x⁶",
+                "x⁶ × x⁴ = x^10"
+              ]
+            }
+          },
+          {
+            "key": "m3",
+            "type": "서술형",
+            "q": "(−2x²y)³ ÷ (4x³y²)를 계산하고, 풀이 과정을 차례대로 적어 보세요.",
+            "answer": "-2x³y",
+            "accept": [
+              "-2x³y",
+              "-2x^3y"
+            ],
+            "hint": "(−2)³ = −8, (x²)³ = x⁶임을 먼저 계산하고, 나눗셈에서는 지수를 빼요.",
+            "steps": [
+              "(−2x²y)³ = (−2)³ × (x²)³ × y³ = −8x⁶y³",
+              "−8x⁶y³ ÷ 4x³y² = (−8 ÷ 4) × x^(6−3) × y^(3−2)",
+              "= −2x³y"
+            ],
+            "similar": {
+              "q": "(−2x³y²)² ÷ 4x⁴y²를 계산하세요.",
+              "answer": "x²y²",
+              "accept": [
+                "x²y²",
+                "x^2y^2"
+              ],
+              "steps": [
+                "(−2x³y²)² = 4x⁶y⁴",
+                "4x⁶y⁴ ÷ 4x⁴y² = x^(6−4)y^(4−2)",
+                "= x²y²"
+              ]
+            }
+          }
+        ]
+      },
+      "reading": {
+        "book": "시간 속의 너에게",
+        "author": "김문경 외 4인",
+        "publisher": "사계절",
+        "pages": "41~60쪽",
+        "words": [
+          {
+            "word": "시간",
+            "meaning": "흘러가는 동안"
+          },
+          {
+            "word": "기억",
+            "meaning": "마음속에 간직한 지난 일"
+          },
+          {
+            "word": "약속",
+            "meaning": "앞으로 이렇게 하기로 정한 일"
+          }
+        ],
+        "questions": [
+          "오늘 읽은 41~60쪽에서 시간과 관련해 인물이 겪은 일은 무엇이었나요?",
+          "오늘 읽은 부분에서 가장 인상 깊은 장면 하나와 그 이유를 적어 보세요."
+        ]
+      }
+    },
+    "4": {
+      "label": "Day 4",
+      "date": "2027-01-01",
+      "chineseDay": 4,
+      "english": {
+        "title": "영단어 15개",
+        "words": [
+          {
+            "word": "culture",
+            "ipa": "/ˈkʌltʃər/",
+            "pos": "명사",
+            "ko": "문화",
+            "example": "Food is an important part of culture.",
+            "exampleKo": "음식은 문화의 중요한 부분이다."
+          },
+          {
+            "word": "decide",
+            "ipa": "/dɪˈsaɪd/",
+            "pos": "동사",
+            "ko": "결정하다",
+            "example": "We need to decide where to go for the trip.",
+            "exampleKo": "우리는 여행 갈 곳을 정해야 한다."
+          },
+          {
+            "word": "develop",
+            "ipa": "/dɪˈveləp/",
+            "pos": "동사",
+            "ko": "개발하다, 발달하다",
+            "example": "Reading helps children develop their thinking.",
+            "exampleKo": "독서는 아이들의 생각이 발달하도록 돕는다."
+          },
+          {
+            "word": "difference",
+            "ipa": "/ˈdɪfrəns/",
+            "pos": "명사",
+            "ko": "차이",
+            "example": "What is the difference between the two words?",
+            "exampleKo": "그 두 단어의 차이는 무엇이니?"
+          },
+          {
+            "word": "direction",
+            "ipa": "/dəˈrekʃn/",
+            "pos": "명사",
+            "ko": "방향",
+            "example": "The wind is blowing in a different direction.",
+            "exampleKo": "바람이 다른 방향으로 불고 있다."
+          },
+          {
+            "word": "environment",
+            "ipa": "/ɪnˈvaɪrənmənt/",
+            "pos": "명사",
+            "ko": "환경",
+            "example": "We should protect the environment.",
+            "exampleKo": "우리는 환경을 보호해야 한다."
+          },
+          {
+            "word": "experience",
+            "ipa": "/ɪkˈspɪriəns/",
+            "pos": "명사·동사",
+            "ko": "경험(하다)",
+            "example": "The trip was a great experience for me.",
+            "exampleKo": "그 여행은 내게 큰 경험이었다."
+          },
+          {
+            "word": "express",
+            "ipa": "/ɪkˈspres/",
+            "pos": "동사",
+            "ko": "표현하다",
+            "example": "Drawing can express feelings without words.",
+            "exampleKo": "그림은 말 없이도 감정을 표현할 수 있다."
+          },
+          {
+            "word": "future",
+            "ipa": "/ˈfjuːtʃər/",
+            "pos": "명사",
+            "ko": "미래",
+            "example": "She wants to be a teacher in the future.",
+            "exampleKo": "그녀는 미래에 선생님이 되고 싶어 한다."
+          },
+          {
+            "word": "health",
+            "ipa": "/helθ/",
+            "pos": "명사",
+            "ko": "건강",
+            "example": "Walking every day is good for your health.",
+            "exampleKo": "매일 걷기는 건강에 좋다."
+          },
+          {
+            "word": "important",
+            "ipa": "/ɪmˈpɔːrtnt/",
+            "pos": "형용사",
+            "ko": "중요한",
+            "example": "Sleep is important for your brain.",
+            "exampleKo": "잠은 뇌에 중요하다."
+          },
+          {
+            "word": "interest",
+            "ipa": "/ˈɪntrəst/",
+            "pos": "명사",
+            "ko": "관심, 흥미",
+            "example": "He has a strong interest in space.",
+            "exampleKo": "그는 우주에 큰 관심이 있다."
+          },
+          {
+            "word": "memory",
+            "ipa": "/ˈmeməri/",
+            "pos": "명사",
+            "ko": "기억",
+            "example": "I have a happy memory of that summer.",
+            "exampleKo": "나는 그 여름에 대한 행복한 기억이 있다."
+          },
+          {
+            "word": "opinion",
+            "ipa": "/əˈpɪnjən/",
+            "pos": "명사",
+            "ko": "의견",
+            "example": "Everyone shared a different opinion.",
+            "exampleKo": "모두가 서로 다른 의견을 나눴다."
+          },
+          {
+            "word": "problem",
+            "ipa": "/ˈprɑːbləm/",
+            "pos": "명사",
+            "ko": "문제",
+            "example": "Let's solve the problem together.",
+            "exampleKo": "문제를 함께 풀자."
+          }
+        ]
+      },
+      "math": {
+        "unit": "유리수와 순환소수·지수법칙·단항식의 계산",
+        "problems": [
+          {
+            "key": "m1",
+            "type": "응용",
+            "q": "(2x²)³ ÷ 4x³을 간단히 하세요.",
+            "answer": "2x³",
+            "accept": [
+              "2x³",
+              "2x^3"
+            ],
+            "hint": "(2x²)³ = 2³ × (x²)³ = 8x⁶으로 먼저 계산해요.",
+            "steps": [
+              "(2x²)³ = 2³ × (x²)³ = 8x⁶",
+              "8x⁶ ÷ 4x³ = (8 ÷ 4) × x^(6−3)",
+              "= 2x³"
+            ],
+            "similar": {
+              "q": "(3x³)² ÷ 3x⁴을 간단히 하세요.",
+              "answer": "3x²",
+              "accept": [
+                "3x²",
+                "3x^2"
+              ],
+              "steps": [
+                "(3x³)² = 9x⁶",
+                "9x⁶ ÷ 3x⁴ = 3x²"
+              ]
+            }
+          },
+          {
+            "key": "m2",
+            "type": "응용",
+            "q": "순환소수 0.272727…을 기약분수로 나타내면?",
+            "answer": "3/11",
+            "accept": [
+              "3/11"
+            ],
+            "hint": "x = 0.272727…라 하면 100x = 27.272727…이에요.",
+            "steps": [
+              "x = 0.272727…",
+              "100x = 27.272727…",
+              "100x − x = 99x = 27",
+              "x = 27/99 = 3/11"
+            ],
+            "similar": {
+              "q": "순환소수 0.181818…을 기약분수로 나타내면?",
+              "answer": "2/11",
+              "accept": [
+                "2/11"
+              ],
+              "steps": [
+                "x = 0.181818… → 100x − x = 99x = 18",
+                "x = 18/99 = 2/11"
+              ]
+            }
+          },
+          {
+            "key": "m3",
+            "type": "서술형",
+            "q": "(−3x²y)² × 2y ÷ 6xy를 계산하고, 풀이 과정을 차례대로 적어 보세요.",
+            "answer": "3x³y²",
+            "accept": [
+              "3x³y²",
+              "3x^3y^2"
+            ],
+            "hint": "(−3x²y)²에서 (−3)² = 9, (x²)² = x⁴이에요. 나눗셈에서는 지수를 빼요.",
+            "steps": [
+              "(−3x²y)² = (−3)² × x⁴ × y² = 9x⁴y²",
+              "9x⁴y² × 2y = 18x⁴y³",
+              "18x⁴y³ ÷ 6xy = (18 ÷ 6) × x^(4−1) × y^(3−1)",
+              "= 3x³y²"
+            ],
+            "similar": {
+              "q": "(−2x³y)² × 3y ÷ 6x²y를 계산하세요.",
+              "answer": "2x⁴y²",
+              "accept": [
+                "2x⁴y²",
+                "2x^4y^2"
+              ],
+              "steps": [
+                "(−2x³y)² = 4x⁶y²",
+                "4x⁶y² × 3y = 12x⁶y³",
+                "12x⁶y³ ÷ 6x²y = 2x⁴y²"
+              ]
+            }
+          }
+        ]
+      },
+      "reading": {
+        "book": "시간 속의 너에게",
+        "author": "김문경 외 4인",
+        "publisher": "사계절",
+        "pages": "61~80쪽",
+        "words": [
+          {
+            "word": "용기",
+            "meaning": "겁이 나도 해내려는 씩씩한 마음"
+          },
+          {
+            "word": "변화",
+            "meaning": "전과 달리 달라짐"
+          },
+          {
+            "word": "희망",
+            "meaning": "앞으로 잘될 것이라는 기대"
+          }
+        ],
+        "questions": [
+          "오늘 읽은 61~80쪽에서 인물이 가장 고민한 것은 무엇이었나요?",
+          "오늘 읽은 부분에서 기억에 남는 문장 하나와 그 이유를 적어 보세요."
+        ]
+      }
     }
   }
 };

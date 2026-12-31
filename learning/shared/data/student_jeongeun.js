@@ -362,6 +362,404 @@
           "편의점 직원과 손님 사이에 어떤 일이 일어났나요?"
         ]
       }
+    },
+    "3": {
+      "label": "Day 3",
+      "date": "2026-12-31",
+      "chineseDay": 3,
+      "english": {
+        "title": "영단어 10개",
+        "words": [
+          {
+            "word": "animal",
+            "ipa": "/ˈænɪml/",
+            "pos": "명사",
+            "ko": "동물",
+            "example": "A rabbit is a small animal.",
+            "exampleKo": "토끼는 작은 동물이다."
+          },
+          {
+            "word": "apple",
+            "ipa": "/ˈæpl/",
+            "pos": "명사",
+            "ko": "사과",
+            "example": "I eat an apple every evening.",
+            "exampleKo": "나는 매일 저녁 사과를 하나 먹는다."
+          },
+          {
+            "word": "book",
+            "ipa": "/bʊk/",
+            "pos": "명사",
+            "ko": "책",
+            "example": "This book is fun to read.",
+            "exampleKo": "이 책은 읽으면 재미있다."
+          },
+          {
+            "word": "brother",
+            "ipa": "/ˈbrʌðər/",
+            "pos": "명사",
+            "ko": "남자 형제(형·오빠·남동생)",
+            "example": "My brother is taller than me.",
+            "exampleKo": "내 남자 형제는 나보다 키가 크다."
+          },
+          {
+            "word": "sister",
+            "ipa": "/ˈsɪstər/",
+            "pos": "명사",
+            "ko": "여자 형제(언니·누나·여동생)",
+            "example": "My sister likes to sing.",
+            "exampleKo": "내 여자 형제는 노래 부르기를 좋아한다."
+          },
+          {
+            "word": "happy",
+            "ipa": "/ˈhæpi/",
+            "pos": "형용사",
+            "ko": "행복한, 기쁜",
+            "example": "I feel happy when my family is together.",
+            "exampleKo": "가족이 함께 있을 때 나는 행복하다."
+          },
+          {
+            "word": "water",
+            "ipa": "/ˈwɔːtər/",
+            "pos": "명사",
+            "ko": "물",
+            "example": "Please drink enough water.",
+            "exampleKo": "물을 충분히 마셔라."
+          },
+          {
+            "word": "music",
+            "ipa": "/ˈmjuːzɪk/",
+            "pos": "명사",
+            "ko": "음악",
+            "example": "I listen to music before bed.",
+            "exampleKo": "나는 자기 전에 음악을 듣는다."
+          },
+          {
+            "word": "color",
+            "ipa": "/ˈkʌlər/",
+            "pos": "명사",
+            "ko": "색깔",
+            "example": "What is your favorite color?",
+            "exampleKo": "가장 좋아하는 색깔은 뭐니?"
+          },
+          {
+            "word": "winter",
+            "ipa": "/ˈwɪntər/",
+            "pos": "명사",
+            "ko": "겨울",
+            "example": "Winter is cold in Korea.",
+            "exampleKo": "한국의 겨울은 춥다."
+          }
+        ]
+      },
+      "math": {
+        "unit": "정수와 유리수의 사칙계산",
+        "problems": [
+          {
+            "key": "m1",
+            "type": "기초",
+            "q": "(−7) − (−12)의 값은?",
+            "answer": "5",
+            "accept": [
+              "5",
+              "+5"
+            ],
+            "hint": "빼는 수의 부호를 바꿔 덧셈으로: a − (−b) = a + b.",
+            "steps": [
+              "(−7) − (−12) = (−7) + (+12)",
+              "= +5"
+            ],
+            "similar": {
+              "q": "(−4) − (−9)의 값은?",
+              "answer": "5",
+              "accept": [
+                "5",
+                "+5"
+              ],
+              "steps": [
+                "(−4) − (−9) = (−4) + (+9)",
+                "= +5"
+              ]
+            }
+          },
+          {
+            "key": "m2",
+            "type": "응용",
+            "q": "분수 3/4에 (+8)을 곱한 값은?",
+            "answer": "6",
+            "accept": [
+              "6",
+              "+6"
+            ],
+            "hint": "3/4 × 8 = (3 × 8) ÷ 4, 부호는 (+) × (+) = +예요.",
+            "steps": [
+              "(+3/4) × (+8) = +(3 × 8 ÷ 4)",
+              "= +6"
+            ],
+            "similar": {
+              "q": "분수 2/5에 (+15)를 곱한 값은?",
+              "answer": "6",
+              "accept": [
+                "6",
+                "+6"
+              ],
+              "steps": [
+                "(+2/5) × (+15) = +(2 × 15 ÷ 5)",
+                "= +6"
+              ]
+            }
+          },
+          {
+            "key": "m3",
+            "type": "서술형",
+            "q": "(−5) × (+4) − (−18) ÷ (+3)를 계산하고, 풀이 과정을 차례대로 적어 보세요.",
+            "answer": "-14",
+            "accept": [
+              "-14"
+            ],
+            "hint": "곱셈·나눗셈을 먼저! (−5) × (+4)의 부호는 −예요.",
+            "steps": [
+              "곱셈·나눗셈을 먼저: (−5) × (+4) = −20",
+              "(−18) ÷ (+3) = −6",
+              "−20 − (−6) = −20 + 6",
+              "= −14"
+            ],
+            "similar": {
+              "q": "(−3) × (+6) − (−20) ÷ (+4)를 계산하세요.",
+              "answer": "-13",
+              "accept": [
+                "-13"
+              ],
+              "steps": [
+                "(−3) × (+6) = −18",
+                "(−20) ÷ (+4) = −5",
+                "−18 − (−5) = −18 + 5 = −13"
+              ]
+            }
+          }
+        ]
+      },
+      "reading": {
+        "book": "불편한 편의점",
+        "author": "김호연",
+        "publisher": "나무옆의자",
+        "pages": "31~45쪽",
+        "words": [
+          {
+            "word": "배려",
+            "meaning": "남을 생각해 주는 마음씨"
+          },
+          {
+            "word": "오해",
+            "meaning": "사실과 다르게 잘못 생각하는 것"
+          },
+          {
+            "word": "사정",
+            "meaning": "어떤 일의 까닭이나 형편"
+          }
+        ],
+        "questions": [
+          "오늘 읽은 31~45쪽에서 독고 씨가 편의점 사람들과 나눈 대화 중 기억에 남는 것은 무엇이었나요?",
+          "오늘 읽은 부분에서 기억에 남는 장면 하나와 그 이유를 적어 보세요."
+        ]
+      }
+    },
+    "4": {
+      "label": "Day 4",
+      "date": "2027-01-01",
+      "chineseDay": 4,
+      "english": {
+        "title": "영단어 10개",
+        "words": [
+          {
+            "word": "mother",
+            "ipa": "/ˈmʌðər/",
+            "pos": "명사",
+            "ko": "어머니",
+            "example": "My mother makes delicious soup.",
+            "exampleKo": "우리 어머니는 맛있는 국을 끓이신다."
+          },
+          {
+            "word": "father",
+            "ipa": "/ˈfɑːðər/",
+            "pos": "명사",
+            "ko": "아버지",
+            "example": "My father drives me to school on rainy days.",
+            "exampleKo": "비 오는 날에는 아버지가 학교까지 태워다 주신다."
+          },
+          {
+            "word": "dog",
+            "ipa": "/dɔːɡ/",
+            "pos": "명사",
+            "ko": "개, 강아지",
+            "example": "The dog is running in the yard.",
+            "exampleKo": "그 개는 마당을 달리고 있다."
+          },
+          {
+            "word": "cat",
+            "ipa": "/kæt/",
+            "pos": "명사",
+            "ko": "고양이",
+            "example": "The cat is sleeping on the sofa.",
+            "exampleKo": "고양이가 소파에서 자고 있다."
+          },
+          {
+            "word": "house",
+            "ipa": "/haʊs/",
+            "pos": "명사",
+            "ko": "집",
+            "example": "Our house has a small garden.",
+            "exampleKo": "우리 집에는 작은 정원이 있다."
+          },
+          {
+            "word": "summer",
+            "ipa": "/ˈsʌmər/",
+            "pos": "명사",
+            "ko": "여름",
+            "example": "Summer is the hottest season.",
+            "exampleKo": "여름은 가장 더운 계절이다."
+          },
+          {
+            "word": "autumn",
+            "ipa": "/ˈɔːtəm/",
+            "pos": "명사",
+            "ko": "가을",
+            "example": "Leaves turn red in autumn.",
+            "exampleKo": "가을에는 나뭇잎이 붉게 물든다."
+          },
+          {
+            "word": "read",
+            "ipa": "/riːd/",
+            "pos": "동사",
+            "ko": "읽다",
+            "example": "I read a book before I sleep.",
+            "exampleKo": "나는 자기 전에 책을 읽는다."
+          },
+          {
+            "word": "write",
+            "ipa": "/raɪt/",
+            "pos": "동사",
+            "ko": "쓰다",
+            "example": "Please write your name here.",
+            "exampleKo": "여기에 이름을 써 주세요."
+          },
+          {
+            "word": "study",
+            "ipa": "/ˈstʌdi/",
+            "pos": "동사",
+            "ko": "공부하다",
+            "example": "We study math every morning.",
+            "exampleKo": "우리는 매일 아침 수학을 공부한다."
+          }
+        ]
+      },
+      "math": {
+        "unit": "정수와 유리수의 연산",
+        "problems": [
+          {
+            "key": "m1",
+            "type": "기초",
+            "q": "(−3) × (+7)의 값은?",
+            "answer": "-21",
+            "accept": [
+              "-21"
+            ],
+            "hint": "부호가 다르면 곱한 결과는 음수(−)예요.",
+            "steps": [
+              "(−3) × (+7) = −(3 × 7)",
+              "= −21"
+            ],
+            "similar": {
+              "q": "(−4) × (+5)의 값은?",
+              "answer": "-20",
+              "accept": [
+                "-20"
+              ],
+              "steps": [
+                "(−4) × (+5) = −(4 × 5)",
+                "= −20"
+              ]
+            }
+          },
+          {
+            "key": "m2",
+            "type": "응용",
+            "q": "분수 (−2/5)에 (+15)를 곱한 값은?",
+            "answer": "-6",
+            "accept": [
+              "-6"
+            ],
+            "hint": "(−) × (+) = −, 2/5 × 15 = (2 × 15) ÷ 5예요.",
+            "steps": [
+              "(−2/5) × (+15) = −(2 × 15 ÷ 5)",
+              "= −6"
+            ],
+            "similar": {
+              "q": "분수 (−3/4)에 (+12)를 곱한 값은?",
+              "answer": "-9",
+              "accept": [
+                "-9"
+              ],
+              "steps": [
+                "(−3/4) × (+12) = −(3 × 12 ÷ 4)",
+                "= −9"
+              ]
+            }
+          },
+          {
+            "key": "m3",
+            "type": "서술형",
+            "q": "(−4) × (+6) − (−24) ÷ (−8)를 계산하고, 풀이 과정을 차례대로 적어 보세요.",
+            "answer": "-27",
+            "accept": [
+              "-27"
+            ],
+            "hint": "곱셈·나눗셈을 먼저! (−24) ÷ (−8)은 부호가 같으니 +예요.",
+            "steps": [
+              "곱셈·나눗셈을 먼저: (−4) × (+6) = −24",
+              "(−24) ÷ (−8) = +3",
+              "−24 − (+3) = −24 − 3",
+              "= −27"
+            ],
+            "similar": {
+              "q": "(−5) × (+4) − (−18) ÷ (−6)를 계산하세요.",
+              "answer": "-23",
+              "accept": [
+                "-23"
+              ],
+              "steps": [
+                "(−5) × (+4) = −20",
+                "(−18) ÷ (−6) = +3",
+                "−20 − (+3) = −23"
+              ]
+            }
+          }
+        ]
+      },
+      "reading": {
+        "book": "불편한 편의점",
+        "author": "김호연",
+        "publisher": "나무옆의자",
+        "pages": "46~60쪽",
+        "words": [
+          {
+            "word": "위로",
+            "meaning": "힘들거나 슬픈 마음을 달래 줌"
+          },
+          {
+            "word": "온기",
+            "meaning": "따뜻한 기운"
+          },
+          {
+            "word": "인연",
+            "meaning": "이어져서 만나게 된 관계"
+          }
+        ],
+        "questions": [
+          "오늘 읽은 46~60쪽에서 등장인물 사이에 어떤 따뜻한 일이 있었나요?",
+          "오늘 읽은 부분에서 가장 기억에 남는 장면 하나와 그 이유를 적어 보세요."
+        ]
+      }
     }
   }
 };

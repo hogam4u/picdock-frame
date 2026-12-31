@@ -448,6 +448,566 @@
           "제누가 생각하는 '좋은 부모'의 조건은 무엇인가요? 오늘 읽은 내용을 근거로 적어 보세요."
         ]
       }
+    },
+    "3": {
+      "label": "Day 3",
+      "date": "2026-12-31",
+      "chineseDay": 3,
+      "english": {
+        "title": "영단어 20개",
+        "words": [
+          {
+            "word": "accurate",
+            "ipa": "/ˈækjərət/",
+            "pos": "형용사",
+            "ko": "정확한",
+            "example": "The map is accurate enough to find the small village.",
+            "exampleKo": "그 지도는 작은 마을을 찾기에 충분히 정확하다."
+          },
+          {
+            "word": "achieve",
+            "ipa": "/əˈtʃiːv/",
+            "pos": "동사",
+            "ko": "성취하다, 이루다",
+            "example": "She worked hard to achieve her goal.",
+            "exampleKo": "그녀는 목표를 이루려고 열심히 노력했다."
+          },
+          {
+            "word": "adjust",
+            "ipa": "/əˈdʒʌst/",
+            "pos": "동사",
+            "ko": "조정하다, 적응하다",
+            "example": "You can adjust the chair height for comfort.",
+            "exampleKo": "편하게 앉도록 의자 높이를 조정할 수 있다."
+          },
+          {
+            "word": "advocate",
+            "ipa": "/ˈædvəkeɪt/",
+            "pos": "동사",
+            "ko": "주장하다, 옹호하다",
+            "example": "Many students advocate keeping the library open longer.",
+            "exampleKo": "많은 학생이 도서관을 더 오래 열자는 주장을 한다."
+          },
+          {
+            "word": "alternative",
+            "ipa": "/ɔːlˈtɜːrnətɪv/",
+            "pos": "명사·형용사",
+            "ko": "대안, 대체의",
+            "example": "Bicycles are a good alternative to cars for short trips.",
+            "exampleKo": "짧은 거리에는 자전거가 자동차의 좋은 대안이다."
+          },
+          {
+            "word": "ambitious",
+            "ipa": "/æmˈbɪʃəs/",
+            "pos": "형용사",
+            "ko": "야심 있는, 야망 있는",
+            "example": "He is ambitious and plans to study science in college.",
+            "exampleKo": "그는 야망이 커서 대학에서 과학을 공부할 계획이다."
+          },
+          {
+            "word": "announce",
+            "ipa": "/əˈnaʊns/",
+            "pos": "동사",
+            "ko": "발표하다, 알리다",
+            "example": "The school will announce the winners tomorrow.",
+            "exampleKo": "학교는 내일 수상자를 발표할 것이다."
+          },
+          {
+            "word": "appeal",
+            "ipa": "/əˈpiːl/",
+            "pos": "동사·명사",
+            "ko": "호소하다 / 매력",
+            "example": "The idea of a quiet trip appeals to me.",
+            "exampleKo": "조용한 여행이라는 생각이 내게 매력적으로 다가온다."
+          },
+          {
+            "word": "apply",
+            "ipa": "/əˈplaɪ/",
+            "pos": "동사",
+            "ko": "적용하다, 신청하다",
+            "example": "You can apply this rule to many problems.",
+            "exampleKo": "이 규칙을 많은 문제에 적용할 수 있다."
+          },
+          {
+            "word": "appropriate",
+            "ipa": "/əˈproʊpriət/",
+            "pos": "형용사",
+            "ko": "적절한",
+            "example": "Wear appropriate clothes for the cold weather.",
+            "exampleKo": "추운 날씨에는 적절한 옷을 입어라."
+          },
+          {
+            "word": "arise",
+            "ipa": "/əˈraɪz/",
+            "pos": "동사",
+            "ko": "일어나다, 발생하다",
+            "example": "Problems may arise if we do not plan ahead.",
+            "exampleKo": "미리 계획하지 않으면 문제가 생길 수 있다."
+          },
+          {
+            "word": "arrange",
+            "ipa": "/əˈreɪndʒ/",
+            "pos": "동사",
+            "ko": "정리하다, 배열하다",
+            "example": "Let's arrange the books by size.",
+            "exampleKo": "책을 크기순으로 정리하자."
+          },
+          {
+            "word": "assign",
+            "ipa": "/əˈsaɪn/",
+            "pos": "동사",
+            "ko": "할당하다, 배정하다",
+            "example": "The teacher will assign each group a topic.",
+            "exampleKo": "선생님은 각 모둠에 주제를 하나씩 배정할 것이다."
+          },
+          {
+            "word": "assist",
+            "ipa": "/əˈsɪst/",
+            "pos": "동사",
+            "ko": "돕다, 지원하다",
+            "example": "Two volunteers will assist the teacher at the event.",
+            "exampleKo": "두 자원봉사자가 행사에서 선생님을 도울 것이다."
+          },
+          {
+            "word": "attempt",
+            "ipa": "/əˈtempt/",
+            "pos": "동사·명사",
+            "ko": "시도하다 / 시도",
+            "example": "Do not give up after your first attempt.",
+            "exampleKo": "첫 시도 후에 포기하지 마라."
+          },
+          {
+            "word": "aware",
+            "ipa": "/əˈwer/",
+            "pos": "형용사",
+            "ko": "인식하는, 알고 있는",
+            "example": "Are you aware of the new rule?",
+            "exampleKo": "새 규칙을 알고 있니?"
+          },
+          {
+            "word": "balance",
+            "ipa": "/ˈbæləns/",
+            "pos": "명사",
+            "ko": "균형, 잔고",
+            "example": "It is hard to keep a balance between study and rest.",
+            "exampleKo": "공부와 휴식 사이의 균형을 지키기는 어렵다."
+          },
+          {
+            "word": "barrier",
+            "ipa": "/ˈbæriər/",
+            "pos": "명사",
+            "ko": "장벽, 장애물",
+            "example": "Language can be a barrier at first.",
+            "exampleKo": "언어는 처음에 장벽이 될 수 있다."
+          },
+          {
+            "word": "capable",
+            "ipa": "/ˈkeɪpəbl/",
+            "pos": "형용사",
+            "ko": "유능한, ~할 수 있는",
+            "example": "She is capable of solving the problem alone.",
+            "exampleKo": "그녀는 혼자서 그 문제를 풀 수 있다."
+          },
+          {
+            "word": "capture",
+            "ipa": "/ˈkæptʃər/",
+            "pos": "동사",
+            "ko": "붙잡다, 포획하다",
+            "example": "The photo can capture the feeling of the moment.",
+            "exampleKo": "사진은 그 순간의 느낌을 담아낼 수 있다."
+          }
+        ]
+      },
+      "math": {
+        "unit": "공통수학1",
+        "problems": [
+          {
+            "key": "m1",
+            "type": "기초",
+            "q": "(x + 4)²을 전개하세요.",
+            "answer": "x² + 8x + 16",
+            "accept": [
+              "x² + 8x + 16"
+            ],
+            "hint": "(a + b)² = a² + 2ab + b² 공식에서 a = x, b = 4예요.",
+            "steps": [
+              "(x + 4)² = x² + 2·x·4 + 4²",
+              "= x² + 8x + 16"
+            ],
+            "similar": {
+              "q": "(x + 5)²을 전개하세요.",
+              "answer": "x² + 10x + 25",
+              "accept": [
+                "x² + 10x + 25"
+              ],
+              "steps": [
+                "(x + 5)² = x² + 2·x·5 + 5²",
+                "= x² + 10x + 25"
+              ]
+            }
+          },
+          {
+            "key": "m2",
+            "type": "응용",
+            "q": "x² + 7x + 12를 인수분해하세요.",
+            "answer": "(x + 3)(x + 4)",
+            "accept": [
+              "(x + 3)(x + 4)",
+              "(x + 4)(x + 3)"
+            ],
+            "hint": "곱해서 12, 더해서 7이 되는 두 수를 찾아요: 3과 4.",
+            "steps": [
+              "3 + 4 = 7, 3 × 4 = 12",
+              "x² + 7x + 12 = (x + 3)(x + 4)"
+            ],
+            "similar": {
+              "q": "x² + 8x + 15를 인수분해하세요.",
+              "answer": "(x + 3)(x + 5)",
+              "accept": [
+                "(x + 3)(x + 5)",
+                "(x + 5)(x + 3)"
+              ],
+              "steps": [
+                "3 + 5 = 8, 3 × 5 = 15",
+                "= (x + 3)(x + 5)"
+              ]
+            }
+          },
+          {
+            "key": "m3",
+            "type": "서술형",
+            "q": "다항식 x³ − 2x² + 3x − 4를 x − 2로 나눈 나머지를 구하고, 풀이 과정을 차례대로 적어 보세요.",
+            "answer": "2",
+            "accept": [
+              "2"
+            ],
+            "hint": "나머지정리: x − 2 = 0이 되는 x = 2를 다항식에 대입해요.",
+            "steps": [
+              "f(x) = x³ − 2x² + 3x − 4라 하면",
+              "나머지정리에 의해 나머지는 f(2)",
+              "f(2) = 2³ − 2·2² + 3·2 − 4 = 8 − 8 + 6 − 4",
+              "= 2"
+            ],
+            "similar": {
+              "q": "다항식 x³ − 2x² + 3x − 4를 x − 1로 나눈 나머지는?",
+              "answer": "-2",
+              "accept": [
+                "-2"
+              ],
+              "steps": [
+                "f(1) = 1³ − 2·1² + 3·1 − 4 = 1 − 2 + 3 − 4",
+                "= −2"
+              ]
+            }
+          }
+        ]
+      },
+      "reading": {
+        "book": "페인트",
+        "author": "이희영",
+        "publisher": "창비",
+        "pages": "41~60쪽",
+        "words": [
+          {
+            "word": "경쟁",
+            "meaning": "같은 목표를 두고 서로 이기려고 겨루는 것"
+          },
+          {
+            "word": "조건",
+            "meaning": "어떤 일을 이루려고 갖춰야 하는 상태나 기준"
+          },
+          {
+            "word": "불안",
+            "meaning": "마음이 편하지 않고 조마조마한 느낌"
+          }
+        ],
+        "questions": [
+          "오늘 읽은 41~60쪽에서 제누의 마음이 가장 흔들린 장면은 어디였나요? 그 까닭도 함께 적어 보세요.",
+          "오늘 읽은 부분에서 인상 깊었던 문장 하나를 옮겨 적고, 왜 골랐는지 적어 보세요."
+        ]
+      }
+    },
+    "4": {
+      "label": "Day 4",
+      "date": "2027-01-01",
+      "chineseDay": 4,
+      "english": {
+        "title": "영단어 20개",
+        "words": [
+          {
+            "word": "concrete",
+            "ipa": "/ˈkɑːnkriːt/",
+            "pos": "형용사",
+            "ko": "구체적인, 명확한",
+            "example": "Please give me a concrete example of your plan.",
+            "exampleKo": "계획에 대해 구체적인 예를 하나 들어 줘."
+          },
+          {
+            "word": "conduct",
+            "ipa": "/kənˈdʌkt/",
+            "pos": "동사",
+            "ko": "수행하다, 이끌다",
+            "example": "Our class will conduct a small survey about sleep habits.",
+            "exampleKo": "우리 반은 수면 습관에 대한 작은 설문 조사를 할 것이다."
+          },
+          {
+            "word": "confirm",
+            "ipa": "/kənˈfɜːrm/",
+            "pos": "동사",
+            "ko": "확인하다, 확정하다",
+            "example": "Could you confirm the meeting time by tomorrow?",
+            "exampleKo": "내일까지 회의 시간을 확인해 줄 수 있나요?"
+          },
+          {
+            "word": "conflict",
+            "ipa": "/ˈkɑːnflɪkt/",
+            "pos": "명사",
+            "ko": "갈등, 충돌",
+            "example": "The two friends had a small conflict over the game.",
+            "exampleKo": "두 친구는 게임을 두고 작은 갈등을 겪었다."
+          },
+          {
+            "word": "consequence",
+            "ipa": "/ˈkɑːnsəkwens/",
+            "pos": "명사",
+            "ko": "결과, 영향",
+            "example": "Every choice has a consequence.",
+            "exampleKo": "모든 선택에는 결과가 따른다."
+          },
+          {
+            "word": "consider",
+            "ipa": "/kənˈsɪdər/",
+            "pos": "동사",
+            "ko": "고려하다, 여기다",
+            "example": "I will consider your advice before deciding.",
+            "exampleKo": "결정하기 전에 네 조언을 고려해 볼게."
+          },
+          {
+            "word": "considerable",
+            "ipa": "/kənˈsɪdərəbl/",
+            "pos": "형용사",
+            "ko": "상당한, 많은",
+            "example": "She spent a considerable amount of time on the project.",
+            "exampleKo": "그녀는 그 과제에 상당한 시간을 썼다."
+          },
+          {
+            "word": "consistent",
+            "ipa": "/kənˈsɪstənt/",
+            "pos": "형용사",
+            "ko": "일관된, 한결같은",
+            "example": "His effort has been consistent throughout the year.",
+            "exampleKo": "그의 노력은 한 해 동안 한결같았다."
+          },
+          {
+            "word": "constant",
+            "ipa": "/ˈkɑːnstənt/",
+            "pos": "형용사",
+            "ko": "끊임없는, 일정한",
+            "example": "The constant noise made it hard to study.",
+            "exampleKo": "끊임없는 소리 때문에 공부하기가 어려웠다."
+          },
+          {
+            "word": "construct",
+            "ipa": "/kənˈstrʌkt/",
+            "pos": "동사",
+            "ko": "건설하다, 구성하다",
+            "example": "The students worked together to construct a model bridge.",
+            "exampleKo": "학생들은 함께 모형 다리를 만들었다."
+          },
+          {
+            "word": "consume",
+            "ipa": "/kənˈsuːm/",
+            "pos": "동사",
+            "ko": "소비하다, 먹어 치우다",
+            "example": "Cars consume a lot of energy.",
+            "exampleKo": "자동차는 많은 에너지를 소비한다."
+          },
+          {
+            "word": "contain",
+            "ipa": "/kənˈteɪn/",
+            "pos": "동사",
+            "ko": "포함하다, 함유하다",
+            "example": "Oranges contain a lot of vitamin C.",
+            "exampleKo": "오렌지는 비타민 C를 많이 포함한다."
+          },
+          {
+            "word": "contemporary",
+            "ipa": "/kənˈtempəreri/",
+            "pos": "형용사",
+            "ko": "동시대의, 현대의",
+            "example": "This museum shows contemporary art.",
+            "exampleKo": "이 미술관은 현대 미술을 전시한다."
+          },
+          {
+            "word": "context",
+            "ipa": "/ˈkɑːntekst/",
+            "pos": "명사",
+            "ko": "맥락, 문맥",
+            "example": "You can guess the word's meaning from the context.",
+            "exampleKo": "문맥에서 그 단어의 뜻을 짐작할 수 있다."
+          },
+          {
+            "word": "continuous",
+            "ipa": "/kənˈtɪnjuəs/",
+            "pos": "형용사",
+            "ko": "계속되는, 끊임없는",
+            "example": "We had continuous rain for three days.",
+            "exampleKo": "우리는 사흘 동안 계속 비가 내렸다."
+          },
+          {
+            "word": "contrast",
+            "ipa": "/ˈkɑːntræst/",
+            "pos": "명사",
+            "ko": "대조, 대비",
+            "example": "There is a clear contrast between the two pictures.",
+            "exampleKo": "두 그림 사이에는 뚜렷한 대조가 있다."
+          },
+          {
+            "word": "conventional",
+            "ipa": "/kənˈvenʃənl/",
+            "pos": "형용사",
+            "ko": "전통적인, 관습적인",
+            "example": "He chose a conventional method instead of a new one.",
+            "exampleKo": "그는 새로운 방법 대신 전통적인 방법을 택했다."
+          },
+          {
+            "word": "convert",
+            "ipa": "/kənˈvɜːrt/",
+            "pos": "동사",
+            "ko": "전환하다, 바꾸다",
+            "example": "We can convert the old room into a study.",
+            "exampleKo": "우리는 오래된 방을 공부방으로 바꿀 수 있다."
+          },
+          {
+            "word": "convey",
+            "ipa": "/kənˈveɪ/",
+            "pos": "동사",
+            "ko": "전달하다, 옮기다",
+            "example": "A smile can convey a warm feeling.",
+            "exampleKo": "미소는 따뜻한 마음을 전달할 수 있다."
+          },
+          {
+            "word": "convince",
+            "ipa": "/kənˈvɪns/",
+            "pos": "동사",
+            "ko": "설득하다, 확신시키다",
+            "example": "I tried to convince my brother to read the book.",
+            "exampleKo": "나는 동생에게 그 책을 읽어 보라고 설득해 보았다."
+          }
+        ]
+      },
+      "math": {
+        "unit": "공통수학1",
+        "problems": [
+          {
+            "key": "m1",
+            "type": "응용",
+            "q": "(a + b)² = 49, (a − b)² = 9일 때, ab의 값은?",
+            "answer": "10",
+            "accept": [
+              "10"
+            ],
+            "hint": "(a + b)² − (a − b)² = 4ab임을 이용해요.",
+            "steps": [
+              "(a + b)² = a² + 2ab + b², (a − b)² = a² − 2ab + b²",
+              "두 식을 빼면 (a + b)² − (a − b)² = 4ab",
+              "49 − 9 = 40 = 4ab",
+              "ab = 10"
+            ],
+            "similar": {
+              "q": "(a + b)² = 64, (a − b)² = 16일 때, ab의 값은?",
+              "answer": "12",
+              "accept": [
+                "12"
+              ],
+              "steps": [
+                "(a + b)² − (a − b)² = 4ab",
+                "64 − 16 = 48 = 4ab",
+                "ab = 12"
+              ]
+            }
+          },
+          {
+            "key": "m2",
+            "type": "심화",
+            "q": "x² − 5x + 1 = 0일 때, x² + 1/x²의 값은? (단, x ≠ 0)",
+            "answer": "23",
+            "accept": [
+              "23"
+            ],
+            "hint": "양변을 x로 나누어 x + 1/x의 값을 먼저 구해요.",
+            "steps": [
+              "x ≠ 0이므로 양변을 x로 나누면 x − 5 + 1/x = 0",
+              "x + 1/x = 5",
+              "x² + 1/x² = (x + 1/x)² − 2",
+              "= 25 − 2 = 23"
+            ],
+            "similar": {
+              "q": "x² − 4x + 1 = 0일 때, x² + 1/x²의 값은? (단, x ≠ 0)",
+              "answer": "14",
+              "accept": [
+                "14"
+              ],
+              "steps": [
+                "x + 1/x = 4",
+                "(x + 1/x)² − 2 = 16 − 2 = 14"
+              ]
+            }
+          },
+          {
+            "key": "m3",
+            "type": "서술형",
+            "q": "x = 3 + √2일 때, x² − 6x + 5의 값을 구하고, 풀이 과정을 차례대로 적어 보세요.",
+            "answer": "-2",
+            "accept": [
+              "-2"
+            ],
+            "hint": "x − 3 = √2이므로 (x − 3)² = 2임을 이용해요.",
+            "steps": [
+              "x − 3 = √2",
+              "(x − 3)² = 2 → x² − 6x + 9 = 2",
+              "x² − 6x + 5 = 2 − 9 + 5",
+              "= −2"
+            ],
+            "similar": {
+              "q": "x = 2 + √3일 때, x² − 4x + 3의 값은?",
+              "answer": "2",
+              "accept": [
+                "2"
+              ],
+              "steps": [
+                "x − 2 = √3 → (x − 2)² = 3",
+                "x² − 4x + 4 = 3",
+                "x² − 4x + 3 = 3 − 4 + 3 = 2"
+              ]
+            }
+          }
+        ]
+      },
+      "reading": {
+        "book": "페인트",
+        "author": "이희영",
+        "publisher": "창비",
+        "pages": "61~80쪽",
+        "words": [
+          {
+            "word": "가족",
+            "meaning": "함께 살며 서로 아껴 주는 사람들"
+          },
+          {
+            "word": "믿음",
+            "meaning": "굳게 여겨 의지하는 마음"
+          },
+          {
+            "word": "결심",
+            "meaning": "무엇을 하기로 굳게 마음먹음"
+          }
+        ],
+        "questions": [
+          "오늘 읽은 61~80쪽에서 가장 인상 깊었던 장면은 어디였나요? 그 이유도 적어 보세요.",
+          "오늘 읽은 부분에서 제누의 마음이나 생각에 어떤 변화가 있었나요?"
+        ]
+      }
     }
   }
 };
