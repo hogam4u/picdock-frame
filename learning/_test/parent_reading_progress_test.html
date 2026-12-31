@@ -116,9 +116,9 @@
       /* 정민 Day1 완료 / 정우 Day1 부분 체크 / 정은 기록 없음 */
       var lines = readingLines();
       T('A: 독서 줄 3개', lines.length === 3, JSON.stringify(lines));
-      T('A: 정민 독서 학습 완료', lines[0] && lines[0].indexOf('학습 완료') >= 0, lines[0]);
-      T('A: 정우 독서 학습 진행 중', lines[1] && lines[1].indexOf('학습 진행 중') >= 0, lines[1]);
-      T('A: 정은 독서 학습 전', lines[2] && lines[2].indexOf('학습 전') >= 0, lines[2]);
+      T('A: 정민 독서 현재 분량(Day 2) 학습 전', lines[0] && lines[0].indexOf('학습 전') >= 0, lines[0]);
+      T('A: 정우 독서 현재 분량(Day 1) 학습 진행 중', lines[1] && lines[1].indexOf('학습 진행 중') >= 0, lines[1]);
+      T('A: 정은 독서 현재 분량(Day 1) 학습 전', lines[2] && lines[2].indexOf('학습 전') >= 0, lines[2]);
 
       click('[data-act="ptab"][data-tab="detail"]');
       var cMin = cardText();
@@ -139,7 +139,7 @@
     } else if (scenario === 'B') {
       /* 정은 Day1·Day2 모두 완료 */
       var linesB = readingLines();
-      T('B: 정은 독서 학습 완료', linesB[2] && linesB[2].indexOf('학습 완료') >= 0, linesB[2]);
+      T('B: 정은 독서 현재 분량(Day 2) 학습 완료', linesB[2] && linesB[2].indexOf('학습 완료') >= 0, linesB[2]);
       click('[data-act="ptab"][data-tab="detail"]');
       click('[data-act="detail-kid"][data-id="jeongeun"]');
       var cB = cardText();
