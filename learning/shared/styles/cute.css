@@ -252,6 +252,39 @@ textarea.input { min-height: 78px; resize: vertical; line-height: 1.5; }
 .math-sol li { margin-bottom: 3px; font-weight: 600; }
 .hint-box { background: #FFF7E6; border-radius: 14px; padding: 10px 12px; margin-top: 8px; font-size: 13px; font-weight: 700; color: #8A5A12; }
 
+/* 수학 기호 원터치 버튼 (입력칸 바로 아래 · 390px에서 5열 2줄 깔끔 줄바꿈) */
+.sym-bar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 7px; }
+.sym-btn {
+  appearance: none; border: 1.5px solid var(--kid-soft); background: #fff; color: var(--kid-deep);
+  font-family: var(--font-body); font-size: 14.5px; font-weight: 800; line-height: 1;
+  min-height: 40px; min-width: 0; padding: 4px 2px; border-radius: 13px;
+  box-shadow: var(--shadow-sm); cursor: pointer; touch-action: manipulation;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  transition: transform .07s ease, background .12s ease;
+}
+.sym-btn:active, .sym-btn.tap { transform: scale(.94); background: var(--kid-soft); }
+.sym-btn.fn { font-size: 12.5px; }
+
+/* 수학 손글씨 그림판 (캔버스) */
+.hw-toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.hw-tool {
+  appearance: none; border: 1.5px solid var(--line); background: #fff; color: var(--ink-soft);
+  font-family: var(--font-body); font-size: 12.5px; font-weight: 800; min-height: 38px; padding: 5px 11px;
+  border-radius: 12px; box-shadow: var(--shadow-sm); cursor: pointer; touch-action: manipulation;
+}
+.hw-tool.on { background: var(--kid); border-color: var(--kid); color: #fff; }
+.hw-tool:disabled { opacity: .42; cursor: default; }
+.hw-tool:active:not(:disabled) { transform: scale(.96); }
+.hw-stage {
+  position: relative; margin-top: 8px; border-radius: 18px; background: #fff;
+  border: 2px dashed #F0DCB4; overflow: hidden;
+}
+.hw-canvas { display: block; width: 100%; background: #fff; touch-action: none; cursor: crosshair; -webkit-user-select: none; user-select: none; }
+.hw-pagenav { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; }
+.hw-count { font-weight: 800; font-size: 13px; color: var(--ink-soft); min-width: 48px; text-align: center; }
+.hw-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+.hw-actions .btn { width: 100%; min-width: 0; padding-left: 6px; padding-right: 6px; }
+
 /* ── 독서 ───────────────────────────────────────────── */
 .gate { text-align: center; padding: 18px 14px; }
 .gate .lock-svg { width: 84px; height: 84px; }

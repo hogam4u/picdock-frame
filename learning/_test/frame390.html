@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>FLC 390px frame</title>
+<style>
+html,body{margin:0;background:#e9e2d8;font-family:sans-serif}
+#bar{padding:4px;font-size:11px;text-align:center}
+iframe{display:block;width:390px;height:844px;border:0;margin:0 auto;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.25)}
+</style>
+</head><body>
+<div id="bar">390px mobile frame <span id="info"></span></div>
+<iframe id="f"></iframe>
+<script>
+var q = new URLSearchParams(location.search);
+var page = q.get('page') || 'jeongmin';
+var base = new URL('../' + page + '/index.html', location.href).href;
+var f = document.getElementById('f');
+fetch(base + '?t=' + Date.now()).then(function (r) { return r.text(); }).then(function (html) {
+  var inject = '<base href="' + base + '">' +
+    '<script>' +
+    'window.__errs=[];' +
+    'window.addEventListener("error",function(e){window.__errs.push("error: "+(e.message||e.type)+" @ "+(e.filename||"")+":"+(e.lineno||""));});' +
+    'window.addEventListener("unhandledrejection",function(e){window.__errs.push("rejection: "+String(e.reason));});' +
+    '(function(){var ce=console.error;console.error=function(){window.__errs.push("console.error: "+Array.prototype.map.call(arguments,String).join(" "));ce.apply(console,arguments);};' +
+    'var cw=console.warn;console.warn=function(){window.__errs.push("console.warn: "+Array.prototype.map.call(arguments,String).join(" "));cw.apply(console,arguments);};})();' +
+    '<\/script>';
+  html = html.replace('<head>', '<head>' + inject);
+  f.srcdoc = html;
+  document.getElementById('info').textContent = '→ ' + page;
+}).catch(function (e) { document.getElementById('info').textContent = 'fetch err ' + e; });
+</script>
+</body></html>

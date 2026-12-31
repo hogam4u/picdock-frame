@@ -198,6 +198,7 @@
       englishDays: {},     // { "2": { studied:{word:{at}}, quizDone:true, rounds:[...], learnedAt } }
       chineseLessons: {},  // { "2": { cardsSeen:[], quiz:{done,total,correct,at}, traced:[], learnedAt } }
       mathDays: {},        // { "2": { solved:{m1:{value,correct,at,attempts}}, wrong:{m1:{value,at}}, learnedAt } }
+      mathCanvasDays: {},  // { "2": { idx:0, pages:[{h:300, strokes:[{t:'pen'|'eraser', w:2.6, p:[x,y,...]}]}], updatedAt } }  손글씨 그림판 벡터(가볍게 압축 저장)
       readingDays: {},     // { "2": { completedAt, checked:{word:true}, answers:{q1,q2}, sentence } }
       srs: { english: {}, chinese: {} },   // english: {word:{stage,due,learnedOn,firstSeen,correct,wrong}} / chinese: {cardId:{...}}
       photos: [],          // [{id, subject, day, date, dataUrl, submittedAt, status, memo, reviewedAt, synced}]
@@ -211,7 +212,7 @@
   function normalizeState(st, student) {
     var base = freshState(student);
     if (!st || typeof st !== 'object') return base;
-    ['englishDays', 'chineseLessons', 'mathDays', 'readingDays', 'legacy', 'migrated'].forEach(function (k) {
+    ['englishDays', 'chineseLessons', 'mathDays', 'mathCanvasDays', 'readingDays', 'legacy', 'migrated'].forEach(function (k) {
       if (!st[k] || typeof st[k] !== 'object') st[k] = base[k];
     });
     if (!st.srs || typeof st.srs !== 'object') st.srs = base.srs;

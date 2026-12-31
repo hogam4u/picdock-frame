@@ -36,6 +36,10 @@
     mathDraft: {},     // math key -> 입력중 문자열
     mathProc: {},      // math key -> 서술형 풀이 과정
     mathFb: {},        // math key -> {ok, at}
+    mathCaret: {},     // 입력칸 id -> {start, end} (기호 버튼 삽입 위치)
+    hw: { open: false, tool: 'pen' },   // 수학 손글씨 그림판: 열림/도구
+    hwMsg: '',         // 그림판 제출 안내 문구
+    hwPreview: null,   // {dataUrl, at} 제출한 손글씨 이미지 미리보기
     similar: null,     // {key, idx?} 유사 문제 모달
     enQuiz: null,      // {mode, items:[{word, type}], idx, locked, selected, typed, correct, done}
     zhQuiz: null,      // {qs, idx, locked, selected, correct, done}
@@ -619,6 +623,353 @@
   }
 
   /* ── 수학 ───────────────────────────────────────────────── */
+  /* 수학 기호 원터치 버튼: 현재 커서 위치에 바로 삽입하고 포커스 유지 */
+  var MATH_SYMS = [
+    { v: '²', l: 'x²', q: '제곱' },
+    { v: '³', l: 'x³', q: '세제곱' },
+    { v: '/', l: '분수', q: '분수', fn: true },
+    { v: '√', l: '√', q: '제곱근' },
+    { v: '×', l: '×', q: '곱하기' },
+    { v: '÷', l: '÷', q: '나누기' },
+    { v: '−', l: '−', q: '빼기' },
+    { v: '(', l: '(', q: '여는 괄호' },
+    { v: ')', l: ')', q: '닫는 괄호' },
+    { v: 'π', l: 'π', q: '파이' }
+  ];
+  function symBar(targetId) {
+    return '<div class="sym-bar" role="group" aria-label="수학 기호 버튼">' + MATH_SYMS.map(function (s) {
+      return '<button type="button" class="sym-btn' + (s.fn ? ' fn' : '') + '" data-act="math-sym" data-sym="' + esc(s.v) + '" data-target="' + esc(targetId) + '" aria-label="' + esc(s.q) + ' 기호 삽입" title="' + esc(s.q) + '">' + esc(s.l) + '</button>';
+    }).join('') + '</div>';
+  }
+  function isMathField(el) {
+    if (!el || !el.id) return false;
+    if (el.id === 'simIn') return true;
+    return !!(el.getAttribute && (el.getAttribute('data-math') || el.getAttribute('data-mathproc')));
+  }
+  function trackCaret(el) {
+    if (!isMathField(el)) return;
+    try { ui.mathCaret[el.id] = { start: el.selectionStart, end: el.selectionEnd }; } catch (e) {}
+  }
+  function insertMathSym(btn) {
+    var id = btn.getAttribute('data-target');
+    var sym = btn.getAttribute('data-sym') || '';
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = String(el.value || '');
+    var start, end;
+    var saved = ui.mathCaret[id];
+    if (document.activeElement === el && typeof el.selectionStart === 'number') {
+      start = el.selectionStart; end = el.selectionEnd;
+    } else if (saved && typeof saved.start === 'number') {
+      start = saved.start; end = saved.end;
+    } else {
+      start = val.length; end = val.length;
+    }
+    if (start < 0 || start > val.length) start = val.length;
+    if (end == null || end < start || end > val.length) end = start;
+    el.value = val.slice(0, start) + sym + val.slice(end);
+    var pos = start + sym.length;
+    ui.mathCaret[id] = { start: pos, end: pos };
+    if (el.id === 'simIn') {
+      var sk = el.getAttribute('data-simm');
+      if (sk) ui.mathDraft['sim_' + sk] = el.value;
+    } else if (el.getAttribute('data-math')) {
+      ui.mathDraft[el.getAttribute('data-math')] = el.value;
+    } else if (el.getAttribute('data-mathproc')) {
+      ui.mathProc[el.getAttribute('data-mathproc')] = el.value;
+    }
+    try { el.focus(); el.setSelectionRange(pos, pos); } catch (e) {}
+    btn.classList.add('tap');
+    setTimeout(function () { btn.classList.remove('tap'); }, 140);
+  }
+
+  /* 손글씨 그림판: 페이지별 벡터 스트로크로 보관 → 가볍고, 높이 늘려도 그림 보존 */
+  var HW_BASE_H = 300, HW_GROW = 150, HW_MAX_H = 1500, HW_MAX_PAGES = 8;
+  var HW_PEN_W = 2.6, HW_ERASER_W = 18, HW_INK = '#1F1A17';
+  function hwDoc() {
+    if (!state.mathCanvasDays) state.mathCanvasDays = {};
+    var k = String(ui.day);
+    if (!state.mathCanvasDays[k]) state.mathCanvasDays[k] = { idx: 0, pages: [{ h: HW_BASE_H, strokes: [] }], updatedAt: '' };
+    var doc = state.mathCanvasDays[k];
+    if (!Array.isArray(doc.pages) || !doc.pages.length) doc.pages = [{ h: HW_BASE_H, strokes: [] }];
+    doc.pages.forEach(function (pg) {
+      if (!pg.strokes) pg.strokes = [];
+      if (!pg.h) pg.h = HW_BASE_H;
+    });
+    if (typeof doc.idx !== 'number' || doc.idx < 0 || doc.idx >= doc.pages.length) doc.idx = 0;
+    return doc;
+  }
+  function hwPage() { var doc = hwDoc(); return doc.pages[doc.idx]; }
+  function hwHasInk(doc) {
+    return doc.pages.some(function (pg) { return pg.strokes && pg.strokes.some(function (st) { return st.p && st.p.length >= 2; }); });
+  }
+  function drawHwStroke(g, st, scale) {
+    var p = st.p;
+    if (!p || p.length < 2) return;
+    g.strokeStyle = st.t === 'eraser' ? '#FFFFFF' : HW_INK;
+    g.lineWidth = st.w || HW_PEN_W;
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    g.beginPath();
+    g.moveTo(p[0] * scale, p[1] * scale);
+    if (p.length === 2) g.lineTo(p[0] * scale + 0.1, p[1] * scale + 0.1);
+    for (var i = 2; i < p.length; i += 2) g.lineTo(p[i] * scale, p[i + 1] * scale);
+    g.stroke();
+  }
+  /* 그림판 → 흰 배경·검정 펜 압축 이미지 dataUrl (webp 우선, jpeg/png 폴백 · submitPhoto 호환) */
+  function composeHandwriting(doc) {
+    var pages = doc.pages.filter(function (pg) { return pg.strokes && pg.strokes.some(function (st) { return st.p && st.p.length >= 2; }); });
+    if (!pages.length) return null;
+    var cvEl = document.getElementById('hwCanvas');
+    var cssW = (cvEl && cvEl.clientWidth) ? cvEl.clientWidth : 320;
+    var gap = 18;
+    var totalH = 0;
+    pages.forEach(function (pg, i) { totalH += pg.h + (i ? gap : 0); });
+    var scale = Math.min(2, 900 / cssW);
+    if (totalH * scale > 3200) scale = 3200 / totalH;
+    if (scale < 0.5) scale = 0.5;
+    var W = Math.max(1, Math.round(cssW * scale));
+    var H = Math.max(1, Math.round(totalH * scale));
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var g = c.getContext('2d');
+    g.fillStyle = '#FFFFFF';
+    g.fillRect(0, 0, W, H);
+    var y = 0;
+    pages.forEach(function (pg, pi) {
+      if (pi) {
+        g.save();
+        g.strokeStyle = '#EADCCB'; g.lineWidth = 1; g.setLineDash([6, 6]);
+        g.beginPath(); g.moveTo(12, Math.round(y * scale)); g.lineTo(W - 12, Math.round(y * scale)); g.stroke();
+        g.restore();
+        y += gap;
+      }
+      g.save();
+      g.translate(0, Math.round(y * scale));
+      pg.strokes.forEach(function (st) { drawHwStroke(g, st, scale); });
+      g.restore();
+      y += pg.h;
+    });
+    var url = '';
+    try { url = c.toDataURL('image/webp', 0.72); } catch (e) { url = ''; }
+    if (!url || url.indexOf('data:image/webp') !== 0) {
+      try { url = c.toDataURL('image/jpeg', 0.75); } catch (e2) { url = ''; }
+    }
+    if (!url || url.indexOf('data:image/') !== 0) {
+      try { url = c.toDataURL('image/png'); } catch (e3) { url = ''; }
+    }
+    return url || null;
+  }
+  function downloadDataUrl(filename, dataUrl) {
+    try {
+      var a = document.createElement('a');
+      a.href = dataUrl; a.download = filename;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { document.body.removeChild(a); }, 200);
+      return true;
+    } catch (e) { return false; }
+  }
+  function initHandwritingCanvas() {
+    var cv = document.getElementById('hwCanvas');
+    if (!cv) return;
+    var doc = hwDoc();
+    var page = doc.pages[doc.idx];
+    var cssW = Math.max(200, Math.round(cv.clientWidth || 320));
+    var h = page.h;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    cv.width = Math.round(cssW * dpr);
+    cv.height = Math.round(h * dpr);
+    var ctx = cv.getContext('2d');
+    function paintBg() {
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.restore();
+    }
+    function strokeStyle(st) {
+      ctx.strokeStyle = st.t === 'eraser' ? '#FFFFFF' : HW_INK;
+      ctx.lineWidth = st.w || HW_PEN_W;
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    }
+    function redraw() {
+      paintBg();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      page.strokes.forEach(function (st) {
+        var p = st.p; if (!p || p.length < 2) return;
+        strokeStyle(st);
+        ctx.beginPath(); ctx.moveTo(p[0], p[1]);
+        if (p.length === 2) ctx.lineTo(p[0] + 0.1, p[1] + 0.1);
+        for (var i = 2; i < p.length; i += 2) ctx.lineTo(p[i], p[i + 1]);
+        ctx.stroke();
+      });
+    }
+    redraw();
+
+    var active = null;
+    function pt(x, y) {
+      var r = cv.getBoundingClientRect();
+      var px = Math.round((x - r.left) * 10) / 10;
+      var py = Math.round((y - r.top) * 10) / 10;
+      if (px < 0) px = 0; if (px > cssW) px = cssW;
+      if (py < 0) py = 0; if (py > h) py = h;
+      return [px, py];
+    }
+    function begin(id, x, y) {
+      if (active) return;
+      var st = { t: ui.hw.tool === 'eraser' ? 'eraser' : 'pen', w: ui.hw.tool === 'eraser' ? HW_ERASER_W : HW_PEN_W, p: pt(x, y) };
+      active = { id: id, st: st };
+      page.strokes.push(st);
+      strokeStyle(st);
+      ctx.beginPath(); ctx.arc(st.p[0], st.p[1], st.w / 2, 0, Math.PI * 2); ctx.fillStyle = ctx.strokeStyle; ctx.fill();
+    }
+    function extend(id, x, y) {
+      if (!active || active.id !== id) return;
+      var q = pt(x, y);
+      var p = active.st.p;
+      var lx = p[p.length - 2], ly = p[p.length - 1];
+      if (Math.abs(q[0] - lx) + Math.abs(q[1] - ly) < 1.1) return;
+      p.push(q[0], q[1]);
+      strokeStyle(active.st);
+      ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(q[0], q[1]); ctx.stroke();
+    }
+    function end(id) {
+      if (!active || active.id !== id) return;
+      active = null;
+      doc.updatedAt = F.nowIso();
+      save();
+      syncHwButtons(doc);
+    }
+    function syncHwButtons(d) {
+      var has = page.strokes.length > 0;
+      var any = hwHasInk(d);
+      ['hw-undo', 'hw-clear'].forEach(function (a) { var b = root.querySelector('[data-act="' + a + '"]'); if (b) b.disabled = !has; });
+      ['hw-submit', 'hw-download'].forEach(function (a) { var b = root.querySelector('[data-act="' + a + '"]'); if (b) b.disabled = !any; });
+    }
+    if (window.PointerEvent) {
+      cv.addEventListener('pointerdown', function (ev) { ev.preventDefault(); try { cv.setPointerCapture(ev.pointerId); } catch (e) {} begin(ev.pointerId, ev.clientX, ev.clientY); });
+      cv.addEventListener('pointermove', function (ev) { if (active && active.id === ev.pointerId) { ev.preventDefault(); extend(ev.pointerId, ev.clientX, ev.clientY); } });
+      cv.addEventListener('pointerup', function (ev) { end(ev.pointerId); });
+      cv.addEventListener('pointercancel', function (ev) { end(ev.pointerId); });
+      cv.addEventListener('pointerleave', function (ev) { if (active && active.id === ev.pointerId && ev.buttons === 0) end(ev.pointerId); });
+    } else {
+      cv.addEventListener('mousedown', function (ev) { ev.preventDefault(); begin('mouse', ev.clientX, ev.clientY); });
+      window.addEventListener('mousemove', function (ev) { extend('mouse', ev.clientX, ev.clientY); });
+      window.addEventListener('mouseup', function () { end('mouse'); });
+      cv.addEventListener('touchstart', function (ev) { ev.preventDefault(); var t = ev.changedTouches[0]; begin(t.identifier, t.clientX, t.clientY); }, { passive: false });
+      cv.addEventListener('touchmove', function (ev) { ev.preventDefault(); var t = ev.changedTouches[0]; extend(t.identifier, t.clientX, t.clientY); }, { passive: false });
+      cv.addEventListener('touchend', function (ev) { var t = ev.changedTouches[0]; end(t.identifier); });
+      cv.addEventListener('touchcancel', function (ev) { var t = ev.changedTouches[0]; end(t.identifier); });
+    }
+  }
+  function submitHandwriting() {
+    var doc = hwDoc();
+    var dataUrl = composeHandwriting(doc);
+    if (!dataUrl) { toast('먼저 그림판에 풀이를 써 주세요.'); return; }
+    var t = F.todayStr();
+    var pday = ui.day;
+    var sub = 'math';
+    var existing = F.latestPhoto(state, pday, sub);
+    var rec;
+    if (existing) {
+      existing.dataUrl = dataUrl;
+      existing.submittedAt = F.nowIso();
+      existing.status = 'photo_submitted';
+      existing.memo = '';
+      existing.reviewedAt = '';
+      existing.synced = false;
+      existing.kind = 'handwriting';
+      rec = existing;
+    } else {
+      rec = { id: F.uid('ph'), subject: sub, day: pday, date: t, dataUrl: dataUrl, submittedAt: F.nowIso(), status: 'photo_submitted', memo: '', reviewedAt: '', synced: false, kind: 'handwriting' };
+      state.photos.push(rec);
+    }
+    F.logEvent(state, 'photo', sub, pday);
+    var ok = save();
+    ui.hwPreview = { dataUrl: dataUrl, at: F.nowIso() };
+    if (!ok) {
+      ui.hwMsg = '저장 공간이 부족해 손글씨를 저장하지 못했어요. 「⬇ 이미지 저장」으로 내려받아 보관해 주세요.';
+      render();
+      return;
+    }
+    if (!F.api.configured()) {
+      ui.hwMsg = '이 기기에 저장됐어요(서버 주소 없음). 아래 미리보기와 「⬇ 이미지 저장」으로도 보관할 수 있어요.';
+      render();
+      toast('수학 손글씨를 제출했어요! (이 기기 저장)');
+      return;
+    }
+    if (!F.api.hasToken()) {
+      ui.hwMsg = '이 기기에 저장됐어요. 아직 내 토큰이 없어 서버로 보내지 못했어요 — 「🔑 연결 설정」에서 토큰을 넣으면 부모 화면으로 전송돼요. 아래에서 이미지로도 내려받을 수 있어요.';
+      render();
+      toast('수학 손글씨를 제출했어요! (이 기기 저장 · 토큰 필요)');
+      return;
+    }
+    ui.hwMsg = '서버로 전송하고 있어요…';
+    render();
+    F.api.post('submitPhoto', { studentId: S.id, subject: sub, day: pday, date: t, dataUrl: rec.dataUrl, photoId: rec.id, status: rec.status })
+      .then(function (r) {
+        if (r && r.ok) {
+          rec.synced = true; save();
+          ui.hwMsg = '제출 완료! 부모님 화면(제출 사진)과 Google Drive ' + S.id + '/' + t + '/math/에 저장됐어요.';
+          render();
+          toast('수학 손글씨 제출 완료! 🎉');
+        } else {
+          rec.synced = false; save();
+          var msg = (r && r.message) ? r.message : ((r && r.error) === 'network' ? '인터넷 연결이 불안정해 서버로 보내지 못했어요.' : '서버가 제출을 받지 않았어요.');
+          ui.hwMsg = '이 기기에는 저장됐지만 서버 전송에 실패했어요: ' + msg + ' 아래 미리보기에서 이미지로 내려받을 수 있어요.';
+          render();
+          toast('이 기기에만 저장됐어요. 연결 설정을 확인해 주세요.');
+        }
+      });
+  }
+  function renderHandwritingCard() {
+    var latest = F.latestPhoto(state, ui.day, 'math');
+    var html = '<div class="card hw-card">' +
+      '<div class="row between">' +
+      '<h2 class="card-title" style="margin:0"><span class="dot" style="background:' + subjColor('math') + '"></span>손글씨 풀이 그림판</h2>' +
+      '<button class="btn small ' + (ui.hw.open ? 'ghost' : 'primary') + '" data-act="hw-toggle">' + (ui.hw.open ? '접기' : '✍️ 그림판 열기') + '</button>' +
+      '</div>' +
+      '<p class="sub" style="margin-top:6px">손가락으로 풀이 과정을 쓰고 그림으로 제출할 수 있어요. 흰 바탕·검정 펜으로 가볍게 저장돼요.</p>';
+    if (latest) {
+      html += '<div class="photo-row" style="border:0;padding:8px 0 0">' +
+        '<img class="photo-thumb" src="' + latest.dataUrl + '" alt="수학 제출 그림">' +
+        '<div class="grow"><div class="row" style="gap:5px"><b style="font-size:12.5px;color:' + subjColor('math') + '">수학 제출물</b>' + chip(latest.status) + '</div>' +
+        '<div class="note" style="margin-top:3px">' + esc(F.fmtDate(latest.date)) + ' 제출' + (latest.kind === 'handwriting' ? ' · 손글씨 그림' : '') + '</div></div></div>';
+    }
+    if (!ui.hw.open) { html += '</div>'; return html; }
+
+    var doc = hwDoc();
+    var idx = doc.idx;
+    var page = doc.pages[idx];
+    var pageN = doc.pages.length;
+    var hasInk = hwHasInk(doc);
+    html += '<div class="hw-toolbar">' +
+      '<button class="hw-tool' + (ui.hw.tool === 'pen' ? ' on' : '') + '" data-act="hw-tool" data-tool="pen" aria-pressed="' + (ui.hw.tool === 'pen') + '">✏️ 펜</button>' +
+      '<button class="hw-tool' + (ui.hw.tool === 'eraser' ? ' on' : '') + '" data-act="hw-tool" data-tool="eraser" aria-pressed="' + (ui.hw.tool === 'eraser') + '">🧽 지우개</button>' +
+      '<button class="hw-tool" data-act="hw-undo"' + (page.strokes.length ? '' : ' disabled') + '>↩ 되돌리기</button>' +
+      '<button class="hw-tool" data-act="hw-clear"' + (page.strokes.length ? '' : ' disabled') + '>🗑 전체 지우기</button>' +
+      '</div>' +
+      '<div class="hw-stage" id="hwStage"><canvas id="hwCanvas" class="hw-canvas" style="height:' + page.h + 'px" aria-label="손글씨 그림판"></canvas></div>' +
+      '<div class="hw-pagenav">' +
+      '<button class="btn tiny ghost" data-act="hw-prev"' + (idx <= 0 ? ' disabled' : '') + '>← 이전</button>' +
+      '<span class="hw-count">' + (idx + 1) + ' / ' + pageN + '</span>' +
+      '<button class="btn tiny ghost" data-act="hw-next"' + (idx >= pageN - 1 ? ' disabled' : '') + '>다음 →</button>' +
+      '</div>' +
+      '<div class="hw-actions">' +
+      '<button class="btn small" data-act="hw-add-page"' + (pageN >= HW_MAX_PAGES ? ' disabled' : '') + '>＋ 페이지 추가</button>' +
+      '<button class="btn small" data-act="hw-grow"' + (page.h >= HW_MAX_H ? ' disabled' : '') + '>＋ 아래로 늘리기</button>' +
+      '</div>' +
+      '<div class="row" style="margin-top:9px">' +
+      '<button class="btn primary grow" data-act="hw-submit"' + (hasInk ? '' : ' disabled') + '>📤 손글씨 수학 제출</button>' +
+      '<button class="btn ghost small" data-act="hw-download"' + (hasInk ? '' : ' disabled') + '>⬇ 이미지 저장</button>' +
+      '</div>';
+    if (ui.hwMsg) html += '<div class="note-box" style="margin-top:8px">' + esc(ui.hwMsg) + '</div>';
+    if (ui.hwPreview) {
+      html += '<div style="margin-top:10px"><div class="note" style="margin-bottom:4px">제출한 손글씨 미리보기 (' + Math.max(1, Math.round(ui.hwPreview.dataUrl.length / 1024)) + 'KB)</div>' +
+        '<img class="preview-img" src="' + ui.hwPreview.dataUrl + '" alt="손글씨 제출 미리보기"></div>';
+    }
+    html += '<p class="note" style="margin-top:8px">손글씨는 오늘 수학 숙제 제출물로 저장돼요. 📷 사진 제출과 같은 곳(부모 관리자 → 제출 사진)에 보여요.</p>';
+    html += '</div>';
+    return html;
+  }
   function gradeMath(key, fromSimilar) {
     var d = dayObj();
     var p = d.math.problems.filter(function (x) { return x.key === key; })[0];
@@ -684,6 +1035,8 @@
       '<p class="sub" style="margin-top:8px">기초 → 응용 → 서술형 순서로 풀어요. <b>힌트 먼저 → 단계별 풀이</b> 순서로 열려요.</p>' +
       '</div>';
 
+    html += renderHandwritingCard();
+
     d.math.problems.forEach(function (p, i) {
       var s = md.solved[p.key];
       var fb = ui.mathFb[p.key];
@@ -694,9 +1047,11 @@
         '<div class="math-q">' + esc(p.q) + '</div>';
 
       if (!ok) {
-        html += '<div style="margin-top:9px"><input class="input" id="mathIn-' + p.key + '" data-math="' + p.key + '" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="답 입력 (예: x² − x − 6)' + (p.type === '서술형' ? ' · 최종 답' : '') + '" value="' + esc(ui.mathDraft[p.key] || (s ? s.value : '')) + '"></div>';
+        html += '<div style="margin-top:9px"><input class="input" id="mathIn-' + p.key + '" data-math="' + p.key + '" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="답 입력 (예: x² − x − 6)' + (p.type === '서술형' ? ' · 최종 답' : '') + '" value="' + esc(ui.mathDraft[p.key] || (s ? s.value : '')) + '"></div>' +
+          symBar('mathIn-' + p.key);
         if (p.type === '서술형') {
-          html += '<div style="margin-top:7px"><textarea class="input" id="mathProc-' + p.key + '" data-mathproc="' + p.key + '" placeholder="풀이 과정을 차례대로 적어 보세요. (사진으로도 남겨 주세요)">' + esc(ui.mathProc[p.key] || (s && s.process) || '') + '</textarea></div>';
+          html += '<div style="margin-top:7px"><textarea class="input" id="mathProc-' + p.key + '" data-mathproc="' + p.key + '" placeholder="풀이 과정을 차례대로 적어 보세요. (손글씨 그림판·사진으로도 남겨 주세요)">' + esc(ui.mathProc[p.key] || (s && s.process) || '') + '</textarea></div>' +
+            symBar('mathProc-' + p.key);
         }
         html += '<div class="row" style="margin-top:9px">' +
           '<button class="btn primary" data-act="math-grade" data-key="' + p.key + '">채점하기</button>' +
@@ -747,6 +1102,7 @@
       '<div class="math-prob" style="margin-top:8px"><div class="mp-head"><span class="type-badge ' + esc(p.type) + '">' + esc(p.type) + ' · 유사</span></div>' +
       '<div class="math-q">' + esc(sm.q) + '</div>' +
       '<div style="margin-top:9px"><input class="input" id="simIn" data-simm="' + p.key + '" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="답 입력" value="' + esc(ui.mathDraft['sim_' + p.key] || '') + '"' + (fb ? ' disabled' : '') + '></div>';
+    if (!fb) h += symBar('simIn');
     if (!fb) {
       h += '<div class="row" style="margin-top:9px"><button class="btn primary" data-act="sim-grade" data-key="' + p.key + '">채점하기</button>' +
         '<button class="btn ghost small" data-act="sim-hint" data-key="' + p.key + '">힌트 보기</button></div>';
@@ -1011,9 +1367,10 @@
       existing.memo = '';
       existing.reviewedAt = '';
       existing.synced = false;
+      existing.kind = 'photo';
       rec = existing;
     } else {
-      rec = { id: F.uid('ph'), subject: sub, day: pday, date: t, dataUrl: ui.pendingPhoto.dataUrl, submittedAt: F.nowIso(), status: 'photo_submitted', memo: '', reviewedAt: '', synced: false };
+      rec = { id: F.uid('ph'), subject: sub, day: pday, date: t, dataUrl: ui.pendingPhoto.dataUrl, submittedAt: F.nowIso(), status: 'photo_submitted', memo: '', reviewedAt: '', synced: false, kind: 'photo' };
       state.photos.push(rec);
     }
     F.logEvent(state, 'photo', sub, pday);
@@ -1204,14 +1561,31 @@
     root.innerHTML = html;
 
     if (ui.tab === 'chinese') initTraceCanvas();
+    if (ui.tab === 'math' && ui.hw.open) initHandwritingCanvas();
     var wi = document.getElementById('enWriteInput');
     if (wi && !ui.enQuiz.locked) { try { wi.focus(); } catch (e) {} }
   }
 
   /* ── 이벤트 (위임) ──────────────────────────────────────── */
+  /* 기호 버튼을 눌러도 입력칸 포커스·커서가 유지되도록 mousedown 기본 동작을 막는다 */
+  root.addEventListener('mousedown', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('.sym-btn') : null;
+    if (b) ev.preventDefault();
+  });
+  root.addEventListener('keyup', function (ev) { trackCaret(ev.target); });
+  root.addEventListener('focusout', function (ev) { trackCaret(ev.target); });
+  var hwResizeTm = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(hwResizeTm);
+    hwResizeTm = setTimeout(function () {
+      if (ui.tab === 'math' && ui.hw.open && document.getElementById('hwCanvas')) initHandwritingCanvas();
+    }, 160);
+  });
+
   root.addEventListener('click', function (ev) {
     var t = ev.target.closest('[data-act]');
     if (!t) return;
+    if (isMathField(ev.target)) trackCaret(ev.target);
     var act = t.getAttribute('data-act');
     var word = t.getAttribute('data-word');
     var key = t.getAttribute('data-key');
@@ -1279,6 +1653,60 @@
       }
 
       /* 수학 */
+      case 'math-sym': insertMathSym(t); break;
+      case 'hw-toggle': ui.hw.open = !ui.hw.open; ui.hwMsg = ''; render(); break;
+      case 'hw-tool': ui.hw.tool = (t.getAttribute('data-tool') === 'eraser') ? 'eraser' : 'pen'; render(); break;
+      case 'hw-undo': {
+        var hwP = hwPage();
+        if (!hwP.strokes.length) break;
+        hwP.strokes.pop();
+        if (ui.hwPreview && !hwHasInk(hwDoc())) ui.hwPreview = null;
+        save(); render();
+        break;
+      }
+      case 'hw-clear': {
+        var hwP2 = hwPage();
+        if (hwP2.strokes.length) hwP2.strokes = [];
+        if (ui.hwPreview && !hwHasInk(hwDoc())) ui.hwPreview = null;
+        save(); render();
+        toast('이 페이지를 지웠어요.');
+        break;
+      }
+      case 'hw-add-page': {
+        var hwD = hwDoc();
+        if (hwD.pages.length >= HW_MAX_PAGES) break;
+        hwD.pages.push({ h: HW_BASE_H, strokes: [] });
+        hwD.idx = hwD.pages.length - 1;
+        save(); render();
+        break;
+      }
+      case 'hw-grow': {
+        var hwP3 = hwPage();
+        if (hwP3.h >= HW_MAX_H) break;
+        hwP3.h = Math.min(HW_MAX_H, hwP3.h + HW_GROW);
+        save(); render();
+        break;
+      }
+      case 'hw-prev': {
+        var hwD2 = hwDoc();
+        if (hwD2.idx > 0) { hwD2.idx--; save(); render(); }
+        break;
+      }
+      case 'hw-next': {
+        var hwD3 = hwDoc();
+        if (hwD3.idx < hwD3.pages.length - 1) { hwD3.idx++; save(); render(); }
+        break;
+      }
+      case 'hw-submit': submitHandwriting(); break;
+      case 'hw-download': {
+        var hwD4 = hwDoc();
+        var du = composeHandwriting(hwD4) || (ui.hwPreview && ui.hwPreview.dataUrl) || '';
+        if (!du) { toast('먼저 그림판에 풀이를 써 주세요.'); break; }
+        var ext = du.indexOf('data:image/webp') === 0 ? 'webp' : (du.indexOf('data:image/png') === 0 ? 'png' : 'jpg');
+        var fn = '수학손글씨_' + S.name + '_' + F.todayStr() + '.' + ext;
+        toast(downloadDataUrl(fn, du) ? '손글씨 이미지를 내려받았어요.' : '이미지를 내려받지 못했어요.');
+        break;
+      }
       case 'math-hint': ui.hintOpen[key] = !ui.hintOpen[key]; if (!ui.hintOpen[key]) ui.solOpen[key] = false; render(); break;
       case 'math-sol': if (ui.hintOpen[key]) ui.solOpen[key] = !ui.solOpen[key]; render(); break;
       case 'math-grade': gradeMath(key, false); break;
@@ -1337,6 +1765,7 @@
 
   root.addEventListener('input', function (ev) {
     var el = ev.target;
+    trackCaret(el);
     if (el.id === 'enWriteInput' && ui.enQuiz) { ui.enQuiz.typed = el.value; return; }
     if (el.id === 'simIn' && ui.similar) { ui.mathDraft['sim_' + ui.similar.key] = el.value; return; }
     var mk = el.getAttribute && el.getAttribute('data-math');
