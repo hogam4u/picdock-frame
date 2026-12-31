@@ -108,8 +108,10 @@
     log('scenario=' + scenario + ' seed=' + (q.get('seed') || '') + ' date=' + window.__flc_test.date);
     if (window.__flc_mock_err) T('mock storage', false, window.__flc_mock_err);
 
-    /* PIN 0000 */
-    for (var i = 0; i < 4; i++) click('[data-pin="0"]');
+    /* PIN 0000 (같은 탭에서 이미 해제된 경우는 건너뜀) */
+    if (document.querySelector('[data-pin="0"]')) {
+      for (var i = 0; i < 4; i++) click('[data-pin="0"]');
+    }
     T('PIN 해제 후 전체 현황 표시', !!document.querySelector('.kid-card'));
 
     if (scenario === 'A') {
