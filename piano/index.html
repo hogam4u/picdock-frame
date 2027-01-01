@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AI 피아노 선생님</title>
+  <meta name="description" content="좋아하는 노래로 피아노를 배워보세요. 가상 건반, 손가락 안내, 실시간 소리 인식, AI 선생님이 함께해요. 아무것도 저장하지 않아요.">
+  <meta name="theme-color" content="#F8F7F3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= 첫 화면: 곡 선택 ================= -->
+  <section id="view-home" class="view active" aria-label="곡 선택">
+    <div class="home-wrap">
+      <header class="home-header">
+        <div class="brand-dot" aria-hidden="true"></div>
+        <h1>AI 피아노 선생님</h1>
+        <p class="subtitle">좋아하는 노래로 피아노를 배워보세요.</p>
+      </header>
+
+      <div class="card search-card">
+        <label class="sr-only" for="home-search">곡 검색</label>
+        <div class="search-row">
+          <input id="home-search" type="search" autocomplete="off" placeholder="곡 제목, 가수, 작곡가, 장르로 찾아보세요">
+          <button id="search-clear" class="btn ghost small" type="button" hidden>지우기</button>
+        </div>
+        <div class="chip-row" id="genre-chips" role="group" aria-label="장르 필터"></div>
+        <div class="chip-row">
+          <button id="beginner-toggle" class="chip" type="button" aria-pressed="false">초보자 추천곡만 보기</button>
+        </div>
+      </div>
+
+      <section class="home-section">
+        <h2 class="section-title">바로 연주하며 배울 수 있어요 <span class="count-badge" id="builtin-count"></span></h2>
+        <div id="builtin-list" class="song-grid"></div>
+        <div id="no-result" class="card empty-card" hidden>
+          <p><strong>찾는 곡이 없어요.</strong><br>아래 다른 곡 악보 찾기에서 검색해 보시거나, 가지고 있는 PDF 악보를 불러와 주세요.</p>
+          <button class="btn primary" type="button" data-goto="pdf">PDF 악보 불러오기</button>
+        </div>
+      </section>
+
+      <section class="home-section">
+        <h2 class="section-title">다른 곡은 어디서 구하나요?</h2>
+        <p class="section-desc">한국 가요·해외 팝송·OST·클래식 악보를 구할 수 있는 정식·공개 사이트예요. 곡마다 이용 조건이 다르니 확인 후 이용해 주세요.</p>
+        <div id="external-list" class="guide-grid"></div>
+        <div class="card pdf-cta">
+          <div>
+            <h3>가지고 있는 악보 PDF로 연습하기</h3>
+            <p>인터넷 주소나 내 기기의 PDF 악보를 불러와 페이지를 보며 연습해요. 파일은 서버로 보내지 않고 브라우저 안에서만 열려요.</p>
+          </div>
+          <button class="btn primary" type="button" data-goto="pdf">PDF 악보 불러오기</button>
+        </div>
+      </section>
+
+      <footer class="home-footer">
+        <p>이 앱은 회원가입도, 기록 저장도 하지 않아요. 곡을 바꾸거나 새로고침하면 연습 기록이 사라져요.</p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ================= 연습 화면 ================= -->
+  <section id="view-practice" class="view" aria-label="연습 화면">
+    <header class="practice-top">
+      <button id="btn-back-home" class="btn ghost small" type="button">← 곡 선택</button>
+      <div class="song-head">
+        <h2 id="pr-title">곡을 불러오는 중</h2>
+        <p id="pr-meta"></p>
+      </div>
+    </header>
+
+    <div class="practice-grid">
+      <div class="col-left">
+        <div class="card score-card">
+          <div class="score-top">
+            <div id="pr-progress" class="pr-progress"></div>
+            <div class="mode-row" id="mode-row" role="group" aria-label="학습 모드"></div>
+            <div class="speed-row" id="speed-row" role="group" aria-label="연습 속도"></div>
+          </div>
+          <div id="score-strip" class="score-strip" aria-label="악보와 진행 안내"></div>
+          <div id="learn-detail" class="learn-detail" hidden></div>
+        </div>
+
+        <div class="card feedback-card">
+          <div id="guide-line" class="guide-line"></div>
+          <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+          <div id="summary" class="summary" hidden></div>
+          <div class="practice-actions">
+            <button id="btn-restart" class="btn small" type="button">처음부터</button>
+            <button id="btn-repeat-measure" class="btn small" type="button">이 마디 다시</button>
+            <button id="btn-repeat-wrong" class="btn small" type="button" hidden>틀린 마디 반복</button>
+          </div>
+        </div>
+
+        <!-- AI 선생님: 데스크톱에서는 왼쪽 칼럼, 모바일에서는 아래에서 올라오는 시트 -->
+        <div class="card ai-panel" id="ai-panel" aria-label="AI 선생님">
+          <div class="ai-head">
+            <div>
+              <strong>AI 선생님</strong>
+              <span id="ai-state" class="ai-state">지금 음을 함께 보고 있어요</span>
+            </div>
+            <button id="ai-close-btn" class="btn ghost small only-mobile" type="button">닫기</button>
+          </div>
+          <div id="ai-chat" class="ai-chat" aria-live="polite"></div>
+          <div id="ai-quick" class="ai-quick" role="group" aria-label="빠른 질문"></div>
+          <button id="ai-play-btn" class="btn small ai-play-btn" type="button">♪ 지금 음 소리 들어보기</button>
+          <form id="ai-form" class="ai-form" autocomplete="off">
+            <label class="sr-only" for="ai-input">AI 선생님에게 질문</label>
+            <input id="ai-input" type="text" placeholder="궁금한 걸 물어보세요 (예: 손가락 몇 번?)">
+            <button class="btn primary small" type="submit">보내기</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-right">
+        <div class="card hand-card">
+          <div class="hand-head">
+            <h3>손가락과 손 위치</h3>
+            <span class="hand-legend">1 엄지 · 2 검지 · 3 중지 · 4 약지 · 5 새끼</span>
+          </div>
+          <div class="hands-wrap">
+            <div class="hand-box" id="hand-box-l">
+              <div id="hand-lh" class="hand-svg-holder"></div>
+              <p class="hand-label">왼손 <span>낮은음자리표</span></p>
+            </div>
+            <div class="hand-box" id="hand-box-r">
+              <div id="hand-rh" class="hand-svg-holder"></div>
+              <p class="hand-label">오른손 <span>높은음자리표</span></p>
+            </div>
+          </div>
+          <p id="hand-guide-text" class="hand-guide-text"></p>
+          <p id="hand-tip-text" class="hand-tip-text"></p>
+        </div>
+
+        <div class="card keyboard-card">
+          <div class="kb-toolbar">
+            <div class="kb-row">
+              <div class="kb-nav">
+                <button id="btn-oct-prev" class="btn ghost small" type="button" aria-label="왼쪽 옥타브 보기">◀</button>
+                <button id="btn-center-c" class="btn small" type="button">가운데 도(C4)로 이동</button>
+                <button id="btn-oct-next" class="btn ghost small" type="button" aria-label="오른쪽 옥타브 보기">▶</button>
+              </div>
+              <button id="btn-label-toggle" class="btn small" type="button">건반 표시: 계이름</button>
+            </div>
+            <div class="kb-row kb-input-row">
+              <button id="btn-mic" class="btn small" type="button">마이크 시작</button>
+              <button id="btn-midi" class="btn small" type="button">MIDI 피아노 연결</button>
+              <span id="detected-note" class="detected-note">인식된 음: —</span>
+            </div>
+            <p id="mic-status" class="kb-status">마이크는 [마이크 시작]을 누를 때만 켜져요. 건반을 직접 눌러도 똑같이 연습돼요.</p>
+            <p id="midi-status" class="kb-status"></p>
+          </div>
+          <div class="kb-scroll" id="kb-scroll">
+            <div class="kb" id="keyboard" role="group" aria-label="가상 피아노 건반"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ai-backdrop" class="ai-backdrop"></div>
+    <button id="ai-open-btn" class="ai-open-btn" type="button">AI 선생님에게 물어보기</button>
+  </section>
+
+  <!-- ================= PDF 악보 화면 ================= -->
+  <section id="view-pdf" class="view" aria-label="PDF 악보 불러오기">
+    <header class="practice-top">
+      <button id="btn-pdf-back" class="btn ghost small" type="button">← 곡 선택</button>
+      <div class="song-head">
+        <h2>PDF 악보 불러오기</h2>
+        <p class="pdf-copyright">개인 소장/적법 확보한 악보를 이용해 주세요. 서버에 저장하거나 외부로 공유하지 않아요.</p>
+      </div>
+    </header>
+
+    <div class="pdf-grid">
+      <div class="card pdf-source-card">
+        <h3>1. 악보 불러오기</h3>
+        <label class="field-label" for="pdf-url">인터넷 PDF 주소</label>
+        <div class="search-row">
+          <input id="pdf-url" type="url" autocapitalize="off" autocomplete="off" placeholder="https://.../score.pdf">
+          <button id="btn-pdf-url" class="btn primary small" type="button">주소로 불러오기</button>
+        </div>
+        <p class="hint">주소로 불러오지 못하면 원인을 알려드릴게요. 그때는 아래 버튼으로 내 기기에서 파일을 골라 주세요.</p>
+        <label class="btn file-btn" for="pdf-file">내 기기에서 PDF 선택</label>
+        <input id="pdf-file" type="file" accept="application/pdf" hidden>
+        <div id="pdf-status" class="pdf-status" role="status" aria-live="polite">아직 불러온 악보가 없어요.</div>
+        <p class="hint">PDF는 브라우저 메모리에서만 열리고 어디에도 저장되지 않아요. 파일을 바꾸거나 새로고침하면 사라져요.</p>
+      </div>
+
+      <div class="card pdf-viewer-card">
+        <h3>2. 악보 보기</h3>
+        <div class="pdf-toolbar">
+          <button id="pdf-prev" class="btn small" type="button">이전 페이지</button>
+          <span id="pdf-pageinfo" class="pdf-pageinfo">— / —</span>
+          <button id="pdf-next" class="btn small" type="button">다음 페이지</button>
+          <span class="toolbar-sep"></span>
+          <button id="pdf-zoom-out" class="btn small" type="button" aria-label="축소">−</button>
+          <button id="pdf-zoom-in" class="btn small" type="button" aria-label="확대">＋</button>
+          <button id="pdf-fit" class="btn small" type="button">맞춤</button>
+          <button id="btn-pdf-analyze" class="btn small accent" type="button">악보 페이지 분석 안내</button>
+        </div>
+        <div id="pdf-canvas-wrap" class="pdf-canvas-wrap">
+          <div class="pdf-empty" id="pdf-empty">불러온 PDF 악보가 여기에 보여요.</div>
+          <div id="pdf-stage" class="pdf-stage" hidden>
+            <canvas id="pdf-canvas"></canvas>
+            <div id="pdf-overlay" class="pdf-overlay" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div id="pdf-analysis-info" class="pdf-analysis-info" hidden></div>
+      </div>
+
+      <div class="card pdf-builder-card">
+        <h3>3. 마디 직접 확인/입력 도우미</h3>
+        <p class="hint">화면의 음표를 자동으로 읽어 정답을 만들지 않아요. 악보를 보면서 확인한 음을 직접 눌러 입력하면, 같은 건반·손가락 안내와 실시간 연주 모드로 바로 연습할 수 있어요.</p>
+        <div class="builder-row">
+          <span class="field-label">손</span>
+          <div class="chip-row" id="b-hand-row">
+            <button class="chip active" type="button" data-hand="R">오른손</button>
+            <button class="chip" type="button" data-hand="L">왼손</button>
+          </div>
+        </div>
+        <div class="builder-selects">
+          <label>음자리표
+            <select id="b-clef">
+              <option value="높은음자리표">높은음자리표</option>
+              <option value="낮은음자리표">낮은음자리표</option>
+            </select>
+          </label>
+          <label>조표
+            <select id="b-key">
+              <option value="다장조">다장조 (샵·플랫 없음)</option>
+              <option value="사장조">사장조 (샵 1개)</option>
+              <option value="바장조">바장조 (플랫 1개)</option>
+              <option value="가단조">가단조 (샵 없음)</option>
+              <option value="기타 조">기타 조</option>
+            </select>
+          </label>
+          <label>박자
+            <select id="b-time">
+              <option value="4/4">4/4</option>
+              <option value="3/4">3/4</option>
+              <option value="2/4">2/4</option>
+              <option value="3/8">3/8</option>
+              <option value="6/8">6/8</option>
+            </select>
+          </label>
+          <label>길이
+            <select id="b-dur">
+              <option value="1">1박</option>
+              <option value="2">2박</option>
+              <option value="0.5">반박 (0.5박)</option>
+            </select>
+          </label>
+        </div>
+        <p class="field-label">음을 눌러 마디에 추가하세요 (C3 ~ C6)</p>
+        <div id="b-notes" class="b-notes" role="group" aria-label="음 선택"></div>
+        <div id="b-list" class="b-list"></div>
+        <div class="builder-actions">
+          <button id="b-undo" class="btn small" type="button">마지막 음 지우기</button>
+          <button id="b-clear" class="btn small" type="button">전체 지우기</button>
+          <button id="b-start" class="btn primary small" type="button" disabled>이 마디로 연습 시작</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="songs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
