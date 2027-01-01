@@ -892,6 +892,252 @@
           "오늘 읽은 부분에서 기억에 남는 문장 하나와 그 이유를 적어 보세요."
         ]
       }
+    },
+    "5": {
+      "label": "Day 5",
+      "date": "2027-01-02",
+      "chineseDay": 5,
+      "english": {
+        "title": "영단어 15개",
+        "words": [
+          {
+            "word": "knowledge",
+            "ipa": "/ˈnɑːlɪdʒ/",
+            "pos": "명사",
+            "ko": "지식",
+            "example": "Reading books gives us a lot of knowledge.",
+            "exampleKo": "책을 읽으면 우리는 많은 지식을 얻는다."
+          },
+          {
+            "word": "language",
+            "ipa": "/ˈlæŋɡwɪdʒ/",
+            "pos": "명사",
+            "ko": "언어, 말",
+            "example": "English is a language spoken all over the world.",
+            "exampleKo": "영어는 전 세계에서 쓰이는 언어이다."
+          },
+          {
+            "word": "lesson",
+            "ipa": "/ˈlesn/",
+            "pos": "명사",
+            "ko": "수업, 교훈",
+            "example": "Today's lesson was about saving water.",
+            "exampleKo": "오늘 수업은 물을 아끼는 것에 관한 것이었다."
+          },
+          {
+            "word": "message",
+            "ipa": "/ˈmesɪdʒ/",
+            "pos": "명사",
+            "ko": "메시지, 전하는 말",
+            "example": "I sent a short message to my friend.",
+            "exampleKo": "나는 친구에게 짧은 메시지를 보냈다."
+          },
+          {
+            "word": "method",
+            "ipa": "/ˈmeθəd/",
+            "pos": "명사",
+            "ko": "방법",
+            "example": "This is a simple method for memorizing words.",
+            "exampleKo": "이것은 단어를 외우는 간단한 방법이다."
+          },
+          {
+            "word": "nature",
+            "ipa": "/ˈneɪtʃər/",
+            "pos": "명사",
+            "ko": "자연",
+            "example": "We should protect nature for the next generation.",
+            "exampleKo": "우리는 다음 세대를 위해 자연을 보호해야 한다."
+          },
+          {
+            "word": "neighbor",
+            "ipa": "/ˈneɪbər/",
+            "pos": "명사",
+            "ko": "이웃, 옆집 사람",
+            "example": "Our neighbor often shares vegetables from her garden.",
+            "exampleKo": "우리 이웃은 자주 자기 정원에서 난 채소를 나눠 주신다."
+          },
+          {
+            "word": "notice",
+            "ipa": "/ˈnoʊtɪs/",
+            "pos": "동사",
+            "ko": "알아차리다, 안내문",
+            "example": "Did you notice the new sign on the wall?",
+            "exampleKo": "벽에 붙은 새 안내문을 알아차렸니?"
+          },
+          {
+            "word": "offer",
+            "ipa": "/ˈɔːfər/",
+            "pos": "동사",
+            "ko": "(기꺼이) 주다, 제안하다",
+            "example": "He offered to carry my heavy bag.",
+            "exampleKo": "그는 내 무거운 가방을 들어 주겠다고 했다."
+          },
+          {
+            "word": "order",
+            "ipa": "/ˈɔːrdər/",
+            "pos": "명사",
+            "ko": "순서, 주문",
+            "example": "Please put the books in order on the shelf.",
+            "exampleKo": "책을 선반에 순서대로 정리해 주세요."
+          },
+          {
+            "word": "patient",
+            "ipa": "/ˈpeɪʃnt/",
+            "pos": "형용사",
+            "ko": "참을성 있는",
+            "example": "You must be patient when you learn something new.",
+            "exampleKo": "새로운 것을 배울 때는 참을성 있어야 한다."
+          },
+          {
+            "word": "perfect",
+            "ipa": "/ˈpɜːrfɪkt/",
+            "pos": "형용사",
+            "ko": "완벽한",
+            "example": "Nobody is perfect, so don't be afraid of mistakes.",
+            "exampleKo": "완벽한 사람은 없으니 실수를 두려워하지 마라."
+          },
+          {
+            "word": "popular",
+            "ipa": "/ˈpɑːpjələr/",
+            "pos": "형용사",
+            "ko": "인기 있는",
+            "example": "This song is popular among middle school students.",
+            "exampleKo": "이 노래는 중학생들 사이에서 인기가 많다."
+          },
+          {
+            "word": "practice",
+            "ipa": "/ˈpræktɪs/",
+            "pos": "명사",
+            "ko": "연습, 연습하다",
+            "example": "Daily practice makes your writing better.",
+            "exampleKo": "매일 하는 연습이 글쓰기를 더 좋게 만든다."
+          },
+          {
+            "word": "promise",
+            "ipa": "/ˈprɑːmɪs/",
+            "pos": "명사",
+            "ko": "약속, 약속하다",
+            "example": "I will keep my promise to study every morning.",
+            "exampleKo": "나는 매일 아침 공부하겠다는 약속을 지킬 것이다."
+          }
+        ]
+      },
+      "math": {
+        "unit": "유리수와 순환소수·지수법칙·다항식의 계산",
+        "problems": [
+          {
+            "key": "m1",
+            "type": "응용",
+            "q": "분수 2/7을 소수로 나타내면 순환소수가 됩니다. 이때 순환마디를 구하세요.",
+            "answer": "285714",
+            "accept": [
+              "285714"
+            ],
+            "hint": "2 ÷ 7을 직접 나눗셈해 보고, 같은 나머지가 다시 나오는 곳까지의 숫자가 순환마디예요.",
+            "steps": [
+              "2 ÷ 7 = 0.285714285714…",
+              "2 ÷ 7의 나머지가 6번 만에 처음으로 되돌아와요",
+              "순환마디: 285714"
+            ],
+            "similar": {
+              "q": "분수 3/7을 소수로 나타내면 순환소수가 됩니다. 이때 순환마디를 구하세요.",
+              "answer": "428571",
+              "accept": [
+                "428571"
+              ],
+              "steps": [
+                "3 ÷ 7 = 0.428571428571…",
+                "순환마디: 428571"
+              ]
+            }
+          },
+          {
+            "key": "m2",
+            "type": "응용",
+            "q": "(x²y³)⁴ ÷ (x³y²)²를 간단히 하세요.",
+            "answer": "x²y⁸",
+            "accept": [
+              "x²y⁸",
+              "x^2y^8"
+            ],
+            "hint": "(x²y³)⁴ = x⁸y¹², (x³y²)² = x⁶y⁴로 먼저 계산해요.",
+            "steps": [
+              "(x²y³)⁴ = x^(2×4) y^(3×4) = x⁸y¹²",
+              "(x³y²)² = x^(3×2) y^(2×2) = x⁶y⁴",
+              "x⁸y¹² ÷ x⁶y⁴ = x^(8−6) y^(12−4) = x²y⁸"
+            ],
+            "similar": {
+              "q": "(x³y²)³ ÷ (x²y)²를 간단히 하세요.",
+              "answer": "x⁵y⁴",
+              "accept": [
+                "x⁵y⁴",
+                "x^5y^4"
+              ],
+              "steps": [
+                "(x³y²)³ = x⁹y⁶",
+                "(x²y)² = x⁴y²",
+                "x⁹y⁶ ÷ x⁴y² = x⁵y⁴"
+              ]
+            }
+          },
+          {
+            "key": "m3",
+            "type": "서술형",
+            "q": "(9x³y² − 6x²y³) ÷ 3xy를 계산하고, 풀이 과정을 차례대로 적어 보세요.",
+            "answer": "3x²y − 2xy²",
+            "accept": [
+              "3x²y − 2xy²",
+              "3x²y-2xy²",
+              "3x^2y-2xy^2",
+              "3x²y−2xy²"
+            ],
+            "hint": "다항식의 각 항을 3xy로 하나씩 나눠요.",
+            "steps": [
+              "9x³y² ÷ 3xy = (9 ÷ 3) x^(3−1) y^(2−1) = 3x²y",
+              "−6x²y³ ÷ 3xy = (−6 ÷ 3) x^(2−1) y^(3−1) = −2xy²",
+              "= 3x²y − 2xy²"
+            ],
+            "similar": {
+              "q": "(12x³y − 8x²y²) ÷ 4xy를 계산하세요.",
+              "answer": "3x² − 2xy",
+              "accept": [
+                "3x² − 2xy",
+                "3x²-2xy",
+                "3x^2-2xy"
+              ],
+              "steps": [
+                "12x³y ÷ 4xy = 3x²",
+                "−8x²y² ÷ 4xy = −2xy",
+                "= 3x² − 2xy"
+              ]
+            }
+          }
+        ]
+      },
+      "reading": {
+        "book": "시간 속의 너에게",
+        "author": "김문경 외 4인",
+        "publisher": "사계절",
+        "pages": "81~100쪽",
+        "words": [
+          {
+            "word": "선택",
+            "meaning": "여럿 가운데 하나를 골라서 정함"
+          },
+          {
+            "word": "후회",
+            "meaning": "이전의 일을 되돌아보며 아쉬워함"
+          },
+          {
+            "word": "성장",
+            "meaning": "자라서 더 나아짐"
+          }
+        ],
+        "questions": [
+          "오늘 읽은 81~100쪽에서 인물이 내린 중요한 선택은 무엇이었나요?",
+          "오늘 읽은 부분에서 가장 기억에 남는 문장 하나와 그 이유를 적어 보세요."
+        ]
+      }
     }
   }
 };

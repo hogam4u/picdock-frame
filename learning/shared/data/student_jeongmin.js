@@ -1008,6 +1008,295 @@
           "오늘 읽은 부분에서 제누의 마음이나 생각에 어떤 변화가 있었나요?"
         ]
       }
+    },
+    "5": {
+      "label": "Day 5",
+      "date": "2027-01-02",
+      "chineseDay": 5,
+      "english": {
+        "title": "영단어 20개",
+        "words": [
+          {
+            "word": "cooperate",
+            "ipa": "/koʊˈɑːpəreɪt/",
+            "pos": "동사",
+            "ko": "협력하다, 협동하다",
+            "example": "If we cooperate, we can finish the project much faster.",
+            "exampleKo": "우리가 협력하면 그 프로젝트를 훨씬 빨리 끝낼 수 있다."
+          },
+          {
+            "word": "coordinate",
+            "ipa": "/koʊˈɔːrdɪneɪt/",
+            "pos": "동사",
+            "ko": "조정하다, (힘을) 맞추다",
+            "example": "The teacher asked us to coordinate our schedules for the group project.",
+            "exampleKo": "선생님은 우리에게 모둠 프로젝트 일정을 서로 맞춰 보라고 하셨다."
+          },
+          {
+            "word": "cope",
+            "ipa": "/koʊp/",
+            "pos": "동사",
+            "ko": "(잘) 대처하다, 해내다",
+            "example": "She stayed calm and coped well with the sudden problem.",
+            "exampleKo": "그녀는 침착하게 그 갑작스러운 문제에 잘 대처했다."
+          },
+          {
+            "word": "core",
+            "ipa": "/kɔːr/",
+            "pos": "명사",
+            "ko": "핵심, 중심",
+            "example": "Trust is at the core of a good friendship.",
+            "exampleKo": "신뢰는 좋은 우정의 핵심이다."
+          },
+          {
+            "word": "corporation",
+            "ipa": "/ˌkɔːrpəˈreɪʃn/",
+            "pos": "명사",
+            "ko": "기업, 법인",
+            "example": "He works for a large corporation in the city.",
+            "exampleKo": "그는 도시의 큰 기업에서 일한다."
+          },
+          {
+            "word": "correspond",
+            "ipa": "/ˌkɔːrəˈspɑːnd/",
+            "pos": "동사",
+            "ko": "일치하다, 서신을 주고받다",
+            "example": "The numbers on the list correspond to the names on the card.",
+            "exampleKo": "목록의 숫자는 카드에 적힌 이름과 일치한다."
+          },
+          {
+            "word": "corrupt",
+            "ipa": "/kəˈrʌpt/",
+            "pos": "형용사",
+            "ko": "부패한, 타락한",
+            "example": "Everyone was shocked by the corrupt leader.",
+            "exampleKo": "모두가 그 부패한 지도자에게 충격을 받았다."
+          },
+          {
+            "word": "crucial",
+            "ipa": "/ˈkruːʃl/",
+            "pos": "형용사",
+            "ko": "결정적인, 중대한",
+            "example": "Sleep is crucial for your health and memory.",
+            "exampleKo": "잠은 건강과 기억에 결정적으로 중요하다."
+          },
+          {
+            "word": "cultivate",
+            "ipa": "/ˈkʌltɪveɪt/",
+            "pos": "동사",
+            "ko": "경작하다, 기르다",
+            "example": "Farmers cultivate rice in this valley every spring.",
+            "exampleKo": "농부들은 매년 봄 이 골짜기에서 벼를 기른다."
+          },
+          {
+            "word": "cure",
+            "ipa": "/kjʊr/",
+            "pos": "명사",
+            "ko": "치료법, 치료하다",
+            "example": "There is no simple cure for a bad cold.",
+            "exampleKo": "심한 감기에는 간단한 치료법이 없다."
+          },
+          {
+            "word": "current",
+            "ipa": "/ˈkɜːrənt/",
+            "pos": "형용사",
+            "ko": "현재의, 흐름",
+            "example": "Our current plan is to leave at seven in the morning.",
+            "exampleKo": "우리의 현재 계획은 아침 일곱 시에 떠나는 것이다."
+          },
+          {
+            "word": "custom",
+            "ipa": "/ˈkʌstəm/",
+            "pos": "명사",
+            "ko": "풍습, 관습",
+            "example": "It is a Korean custom to bow when you meet an elder.",
+            "exampleKo": "어른을 만나면 절하는 것이 한국의 풍습이다."
+          },
+          {
+            "word": "damage",
+            "ipa": "/ˈdæmɪdʒ/",
+            "pos": "명사",
+            "ko": "손상, 손해",
+            "example": "The strong wind caused a lot of damage to the roof.",
+            "exampleKo": "강한 바람이 지붕에 큰 손상을 입혔다."
+          },
+          {
+            "word": "decline",
+            "ipa": "/dɪˈklaɪn/",
+            "pos": "동사",
+            "ko": "거절하다, 줄어들다",
+            "example": "He had to decline the invitation because he was busy.",
+            "exampleKo": "그는 바빠서 초대를 거절해야 했다."
+          },
+          {
+            "word": "dedicate",
+            "ipa": "/ˈdedɪkeɪt/",
+            "pos": "동사",
+            "ko": "바치다, 헌신하다",
+            "example": "She decided to dedicate her free time to helping animals.",
+            "exampleKo": "그녀는 자유 시간을 동물을 돕는 데 바치기로 했다."
+          },
+          {
+            "word": "defend",
+            "ipa": "/dɪˈfend/",
+            "pos": "동사",
+            "ko": "지키다, 방어하다",
+            "example": "The players must defend their goal until the last second.",
+            "exampleKo": "선수들은 마지막 1초까지 골문을 지켜야 한다."
+          },
+          {
+            "word": "define",
+            "ipa": "/dɪˈfaɪn/",
+            "pos": "동사",
+            "ko": "정의하다, 뜻을 밝히다",
+            "example": "Can you define this word in your own words?",
+            "exampleKo": "이 단어를 네 말로 정의할 수 있니?"
+          },
+          {
+            "word": "delay",
+            "ipa": "/dɪˈleɪ/",
+            "pos": "동사",
+            "ko": "미루다, 지연시키다",
+            "example": "Don't delay your homework until late at night.",
+            "exampleKo": "숙제를 밤늦게까지 미루지 마라."
+          },
+          {
+            "word": "deliberate",
+            "ipa": "/dɪˈlɪbərət/",
+            "pos": "형용사",
+            "ko": "의도적인, 신중한",
+            "example": "It was not an accident; it was a deliberate mistake.",
+            "exampleKo": "그것은 사고가 아니라 일부러 낸 실수였다."
+          },
+          {
+            "word": "demonstrate",
+            "ipa": "/ˈdemənstreɪt/",
+            "pos": "동사",
+            "ko": "시범을 보이다, 증명하다",
+            "example": "The teacher demonstrated how to fold the paper step by step.",
+            "exampleKo": "선생님은 종이 접는 법을 차례차례 시범 보이셨다."
+          }
+        ]
+      },
+      "math": {
+        "unit": "공통수학1",
+        "problems": [
+          {
+            "key": "m1",
+            "type": "응용",
+            "q": "x² + 5x + 4 = (x + 2)(x + a) + b가 x에 대한 항등식일 때, ab의 값은?",
+            "answer": "-6",
+            "accept": [
+              "-6",
+              "−6"
+            ],
+            "hint": "양변을 전개해서 x의 계수와 상수항을 각각 비교해요.",
+            "steps": [
+              "(x + 2)(x + a) + b = x² + (a + 2)x + (2a + b)",
+              "x의 계수 비교: a + 2 = 5 → a = 3",
+              "상수항 비교: 2a + b = 4 → 6 + b = 4 → b = −2",
+              "ab = 3 × (−2) = −6"
+            ],
+            "similar": {
+              "q": "x² + 7x + 5 = (x + 3)(x + a) + b가 x에 대한 항등식일 때, ab의 값은?",
+              "answer": "-28",
+              "accept": [
+                "-28",
+                "−28"
+              ],
+              "steps": [
+                "(x + 3)(x + a) + b = x² + (a + 3)x + (3a + b)",
+                "a + 3 = 7 → a = 4",
+                "3a + b = 5 → 12 + b = 5 → b = −7",
+                "ab = 4 × (−7) = −28"
+              ]
+            }
+          },
+          {
+            "key": "m2",
+            "type": "심화",
+            "q": "x + 1/x = 3일 때, x³ + 1/x³의 값은? (단, x ≠ 0)",
+            "answer": "18",
+            "accept": [
+              "18"
+            ],
+            "hint": "(x + 1/x)³ = x³ + 1/x³ + 3(x + 1/x)임을 이용해요.",
+            "steps": [
+              "(x + 1/x)³ = x³ + 3x²(1/x) + 3x(1/x²) + 1/x³ = x³ + 1/x³ + 3(x + 1/x)",
+              "3³ = x³ + 1/x³ + 3 × 3",
+              "27 = x³ + 1/x³ + 9",
+              "x³ + 1/x³ = 18"
+            ],
+            "similar": {
+              "q": "x + 1/x = 4일 때, x³ + 1/x³의 값은? (단, x ≠ 0)",
+              "answer": "52",
+              "accept": [
+                "52"
+              ],
+              "steps": [
+                "(x + 1/x)³ = x³ + 1/x³ + 3(x + 1/x)",
+                "64 = x³ + 1/x³ + 12",
+                "x³ + 1/x³ = 52"
+              ]
+            }
+          },
+          {
+            "key": "m3",
+            "type": "서술형",
+            "q": "다항식 x³ + ax² + bx + 5를 x − 1로 나눈 나머지는 2이고, x + 1로 나눈 나머지는 6이다. 이때 ab의 값을 구하고, 풀이 과정을 차례대로 적어 보세요.",
+            "answer": "3",
+            "accept": [
+              "3"
+            ],
+            "hint": "나머지정리: f(1) = 2, f(−1) = 6을 식으로 만들면 a, b에 대한 연립방정식이 돼요.",
+            "steps": [
+              "f(x) = x³ + ax² + bx + 5라 하면",
+              "f(1) = 1 + a + b + 5 = 2 → a + b = −4",
+              "f(−1) = −1 + a − b + 5 = 6 → a − b = 2",
+              "두 식을 더하면 2a = −2 → a = −1, b = −3",
+              "ab = (−1) × (−3) = 3"
+            ],
+            "similar": {
+              "q": "다항식 x³ + ax² + bx + 4를 x − 1로 나눈 나머지는 3이고, x + 1로 나눈 나머지는 7이다. 이때 ab의 값은?",
+              "answer": "-3",
+              "accept": [
+                "-3",
+                "−3"
+              ],
+              "steps": [
+                "f(1) = 1 + a + b + 4 = 3 → a + b = −2",
+                "f(−1) = −1 + a − b + 4 = 7 → a − b = 4",
+                "2a = 2 → a = 1, b = −3",
+                "ab = −3"
+              ]
+            }
+          }
+        ]
+      },
+      "reading": {
+        "book": "페인트",
+        "author": "이희영",
+        "publisher": "창비",
+        "pages": "81~100쪽",
+        "words": [
+          {
+            "word": "자립",
+            "meaning": "스스로 서서 살아감"
+          },
+          {
+            "word": "편견",
+            "meaning": "공정하지 못하고 한쪽으로 치우친 생각"
+          },
+          {
+            "word": "존중",
+            "meaning": "높이 귀하게 여김"
+          }
+        ],
+        "questions": [
+          "오늘 읽은 81~100쪽에서 제누가 스스로 결정한 일은 무엇이었나요?",
+          "오늘 읽은 부분에서 '가족'에 대한 제누의 생각이 어떻게 달라졌는지 적어 보세요."
+        ]
+      }
     }
   }
 };

@@ -760,6 +760,209 @@
           "오늘 읽은 부분에서 가장 기억에 남는 장면 하나와 그 이유를 적어 보세요."
         ]
       }
+    },
+    "5": {
+      "label": "Day 5",
+      "date": "2027-01-02",
+      "chineseDay": 5,
+      "english": {
+        "title": "영단어 10개",
+        "words": [
+          {
+            "word": "food",
+            "ipa": "/fuːd/",
+            "pos": "명사",
+            "ko": "음식",
+            "example": "Korean food is famous around the world.",
+            "exampleKo": "한국 음식은 세계적으로 유명하다."
+          },
+          {
+            "word": "drink",
+            "ipa": "/drɪŋk/",
+            "pos": "동사",
+            "ko": "마시다, 음료",
+            "example": "Please drink some water before you run.",
+            "exampleKo": "뛰기 전에 물 좀 마셔라."
+          },
+          {
+            "word": "milk",
+            "ipa": "/mɪlk/",
+            "pos": "명사",
+            "ko": "우유",
+            "example": "There is a carton of milk in the fridge.",
+            "exampleKo": "냉장고에 우유 한 갑이 있다."
+          },
+          {
+            "word": "bread",
+            "ipa": "/bred/",
+            "pos": "명사",
+            "ko": "빵",
+            "example": "Mom buys fresh bread at the bakery.",
+            "exampleKo": "엄마는 빵집에서 갓 구운 빵을 산다."
+          },
+          {
+            "word": "rice",
+            "ipa": "/raɪs/",
+            "pos": "명사",
+            "ko": "밥, 쌀",
+            "example": "My grandmother grows rice in the country.",
+            "exampleKo": "할머니는 시골에서 쌀을 기르신다."
+          },
+          {
+            "word": "egg",
+            "ipa": "/eɡ/",
+            "pos": "명사",
+            "ko": "달걀",
+            "example": "I ate a boiled egg for breakfast.",
+            "exampleKo": "나는 아침으로 삶은 달걀을 하나 먹었다."
+          },
+          {
+            "word": "fruit",
+            "ipa": "/fruːt/",
+            "pos": "명사",
+            "ko": "과일",
+            "example": "Fresh fruit is good for your body.",
+            "exampleKo": "신선한 과일은 몸에 좋다."
+          },
+          {
+            "word": "lunch",
+            "ipa": "/lʌntʃ/",
+            "pos": "명사",
+            "ko": "점심",
+            "example": "We eat lunch at twelve thirty.",
+            "exampleKo": "우리는 12시 30분에 점심을 먹는다."
+          },
+          {
+            "word": "dinner",
+            "ipa": "/ˈdɪnər/",
+            "pos": "명사",
+            "ko": "저녁 식사",
+            "example": "Our family eats dinner together at seven.",
+            "exampleKo": "우리 가족은 일곱 시에 함께 저녁을 먹는다."
+          },
+          {
+            "word": "cook",
+            "ipa": "/kʊk/",
+            "pos": "동사",
+            "ko": "요리하다",
+            "example": "My dad can cook delicious noodles.",
+            "exampleKo": "아빠는 맛있는 국수를 끓일 수 있다."
+          }
+        ]
+      },
+      "math": {
+        "unit": "정수와 유리수의 사칙계산",
+        "problems": [
+          {
+            "key": "m1",
+            "type": "기초",
+            "q": "(−8) × (−6)의 값은?",
+            "answer": "48",
+            "accept": [
+              "48",
+              "+48"
+            ],
+            "hint": "부호가 같으면 곱한 결과는 양수(+)예요.",
+            "steps": [
+              "(−8) × (−6) = +(8 × 6)",
+              "= 48"
+            ],
+            "similar": {
+              "q": "(−9) × (−7)의 값은?",
+              "answer": "63",
+              "accept": [
+                "63",
+                "+63"
+              ],
+              "steps": [
+                "(−9) × (−7) = +(9 × 7)",
+                "= 63"
+              ]
+            }
+          },
+          {
+            "key": "m2",
+            "type": "응용",
+            "q": "분수 (−2/3)을 (+4)로 나눈 값은?",
+            "answer": "-1/6",
+            "accept": [
+              "-1/6",
+              "−1/6"
+            ],
+            "hint": "(−) ÷ (+) = −, (−2/3) ÷ 4 = (−2/3) × (1/4)예요.",
+            "steps": [
+              "(−2/3) ÷ (+4) = (−2/3) × (1/4)",
+              "= −(2 / 12) = −1/6"
+            ],
+            "similar": {
+              "q": "분수 (−3/5)을 (+6)으로 나눈 값은?",
+              "answer": "-1/10",
+              "accept": [
+                "-1/10",
+                "−1/10"
+              ],
+              "steps": [
+                "(−3/5) ÷ (+6) = (−3/5) × (1/6)",
+                "= −3/30 = −1/10"
+              ]
+            }
+          },
+          {
+            "key": "m3",
+            "type": "서술형",
+            "q": "(−5) × (−4) − (−24) ÷ (+8)를 계산하고, 풀이 과정을 차례대로 적어 보세요.",
+            "answer": "23",
+            "accept": [
+              "23",
+              "+23"
+            ],
+            "hint": "곱셈·나눗셈을 먼저! (−5) × (−4)는 양수, (−24) ÷ (+8)은 음수예요.",
+            "steps": [
+              "곱셈·나눗셈을 먼저: (−5) × (−4) = +20",
+              "(−24) ÷ (+8) = −3",
+              "+20 − (−3) = 20 + 3",
+              "= 23"
+            ],
+            "similar": {
+              "q": "(−4) × (−6) − (−30) ÷ (+5)를 계산하세요.",
+              "answer": "30",
+              "accept": [
+                "30",
+                "+30"
+              ],
+              "steps": [
+                "(−4) × (−6) = 24",
+                "(−30) ÷ (+5) = −6",
+                "24 − (−6) = 24 + 6 = 30"
+              ]
+            }
+          }
+        ]
+      },
+      "reading": {
+        "book": "불편한 편의점",
+        "author": "김호연",
+        "publisher": "나무옆의자",
+        "pages": "61~75쪽",
+        "words": [
+          {
+            "word": "추억",
+            "meaning": "지나간 일을 떠올려 생각함"
+          },
+          {
+            "word": "약속",
+            "meaning": "앞으로 꼭 하기로 정한 일"
+          },
+          {
+            "word": "설렘",
+            "meaning": "기대되어 마음이 들뜸"
+          }
+        ],
+        "questions": [
+          "오늘 읽은 61~75쪽에서 독고 씨와 편의점 손님 사이에 어떤 일이 있었나요?",
+          "오늘 읽은 부분에서 가장 기억에 남는 장면 하나와 그 이유를 적어 보세요."
+        ]
+      }
     }
   }
 };
