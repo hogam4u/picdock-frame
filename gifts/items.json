@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "items": [
     {
       "id": "dual-magnetic-hand-warmer-1plus1",
@@ -255,6 +255,117 @@
       "blogUrl": null,
       "updatedAt": "2027-01-01",
       "badge": "10% 할인"
+    },
+    {
+      "id": "karlhans-lipbalm-handcream-giftset",
+      "platform": "kakao",
+      "title": "[선물포장/단독상품] 칼앤한스 고보습 슈퍼모이스처라이징 립밤 3.5g(무향) + 핸드크림 50ml 선물세트",
+      "price": 18900,
+      "priceLabel": "18,900원",
+      "discount": "",
+      "benefitPrice": "최대혜택가 17,900원",
+      "shipping": "무료배송",
+      "categories": [
+        "20대",
+        "30대",
+        "40대",
+        "직장·거래처",
+        "겨울·시즌"
+      ],
+      "priceBand": "1만원대",
+      "tags": [
+        "립밤",
+        "핸드크림",
+        "보습선물",
+        "새해선물",
+        "겨울선물",
+        "무향립밤",
+        "선물포장"
+      ],
+      "why": "무향 립밤 3.5g과 핸드크림 50ml가 기프트 케이스에 담겨 오는 1만 원대 보습 선물세트입니다. 향에 민감한 사람에게도 부담이 적고, 선물후기 4점·133건이 표시되어 있습니다.",
+      "caution": "가격·혜택은 확인 시점(2027-01-02) 기준이며 쿠폰·프로모션에 따라 달라질 수 있습니다. 제주·도서산간 지역은 배송이 불가합니다.",
+      "giftUrl": "https://gift-link.kakao.com/c/eP8ygGsh",
+      "blogUrl": "https://blog.naver.com/star83_/224540525646",
+      "updatedAt": "2027-01-02",
+      "badge": "무향 립밤+핸드크림"
+    },
+    {
+      "id": "dadamda-long-squeegee-2step",
+      "platform": "naver",
+      "title": "2단 롱 스퀴지 화장실 욕실 바닥 유리 물기제거 청소",
+      "price": 9800,
+      "priceLabel": "9,800원",
+      "discount": "42%",
+      "categories": [
+        "겨울·시즌"
+      ],
+      "priceBand": "1만원대",
+      "tags": [
+        "스퀴지",
+        "욕실청소",
+        "물기제거",
+        "결로",
+        "욕실",
+        "겨울살림"
+      ],
+      "why": "샤워 후 욕실 바닥과 유리창에 남은 물기를 밀어내는 2단 롱 스퀴지입니다. 긴 손잡이로 서서 닿기 먼 곳까지 밀 수 있고, 별점 4.79·리뷰 25,078건이 표시되어 있습니다.",
+      "caution": "가격·할인은 확인 시점(2027-01-02) 기준이며 변경될 수 있습니다.",
+      "giftUrl": "https://naver.me/FHOyThUI",
+      "blogUrl": "https://blog.naver.com/star83_/224540578961",
+      "updatedAt": "2027-01-02",
+      "badge": "42% 할인"
+    },
+    {
+      "id": "cheongjeongsae-mold-remover-500g",
+      "platform": "naver",
+      "title": "청정세상 바르는 곰팡이 제거제 방지 벽지 실리콘 욕실 베란다 500g, 1개",
+      "price": 11900,
+      "priceLabel": "11,900원",
+      "discount": "23%",
+      "categories": [
+        "겨울·시즌"
+      ],
+      "priceBand": "1만원대",
+      "tags": [
+        "곰팡이제거제",
+        "욕실청소",
+        "베란다",
+        "실리콘",
+        "결로",
+        "겨울살림"
+      ],
+      "why": "욕실·베란다 실리콘과 벽면에 생기는 곰팡이에 바르는 형태의 제거제 500g입니다. 별점 4.8·리뷰 11,903건이 표시되어 있고, 사용 전 환기와 보호구 착용이 필요합니다.",
+      "caution": "가격·할인은 확인 시점(2027-01-02) 기준이며 변경될 수 있습니다. 사용 전 제품에 안내된 사용 방법을 확인해 주세요.",
+      "giftUrl": "https://naver.me/IMZF0WxG",
+      "blogUrl": "https://blog.naver.com/star83_/224540578961",
+      "updatedAt": "2027-01-02",
+      "badge": "23% 할인"
+    },
+    {
+      "id": "haru-comfy-diatomite-mat-45x95",
+      "platform": "naver",
+      "title": "하루의공간 comfy 주방 매트 규조토 발매트 빨아쓰는 욕실 현관 베이지, 45x95cm",
+      "price": 16900,
+      "priceLabel": "16,900원",
+      "discount": "19%",
+      "categories": [
+        "겨울·시즌"
+      ],
+      "priceBand": "1만원대",
+      "tags": [
+        "규조토발매트",
+        "욕실매트",
+        "발매트",
+        "제습",
+        "욕실",
+        "겨울살림"
+      ],
+      "why": "물기를 흡수하는 규조토 발매트입니다. 젖은 발매트가 욕실 습기를 머물게 하지 않도록 매일 세워서 말릴 때 함께 쓰기 좋고, 별점 4.83·리뷰 약 1,410건이 표시되어 있습니다.",
+      "caution": "가격·할인은 확인 시점(2027-01-02) 기준이며 변경될 수 있습니다.",
+      "giftUrl": "https://naver.me/FvTmX2dy",
+      "blogUrl": null,
+      "updatedAt": "2027-01-02",
+      "badge": "19% 할인"
     }
   ]
 }
